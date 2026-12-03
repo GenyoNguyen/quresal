@@ -14,66 +14,50 @@ from release `v1.1.2`. The adjacent `.provenance.json` records generation
 parameters, source hashes, runtime versions, and the saved JSON byte checksum.
 Loading and tests require no network or upstream installation.
 
-## Regeneration
+## Generate or reproduce
 
-Generation was performed using the unmodified `code/instances/generator.py`
-and `code/instances/schema.py` retrieved at the commit above, placed beneath
-`/tmp/quresal-upstream/code/instances/`. The temporary environment was created
-with `uv venv --python .venv/bin/python /tmp/quresal-upstream/.venv`; NumPy
-`2.5.4` and Pydantic `2.14.4` were installed only there. The Python runtime was
-`3.13.5`. The source checksums are recorded in the provenance file.
-
-To reproduce, run from the Quresal repository root with Python 3.13.5 and
-network access for this one-time preparation. For example, retrieve a fresh
-upstream checkout into a temporary directory:
+From the repository root:
 
 ```bash
-git clone --branch v1.1.2 --depth 1 https://github.com/jkrajniak/knapsack-hld.git /tmp/quresal-hld-reproduction
-git -C /tmp/quresal-hld-reproduction rev-parse HEAD
-uv venv --python .venv/bin/python /tmp/quresal-hld-reproduction/.venv
-uv pip install --python /tmp/quresal-hld-reproduction/.venv/bin/python 'numpy==2.5.4' 'pydantic==2.14.4'
+python scripts/generate_dataset.py
+python scripts/generate_dataset.py --groups 5 --options 3 --amplitude 20 --correlation weakly --budget-factor 0.25 --seed 42
+python scripts/generate_dataset.py --output-dir /tmp/quresal-reproduction --cache-dir /tmp/quresal-generator-cache
 ```
 
-Confirm `HEAD` matches the recorded commit. The actual generation/export code
-used is below (substitute the fresh checkout's code/interpreter paths when
-reproducing). `model_dump_json(indent=2)` plus one trailing newline, encoded
-as UTF-8, defines the exact saved bytes:
+The launcher accepts all six generation settings, defaulting to the sample's
+`N=4`, `M=2`, `R=10`, `correlation=uncorrelated`, `f=0.5`, `seed=7`.
+Default output goes to this repository's `data/` directory, even when launched
+elsewhere. Explicit relative output/cache paths use the launch directory.
+Each generated basename includes all settings; the default dataset is
+`selective_mckp_N4_M2_R10_uncorrelated_f0.5_seed7.json`, alongside its
+`.provenance.json`. The original shorter-named sample is preserved.
+If either output already exists, the command exits 2; replacement requires
+`--overwrite`. Success prints both absolute paths and generated dimensions/budget.
+
+First setup needs uv and network access to retrieve two hash-verified sources
+at the pinned commit and prepare isolated Python 3.13.5, NumPy 2.5.4, and
+Pydantic 2.14.4. Cache defaults to
+`$XDG_CACHE_HOME/quresal/dataset-generator` for an absolute XDG setting, otherwise
+`~/.cache/quresal/dataset-generator`. A valid cache is checked and reused offline,
+without uv. Retrieval/setup/generation/write failures exit 1 with stderr details.
+See the [generation reference](../docs/api/generation.md) for full options,
+provenance fields, cache layout, and paired-write recovery limitations.
+
+The original sample was generated with the same unmodified upstream sources
+and runtime in `/tmp/quresal-upstream/`. Dataset serialization remains exactly
+`instance.model_dump_json(indent=2) + "\n"`, UTF-8; sidecars include source,
+runtime, parameter, and exact dataset checksum evidence. To compare a fresh
+default generation without overwriting the checked-in sample:
 
 ```bash
-PYTHONPATH=/tmp/quresal-upstream/code /tmp/quresal-upstream/.venv/bin/python - <<'PY'
-from pathlib import Path
-from instances.generator import generate_instance
-
-instance = generate_instance(
-    N=4, M=2, R=10, correlation="uncorrelated", f=0.5, seed=7,
-)
-Path("data/selective_mckp_4x2.json").write_text(
-    instance.model_dump_json(indent=2) + "\n", encoding="utf-8",
-)
-PY
+python scripts/generate_dataset.py --output-dir /tmp/quresal-reproduction
+cmp data/selective_mckp_4x2.json /tmp/quresal-reproduction/selective_mckp_N4_M2_R10_uncorrelated_f0.5_seed7.json
+cmp data/selective_mckp_4x2.provenance.json /tmp/quresal-reproduction/selective_mckp_N4_M2_R10_uncorrelated_f0.5_seed7.provenance.json
 ```
 
-Verification command (also used after a fresh second generation):
-
-```bash
-PYTHONPATH=/tmp/quresal-upstream/code /tmp/quresal-upstream/.venv/bin/python - <<'PY'
-import hashlib
-import json
-from pathlib import Path
-from instances.generator import generate_instance
-
-sample = Path("data/selective_mckp_4x2.json")
-provenance = json.loads(sample.with_suffix(".provenance.json").read_text())
-for relative, expected in provenance["source_sha256"].items():
-    source = Path("/tmp/quresal-upstream") / relative
-    assert hashlib.sha256(source.read_bytes()).hexdigest() == expected
-fresh = generate_instance(**provenance["parameters"])
-assert fresh.model_dump() == json.loads(sample.read_text())
-assert (fresh.model_dump_json(indent=2) + "\n").encode() == sample.read_bytes()
-assert hashlib.sha256(sample.read_bytes()).hexdigest() == provenance["sample_sha256"]
-print("Source checksums, fresh generation, and saved checksum match")
-PY
-```
+These comparisons check both exact byte sequences. Ordinary loading and solving
+still require neither network nor a generator cache. Generation does not add
+skip options or invoke a solver.
 
 ## Legacy fixtures
 

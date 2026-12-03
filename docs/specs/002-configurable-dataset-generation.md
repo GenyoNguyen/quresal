@@ -1,9 +1,9 @@
 # Configurable Selective-MCKP dataset generation
 
-- Status: Draft
+- Status: Implemented
 - Spec ID: 002
-- Approval: Pending spec approval; clarification answers authorize the choices
-  below, not implementation before the repository's spec checkpoint.
+- Approval: User explicitly requested “PLEASE IMPLEMENT THIS PLAN” in chat on
+  2026-12-03, approving spec 002 and the implementation plan.
 - Acceptance: Pending
 - Clarification: Resolved; remaining technical details explicitly delegated.
 
@@ -25,25 +25,30 @@ generation parameters; omitted values reproduce the existing sample settings.
 - `scripts/solve_allocation.py`, `tests/test_selective_mckp.py`,
   `tests/test_cli.py`, `pyproject.toml`, `README.md`, [data instructions](../../data/README.md),
   and both saved `selective_mckp_4x2` JSON files.
-- [Spec 001](001-selective-mckp-dataset-workflow.md), status Implemented;
+- [Spec 001](001-selective-mckp-dataset-workflow.md), now Accepted;
   generation automation was explicitly outside that change.
 - Upstream `generate_instance`, `_draw_items`, `InstanceModel`,
   `CorrelationKind`, `GENERATOR_VERSION` in the previously retrieved,
   unmodified generator/schema under `/tmp/quresal-upstream/code/instances/`.
   Their source hashes and pinned commit are recorded in the saved provenance.
 
-Current behavior: upstream generation and provenance creation require manual
+At drafting time, upstream generation and provenance creation required manual
 commands. The solver imports saved JSON but does not retrieve/generate data.
 Pydantic is not a project dependency. There is no generation command or
 persistent generation cache. Current API docs correctly describe that boundary.
 The research target additionally includes HLD/QAOA and solver evaluation;
 this change only automates data preparation.
 
-Starting tree is already dirty from earlier work in this chat and user edits.
+At the original drafting checkpoint, the starting tree was already dirty from earlier work in this chat and user edits.
 All of it is pre-existing for this feature. Full path/hash inventory and status
 were saved before this draft in `/tmp/quresal-002-starting-files.json` and
 `/tmp/quresal-002-starting-status.txt`. Preserve those changes, the saved sample,
 and spec 001; distinguish this feature's changes in the final inventory.
+
+Implementation checkpoint (2026-12-03): working tree is clean at commit
+`8da0ad7`. Starting tracked-file hashes are recorded in
+`/tmp/quresal-002-implementation-start.json`; the earlier inventory above is
+historical. Spec 001 is now Accepted. No prior edits belong to this implementation.
 
 ## Requirements and examples
 
@@ -188,6 +193,7 @@ Concurrent writers sharing an output name or cache recipe are outside scope.
 | Q-4 / Technical planning | Defaults or six required options? | Sample defaults versus explicit settings every time. | “Use the existing sample settings as defaults (Recommended)”. | AC-1, S1 |
 | Q-5 / Technical planning | Which default `data/`? | Repository data versus launch-directory data. | “This repository’s data/ directory, regardless of launch location (Recommended)”. | AC-1, S1/S4 |
 | Q-6 / Technical planning | Who chooses remaining implementation details? | Agent chooses documented details versus further user review of each choice. | “Choose sensible details and document them in the draft spec (Recommended)”. | Remaining CLI, naming, cache/verification, failure handling; S1–S4 |
+| Q-7 / Approval | Implementation authorization | Existing spec and complete four-slice plan. | User: “PLEASE IMPLEMENT THIS PLAN” on 2026-12-03. Spec and implementation plan approved. | AC-1–AC-5, S1–S4 |
 
 Under Q-6 delegation, this draft selects the exact options, full-parameter
 filename, XDG/home cache with override, hash-verified immutable source retrieval,
@@ -198,8 +204,8 @@ Confirmed understanding: one command automatically prepares and reuses the
 released generator, accepts all six settings with sample defaults, and creates
 one faithfully generated dataset/provenance pair under repository `data/` by
 default. Names are generated; replacement requires `--overwrite`. The solver
-and project dependency graph remain unchanged. Review this complete Draft
-before implementation, as required by the repository workflow.
+and project dependency graph remain unchanged. The user subsequently approved
+this agreement and explicitly requested implementation on 2026-12-03.
 
 ## Acceptance criteria
 
@@ -218,7 +224,8 @@ QAOA-size limit. First setup requires network/uv and may download Python.
 
 ## Test-driven implementation plan
 
-Only proposals at this stage: do not add or run these tests before approval.
+The following was the approved proposal. Tests were added and executed only
+after the implementation request; observed evidence is recorded below.
 Use `tests/test_generate_dataset.py` for script-level tests, loading the script
 with `importlib` as the existing CLI tests do. Helpers remain private. Tests
 must not fetch packages, require a real cache, or use the network by default.
@@ -234,96 +241,184 @@ label those as orchestration tests, not proof of upstream generation.
 
 For S1:
 
-- [ ] **Red:** Add parser/path/CLI tests before implementing the script.
-- [ ] **Green:** Add stdlib launcher, defaults, validation, generated paths and help.
-- [ ] **Refactor:** Centralize parameter/name handling if useful; rerun S1.
+- [x] **Red:** Add parser/path/CLI tests before implementing the script.
+- [x] **Green:** Add stdlib launcher, defaults, validation, generated paths and help.
+- [x] **Refactor:** Centralize parameter/name handling if useful; rerun S1.
 
 For S2:
 
-- [ ] **Red:** Add source-integrity/cache/uv tests before setup orchestration.
-- [ ] **Green:** Implement verified two-file downloads, recipe cache, isolated
+- [x] **Red:** Add source-integrity/cache/uv tests before setup orchestration.
+- [x] **Green:** Implement verified two-file downloads, recipe cache, isolated
   runtime creation/probing, and warm offline reuse.
-- [ ] **Refactor:** Separate retrieval/probing subprocess boundaries if useful;
+- [x] **Refactor:** Separate retrieval/probing subprocess boundaries if useful;
   rerun S1/S2 and retain ordinary failure messages.
 
 For S3:
 
-- [ ] **Red:** Add worker/sidecar tests before generation/persistence logic.
-- [ ] **Green:** Call the unmodified upstream generator in its interpreter,
+- [x] **Red:** Add worker/sidecar tests before generation/persistence logic.
+- [x] **Green:** Call the unmodified upstream generator in its interpreter,
   serialize output and complete provenance using actual runtime/hash evidence.
-- [ ] **Refactor:** Separate worker payload parsing from sidecar assembly if
+- [x] **Refactor:** Separate worker payload parsing from sidecar assembly if
   useful; rerun S1–S3. No random-generator rewrite.
 
 For S4:
 
-- [ ] **Red:** Add collision/overwrite/failure tests before publication handling.
-- [ ] **Green:** Add preflight, staged writes, exclusive no-overwrite creation,
+- [x] **Red:** Add collision/overwrite/failure tests before publication handling.
+- [x] **Green:** Add preflight, staged writes, exclusive no-overwrite creation,
   ordinary-failure rollback and CLI exit/reporting.
-- [ ] **Refactor:** Consolidate cleanup if useful; rerun generation tests and
+- [x] **Refactor:** Consolidate cleanup if useful; rerun generation tests and
   existing loader/solver regressions. Keep valid expected assertions unchanged.
 
 Then perform real integration checks (network is unsuitable for mandatory unit
 tests, so record these explicitly rather than hiding a skip):
 
-- [ ] Generate defaults with a fresh disposable `--cache-dir` and `--output-dir`;
+- [x] Generate defaults with a fresh disposable `--cache-dir` and `--output-dir`;
   compare dataset bytes with the existing saved sample and independently check
   both source hashes, runtime pins, provenance fields, and dataset checksum.
-- [ ] Reuse that cache with network/uv access made unavailable in a controlled
+- [x] Reuse that cache with network/uv access made unavailable in a controlled
   integration invocation; verify matching dataset/provenance and no setup calls.
-- [ ] Generate small custom instances for all four correlation families and
+- [x] Generate small custom instances for all four correlation families and
   verify dimensions, original positive integer coefficients within R, original
   budget formula, selected metadata and checksums; load through
   `load_selective_mckp_data` and run the existing solver on one generated sample.
-- [ ] If the sandbox blocks real setup, document commands/errors and keep AC-2/
-  AC-3 incomplete rather than treating mocked tests as real-generation evidence.
+- [x] Record the initial sandbox DNS failure; repeat the actual cold setup with
+  approved network access. Both real cold/warm checks completed successfully.
 
 Documentation/verification work (no behavioral Red required):
 
-- [ ] Update `README.md` and `data/README.md` with the convenient generation
+- [x] Update `README.md` and `data/README.md` with the convenient generation
   command, default names, configurable settings, cache setup/reuse and errors.
-- [ ] Add `docs/api/generation.md`, link it from the API index, and clarify the
+- [x] Add `docs/api/generation.md`, link it from the API index, and clarify the
   boundary between generation and the unchanged loader/solver CLI.
-- [ ] Run `uv sync --locked`, all repository gates, and task-only diff review.
+- [x] Run `uv sync --locked`, all repository gates, and task-only diff review.
   Use/disclose the documented venv fallback if uv/cache/network is blocked.
-- [ ] Record observed Red/Green/refactor outcomes, AC evidence, self-review or
+- [x] Record observed Red/Green/refactor outcomes, AC evidence, self-review or
   separate-review results, and final task-only A/M/D/R file tree.
 
 ## Verification evidence
 
-Draft only. Inspected current docs, implementation, tests, manual generation
-recipe, saved provenance and the pinned upstream source files. No generation
-script/tests have been added or run. Proposed failures are not observed evidence.
+Implementation started from a clean tree at `8da0ad7`. Baseline command
+`.venv/bin/python -m pytest` passed **80 tests** in 5.17s. Initial
+`uv sync --locked` could not write the configured cache; retrying with
+`UV_CACHE_DIR=/tmp/quresal-002-project-uv` hit sandbox DNS restrictions.
+Baseline/TDD therefore used the repository-authorized existing-venv fallback.
+A later network-enabled locked sync succeeded; final gates used uv.
 
-| Slice / AC IDs | Red command and observed intended failure | Green command and result | Refactor/regression result |
+All four slices used the actual focused command
+`.venv/bin/python -m pytest tests/test_generate_dataset.py -q`.
+Red logs are `/tmp/quresal-002-s1-red.log` through
+`/tmp/quresal-002-s4-red.log`; these are implementation-session artifacts.
+
+| Slice / AC IDs | Observed Red | Observed Green | Refactor / regression |
 | --- | --- | --- | --- |
-| S1 / AC-1 | Pending | Pending | Pending |
-| S2 / AC-2 | Pending | Pending | Pending |
-| S3 / AC-3 | Pending | Pending | Pending |
-| S4 / AC-4, AC-5 | Pending | Pending | Pending |
+| S1 / AC-1 | 20 setup errors: missing proposed `scripts/generate_dataset.py` (`FileNotFoundError`), the intended missing interface. | 20 passed after launcher/parser/path implementation. | No behavioral refactor needed; later slices retain all 20 cases. |
+| S2 / AC-2 | 10 failed, 20 passed: missing pinned constants/cache helpers. | 30 passed after verified retrieval and runtime orchestration. | Formatting and import cleanup; 30 passed. |
+| S3 / AC-3 | 7 failed, 30 passed: missing `_WORKER`/`_generate_pair`. | 37 passed, including real worker execution against controlled import fixtures. | Separated worker execution from provenance assembly; formatting; 37 passed. |
+| S4 / AC-4, AC-5 | 22 failed, 37 passed: missing publication and full `main` orchestration. | 59 passed after staged publication, exclusive creation, rollback, and CLI wiring. | Review tests found a setup `FileExistsError` incorrectly returned 2 (1 failed, 63 passed). Added a private output-conflict exception; 66 passed with additional backup-staging coverage. |
 
-| Criterion | Evidence required | Observed result |
+Additional review tests cover broken-symlink conflicts, standalone help/invalid
+arguments from another launch directory, and preservation of recovery backups
+when a persistent filesystem error also prevents restoration. Those cases
+already passed where behavior existed; no artificial Red was manufactured.
+Existing assertions were retained. Unit tests use no network or package setup.
+The controlled worker and mocked saved-sample response tests establish worker
+and launcher orchestration, not actual upstream generation.
+
+### Real generation and integration
+
+Cold-cache command (fresh cache/output paths beneath `/tmp`):
+
+```bash
+.venv/bin/python scripts/generate_dataset.py --cache-dir /tmp/quresal-002-integration/cache --output-dir /tmp/quresal-002-integration/cold
+```
+
+The initial sandbox invocation returned 1 for DNS failure and wrote no outputs.
+The network-enabled retry downloaded both immutable sources, verified their
+hashes, created the pinned environment, generated `N=4`, `M=2`, `B=10`, and
+returned 0. Both dataset and provenance bytes exactly match the checked-in
+pair. Dataset SHA-256 is
+`54865813dd763cd0884cec0db3ee0bed3fc5982641878569f194725e8bca8a6f`.
+
+Integration verification ran:
+
+```bash
+.venv/bin/python /tmp/quresal-002-integration/verify.py
+```
+
+The verifier independently compared source hashes with saved provenance,
+compared both default files byte-for-byte, and then set `PATH` empty and
+replaced retrieval/uv lookup with functions that raise. The actual cached
+interpreter still generated identical bytes in `warm/`, with no retrieval or
+uv lookup. All checks passed. Output is recorded in
+`/tmp/quresal-002-integration/verification.log`.
+
+For each of the four supported correlations, the verifier called the real
+launcher with `N=5`, `M=3`, `R=20`, `f=0.25`, `seed=42` and the same warm cache.
+Observed budgets were 14 for uncorrelated/weakly/strongly and 16 for
+inversely_strongly. All dimensions, positive integer coefficient bounds,
+original budget formula, six parameters, runtime/source metadata, and dataset
+checksums passed independent checks. Every generated instance loaded through
+`load_selective_mckp_data`.
+
+The generated default also ran through the unchanged solver CLI from a foreign
+launch directory with exit 0 and expected dimensions, budget, method, and raw
+totals fields. Output is `/tmp/quresal-002-integration/solver-output.txt`.
+This is workflow evidence, not a heuristic feasibility or optimality guarantee.
+No checked-in sample was replaced and no benchmark sweep was run.
+
+| Criterion | Observed evidence | Result |
 | --- | --- | --- |
-| AC-1 | S1 parser/path/validation tests | Pending |
-| AC-2 | S2 orchestration tests and real cold/warm smoke checks | Pending |
-| AC-3 | S3 tests, exact default reproduction and real custom generations | Pending |
-| AC-4 | S4 conflict/overwrite/injected-failure tests | Pending |
-| AC-5 | Existing loader/solver integration, docs review, dependency preservation | Pending |
+| AC-1 | Parser/default/custom/XDG/invalid/help tests, foreign cwd paths, standalone CLI checks. | Satisfied |
+| AC-2 | Cold/warm/corrupt/hash-mismatch/runtime-rebuild/setup tests plus actual verified cold setup and offline warm generation. | Satisfied |
+| AC-3 | Worker/forwarding/provenance tests, exact default pair reproduction, four real custom correlations and independent checks. | Satisfied |
+| AC-4 | Dataset/sidecar-only conflicts; absent/complete/one-file overwrite states; first/second publication and data/backup staging failures; exclusive creation and rollback tests. | Satisfied |
+| AC-5 | Actual loader/solver integration; updated root/data/API docs; full regression gates; hashes confirm dependency manifests, saved pair, and spec 001 unchanged. | Satisfied |
+
+Final uv commands used `UV_CACHE_DIR=/tmp/quresal-002-project-uv` to avoid
+the read-only configured cache. Locked sync was network-enabled; final test,
+lint, and formatting runs completed in the normal sandbox.
 
 | Repository check | Observed result |
 | --- | --- |
-| `uv sync --locked` | Not run during drafting |
-| `uv run --locked pytest` | Not run during drafting |
-| `uv run --locked ruff check .` | Not run during drafting |
-| `uv run --locked ruff format --check .` | Not run during drafting |
-| `git diff --check` | Passed during drafting. Separate `git diff --no-index --check /dev/null docs/specs/002-configurable-dataset-generation.md` had no whitespace diagnostics (exit 1 denotes added content). Relative Markdown links resolve; snapshot comparison confirms only this spec was added. |
+| `uv sync --locked` | Passed with the cache override; only the local editable project was rebuilt. No dependency or lockfile changes. |
+| `uv run --locked pytest` | 146 passed in 5.62s (80 existing + 66 generation cases). |
+| `uv run --locked ruff check .` | Passed. |
+| `uv run --locked ruff format --check .` | Passed; 26 files already formatted. |
+| `git diff --check` | Passed. New files were also checked against `/dev/null`; no whitespace diagnostics. |
 
-Review: Draft self-review; no separate agent/reviewer used. Design follows all
-six recorded answers and the delegated technical choices. No open decision.
+Relative Markdown file links resolve. Starting-hash comparison confirms
+`pyproject.toml`, `uv.lock`, the checked-in sample/provenance, and spec 001
+are unchanged. Final status/diff inventory contains only the seven files below.
+
+Review: **self-review**, no separate reviewer/agent used. Reviewed CLI and
+cache boundaries, provenance byte fidelity, output protection/recovery, docs,
+and the actual tracked diff plus new files against AC-1–AC-5. The setup-error
+exit-code finding was fixed and verified. No unresolved findings.
 
 ## Completion and limitations
 
-Status Draft; awaiting spec approval before implementation under `AGENTS.md`.
-Only this spec is added by this feature so far. No acceptance criterion is
-implemented. The intended command depends on network/uv for first setup and
-on the pinned runtime packages being obtainable; ready caches work offline.
-Concurrent publication and crash-atomic paired output are not promised.
+Status **Implemented**; AC-1–AC-5 are satisfied. Final user acceptance is pending.
+Cold setup requires network/uv and obtainable pinned runtime packages; a valid
+cache works offline. Concurrent writers and crash-atomic two-file publication
+remain outside scope. Persistent filesystem errors can prevent rollback; in
+that case recovery backups are retained and identified in the error message.
+Generation makes no solver-quality claim and does not implement HLD or QAOA.
+
+Task-only repository inventory, compared with the clean implementation start:
+
+```text
+quresal/
+├── README.md                                      [M]
+├── data/
+│   └── README.md                                  [M]
+├── docs/
+│   ├── api/
+│   │   ├── README.md                              [M]
+│   │   └── generation.md                          [A]
+│   └── specs/
+│       └── 002-configurable-dataset-generation.md [M]
+├── scripts/
+│   └── generate_dataset.py                        [A]
+└── tests/
+    └── test_generate_dataset.py                   [A]
+```

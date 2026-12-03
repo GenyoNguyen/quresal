@@ -1,11 +1,11 @@
 # Current API reference
 
 These pages describe the implementation in `src/quresal` and
-`scripts/solve_allocation.py`. Read them as the current behavior, and read
+the scripts in `scripts/`. Read them as the current behavior, and read
 [PROBLEM_STATEMENT.md](../../PROBLEM_STATEMENT.md) as the target research
-problem. The current workflow covers Selective-MCKP loading and classical
-annealing alongside the legacy RAM model; the quantum research stages remain
-planned.
+problem. The current workflow covers configurable generation, Selective-MCKP
+loading, and classical annealing alongside the legacy RAM model; the quantum
+research stages remain planned.
 
 ## Required context before drafting a spec
 
@@ -21,6 +21,7 @@ behavior and the target problem in the spec.
 | Upstream Selective-MCKP inputs, weighted choices, skip options | [Selective-MCKP model](selective-mckp.md) | [selective_mckp.py](../../src/quresal/selective_mckp.py) |
 | QUBO coefficients, penalties, annealing, result decoding | [QUBO and solver](qubo.md) | [qubo.py](../../src/quresal/qubo.py) |
 | Command arguments, printed results, running examples | [Command-line runner](cli.md) | [solve_allocation.py](../../scripts/solve_allocation.py) |
+| Dataset generation, provenance, cache setup and reuse | [Generation](generation.md) | [generate_dataset.py](../../scripts/generate_dataset.py) |
 | Regression expectations or verification coverage | Relevant pages above and the test coverage below | [test_qubo.py](../../tests/test_qubo.py) |
 
 The package [initializer](../../src/quresal/__init__.py) contains only a
@@ -43,6 +44,11 @@ uses the same converter/annealer. A saved 4×2 sample and its upstream
 generation recipe/provenance are included. The CLI reports actual selections,
 raw totals and feasibility without repairing invalid results or claiming
 optimality. This branch does not run a classical reference comparison.
+
+A separate standard-library generation launcher retrieves verified pinned upstream
+sources, caches an isolated runtime, and writes one configurable dataset and
+provenance pair. A valid cache supports offline generation without uv. See
+[generation](generation.md); the solver CLI itself does not generate data.
 
 HLD, an exact HiGHS experiment interface, full QUBO equivalence validation,
 Ising mapping, and QAOA remain unimplemented. Installed quantum dependencies
@@ -78,6 +84,11 @@ runs, controlled feasible/infeasible selections and totals, and invalid/mixed
 schema errors. New-format tests do not require annealing feasibility or
 optimality. No tests establish exhaustive QUBO energy equivalence,
 multiple-seed performance, or intermediate annealing behavior.
+
+[test_generate_dataset.py](../../tests/test_generate_dataset.py) covers offline
+generation orchestration, worker execution with controlled imports, provenance,
+cache behavior, and publication recovery. Separate real cold/warm and custom
+generation evidence is recorded in [spec 002](../specs/002-configurable-dataset-generation.md).
 
 ## Keeping these pages current
 

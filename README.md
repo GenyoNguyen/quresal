@@ -23,8 +23,9 @@ from the paper's generator, not a replication of its large-scale experiments.
 See [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md) for the formulation and
 evaluation plan.
 
-**Implementation status:** The saved Selective-MCKP sample now runs through
-validated loading, weighted exactly-one choices with explicit skips, QUBO
+**Implementation status:** Configurable dataset generation now prepares a
+verified upstream generator and cached isolated runtime. Saved instances run
+through validated loading, weighted exactly-one choices with explicit skips, QUBO
 conversion, and classical simulated annealing. Feasibility and raw cost/profit
 are reported even when the annealer returns an invalid allocation; no optimality
 or feasibility guarantee is provided. HLD and QAOA remain unimplemented.
@@ -48,6 +49,32 @@ uv sync --locked
 - `src/quresal/qubo.py` — Qiskit QUBO conversion and the small
   simulated-annealing solver.
 - `scripts/solve_allocation.py` — runner for Selective-MCKP and legacy RAM JSON.
+- `scripts/generate_dataset.py` — configurable upstream generation and provenance.
+
+## Generate a dataset
+
+From the repository root, use any Python 3.11+ interpreter:
+
+```bash
+python scripts/generate_dataset.py
+python scripts/generate_dataset.py --groups 5 --options 3 --amplitude 20 --correlation weakly --budget-factor 0.25 --seed 42
+```
+
+Defaults reproduce the saved sample settings and create
+`data/selective_mckp_N4_M2_R10_uncorrelated_f0.5_seed7.json` plus its
+`.provenance.json` sidecar. The default `data/` directory belongs to this
+repository regardless of launch location. All six parameters are configurable;
+filenames include them. Use `--output-dir` to choose a destination and
+`--overwrite` to replace matching outputs; either existing file otherwise
+causes exit 2.
+
+First setup requires network access and uv on PATH. It verifies the pinned
+upstream sources and prepares Python 3.13.5, NumPy 2.5.4, and Pydantic 2.14.4
+in an isolated cache, without changing project dependencies. A valid warm cache
+works offline without uv. Use `--cache-dir` to override the default XDG/home
+cache. Setup/generation/write failures exit 1 with stderr details. See the
+[generation reference](docs/api/generation.md) for all defaults, cache behavior,
+and output-recovery limits.
 
 ## Run
 
