@@ -1,43 +1,99 @@
 # Quresal
 
-Small QUBO examples for allocating RAM among workloads. Each dataset is a
-workload-by-increment utility table: a row is a workload and each value is the
-utility of assigning its next optional 1 GB increment. Minimum RAM allocations
-are fixed; the QUBO chooses the additional allocations within the server's
-remaining capacity.
+Quantum resource allocation for a static, discrete **multiple-choice knapsack
+problem**: select at most one configuration per recipient to maximize total
+profit under one shared resource budget. The quantum formulation adds a
+zero-cost, zero-profit option per recipient to express the same problem with
+exactly one choice per group.
+
+The selected dataset family and classical algorithmic baseline come from
+Jakub Krajniak (2026), [*A hybrid Lagrangian-decomposition algorithm for the
+large-scale selective multiple-choice knapsack problem*](https://doi.org/10.1111/itor.70276).
+Use the [v1.1.2 reproducibility release](https://github.com/jkrajniak/knapsack-hld/releases/tag/v1.1.2)
+and its [instance generator](https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py)
+to create small numerical benchmarks for QAOA. Each upstream instance stores
+`N` groups, `M` options per group, `items[i][j] = [profit, cost]`, and budget
+`B`. No LLM training or inference is involved.
+
+Compare the quantum allocator with the released **HLD** algorithm and an
+**exact HiGHS** reference on identical instances. The initial project setting
+is `N=4`, `M=2`, `R=10`, `correlation="uncorrelated"`, `f=0.5`, `seed=7`,
+with an explicit zero option added to each group. These are small instances
+from the paper's generator, not a replication of its large-scale experiments.
+See [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md) for the formulation and
+evaluation plan.
+
+**Implementation status:** The saved Selective-MCKP sample now runs through
+validated loading, weighted exactly-one choices with explicit skips, QUBO
+conversion, and classical simulated annealing. Feasibility and raw cost/profit
+are reported even when the annealer returns an invalid allocation; no optimality
+or feasibility guarantee is provided. HLD and QAOA remain unimplemented.
+The original RAM examples and their SciPy MILP comparison remain supported.
 
 # Installation
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
 ## Project layout
 
-- `data/ram_allocation_3x3.json` — 3 workloads × 3 optional RAM increments.
-- `data/ram_allocation_5x5.json` — 5 workloads × 5 optional RAM increments.
-- `src/quresal/model.py` — JSON loading and the constrained binary
-  allocation model.
+- `data/selective_mckp_4x2.json` — upstream-generated 4-group × 2-option
+  sample, budget 10; [provenance and regeneration](data/README.md).
+- `data/ram_allocation_3x3.json` — legacy example: 3 workloads × 3 optional RAM increments.
+- `data/ram_allocation_5x5.json` — legacy example: 5 workloads × 5 optional RAM increments.
+- `src/quresal/model.py` — legacy RAM-example loader and binary model.
+- `src/quresal/selective_mckp.py` — validated upstream loader and weighted
+  allocation model, with an in-memory zero choice per group.
 - `src/quresal/qubo.py` — Qiskit QUBO conversion and the small
   simulated-annealing solver.
-- `scripts/solve_allocation.py` — command-line runner for either dataset.
+- `scripts/solve_allocation.py` — runner for Selective-MCKP and legacy RAM JSON.
 
 ## Run
 
-The repository already includes its virtual environment. Run either dataset
-from the repository root:
+After installation, run the saved benchmark sample from the repository root:
+
+```bash
+uv run --locked python scripts/solve_allocation.py data/selective_mckp_4x2.json
+```
+
+This runs offline and reports the selected options, original profits/costs,
+budget usage, and actual feasibility. The sample has 12 allocation variables
+and, with the current converter, 16 total QUBO variables. It runs simulated
+annealing; it does not run QAOA or an HLD/MILP comparison.
+
+The existing RAM commands also remain available:
 
 ```bash
 .venv/bin/python scripts/solve_allocation.py data/ram_allocation_3x3.json
 .venv/bin/python scripts/solve_allocation.py data/ram_allocation_5x5.json
 ```
 
-The command reports the QUBO energy, the RAM allocation found, its utility,
-and the optimum from SciPy's MILP solver. The latter is a classical reference
-for checking the small examples.
+The RAM commands report QUBO energy, RAM allocation, utility, and the SciPy
+MILP reference. Their independent optional increments differ from the weighted
+mutually exclusive configurations in the new dataset.
 
 ## Test
 
 ```bash
 .venv/bin/python -m pytest
 ```
+
+## Agentic spec-driven development
+
+Describe the outcome you want in your next prompt. The agent follows
+[AGENTS.md](AGENTS.md): it reads the [problem statement](PROBLEM_STATEMENT.md)
+and [relevant API docs](docs/api/README.md), chooses a descriptive spec filename,
+and asks about unclear intent and unresolved technical choices. It follows up
+as many times as needed before presenting the requirements and a test-driven
+implementation plan using Red → Green → Refactor slices. Approve the clarified
+spec to start implementation; accept the result after reviewing the evidence.
+
+- [Workflow and human checkpoints](docs/WORKFLOW.md)
+- [Reusable prompts](docs/PROMPTS.md)
+- [Spec template](docs/specs/TEMPLATE.md)
+- [Current Python API and CLI reference](docs/api/README.md)
+
+Implementation responses include verification results and a directory tree of
+all files changed by the task. GitHub Actions runs the test, lint, and formatting
+checks using the locked environment.

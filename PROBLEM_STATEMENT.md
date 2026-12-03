@@ -1,244 +1,171 @@
-# Continuous RAM Resource Allocation in a Small Computing Cluster
+# Static Discrete Resource Allocation with Multiple-Choice Knapsack
 
-This document distinguishes the resource-allocation problem from the
-technical formulation and the plan for evaluating a QAOA implementation.
+This document defines the resource-allocation problem, its QUBO formulation,
+and the plan for evaluating a QAOA implementation against the selected
+classical baseline.
 
 ## 1. Problem Statement
 
-Resource allocation is the process of distributing limited computing
-resources among competing workloads. This project studies **RAM
-allocation in a small computing server**, where several workloads share
-a fixed physical-memory capacity.
+This project studies **static, discrete resource allocation under a single
+shared budget**. Each recipient has a finite set of configurations. Each
+configuration has a known resource cost and a known utility. The objective
+is to select configurations that maximize total utility without exceeding
+the available budget.
 
-A workload may represent a web server, database, data-analytics job, or
-caching service. Each workload benefits from receiving RAM, but the
-benefit is not necessarily proportional to the amount allocated. In
-general, additional memory is most valuable when a workload is
-memory-constrained; its marginal benefit tends to decrease as more
-memory is assigned.
+The selected benchmark is the **Selective Multiple-Choice Knapsack Problem
+(Selective-MCKP)**: at most one configuration may be selected per recipient,
+and a recipient may be skipped. An equivalent exactly-one MCKP formulation
+adds a zero-cost, zero-utility option to each recipient. That option makes
+skipping explicit without changing the original optimization problem.
 
-The objective is to determine how much RAM to allocate to each workload
-so that the total system utility is maximized while respecting the
-server's memory capacity and each workload's allocation limits.
+All recipients, costs, utilities, and the budget are fixed before solving.
+There is no time index, scheduling decision, or assignment of tasks to
+individual cluster nodes. Costs are generic resource units; the benchmark
+does not require interpreting them as measured RAM consumption.
 
-This is a divisible-resource allocation problem: RAM may be shared among
-workloads rather than assigning each workload as a whole to one machine.
-The problem is intentionally limited to a single server with a fixed
-capacity and known workloads.
+## 2. Selected Dataset and Baseline Paper
 
-## 2. Initial Scenario
+The dataset source and algorithmic baseline are from Jakub Krajniak (2026),
+[*A hybrid Lagrangian-decomposition algorithm for the large-scale selective
+multiple-choice knapsack problem*](https://doi.org/10.1111/itor.70276),
+International Transactions in Operational Research.
 
-Consider a server with **32 GB of RAM available for allocation**. It
-hosts four workloads:
+Use the paper's reproducibility package,
+[`knapsack-hld`, release v1.1.2](https://github.com/jkrajniak/knapsack-hld/releases/tag/v1.1.2),
+and its
+[deterministic instance generator](https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py).
+The [data archive](https://doi.org/10.5281/zenodo.20722280) contains results
+and a seed/checksum manifest; the benchmark instances are regenerated rather
+than distributed as materialized instance files.
 
-  Workload           Minimum RAM (GB)   Maximum useful RAM (GB) Priority
-  ---------------- ------------------ ------------------------- -----------
-  Web server                        4                        10 High
-  Database                          8                        16 Very high
-  Data analytics                    6                        14 Medium
-  Cache service                     2                         8 Low
-  **Total**                    **20**                    **48** 
+The quantum experiments will use **small instances generated with this
+released generator**. These are adaptations of the paper's benchmark family,
+not a reproduction of its large-scale experiments. They require numerical
+profit/cost tables, with no LLM training, quantization, or inference.
 
-The minimum requirements sum to 20 GB, so the instance is feasible and
-leaves 12 GB for additional allocation. The sum of the maximum useful
-allocations is 48 GB, which exceeds the server capacity. Therefore, not
-every workload can receive its maximum useful allocation.
+### 2.1 Dataset interpretation
 
-The priority labels are qualitative descriptions for the scenario. They
-should not be used directly as numerical coefficients until a
-quantitative utility model has been specified.
+Each upstream JSON instance contains:
 
-### 2.1 Workload interpretation
+| Field | Meaning |
+| --- | --- |
+| `N` | Number of recipient groups (decision classes) |
+| `M` | Number of generated configurations per group, excluding the added zero option |
+| `items[i][j]` | `[profit, cost]` for configuration `j` of group `i` |
+| `B` | Total resource budget |
+| `correlation` | Profit/cost regime: `uncorrelated`, `weakly`, `strongly`, or `inversely_strongly` |
+| `f` | Budget factor used to generate `B` |
+| `seed`, `generator_version` | Generation metadata |
 
--   **Web server:** Additional RAM can support more concurrent requests
-    and reduce memory pressure.
--   **Database:** Additional RAM can improve query performance by
-    keeping more frequently accessed data and indexes in memory.
--   **Data analytics:** Additional RAM can allow larger portions of a
-    dataset to be processed in memory and reduce disk access.
--   **Cache service:** Additional RAM can increase the cache hit rate,
-    although the benefit generally diminishes as the cache grows.
+Profit is the allocation utility, and cost is its resource consumption.
+Configurations are mutually exclusive alternatives, not increments that can
+be added together. The data do not assume diminishing marginal utility or
+any continuous utility curve.
 
-These are illustrative assumptions. A real deployment would estimate
-utility from measurements, workload profiles, or a performance model.
+The generator draws positive integer profits and costs bounded by an
+amplitude parameter `R` (default 1000). Its budget is
+
+\[
+B = \max\left(1,\operatorname{round}(f N \bar c)\right),
+\]
+
+where \(\bar c\) is the mean cost over all generated configurations, before
+adding zero options. Smaller `f` gives a tighter budget. Preserve the
+upstream `[profit, cost]` order. Record `R` separately alongside the saved
+instance and generator parameters, since the upstream JSON schema does not
+include it.
 
 ## 3. Technical Formulation
 
-The allocation is continuous in the conceptual model. A QUBO
-implementation must represent it at a selected finite granularity, such
-as 1 GB or 0.5 GB. The following formulation defines that translation.
-
 Let:
 
--   \(N\) be the number of workloads.
--   \(C\) be the server's available RAM capacity, in GB.
--   (x_i) be the RAM allocated to workload (i), in GB.
--   (m_i) be the minimum RAM requirement of workload (i).
--   (M_i) be the maximum useful RAM allocation of workload (i).
--   (U_i(x_i)) be the utility obtained by allocating (x_i) GB to
-    workload (i).
+- \(N\) be the number of recipient groups.
+- \(M\) be the number of generated configurations per group.
+- \(p_{ij}\) be the profit of configuration \(j\) in group \(i\).
+- \(c_{ij}\) be its integer resource cost.
+- \(B\) be the fixed shared budget.
+- \(x_{ij}\in\{0,1\}\) indicate whether that configuration is selected.
 
-The initial optimization problem is:
+The upstream Selective-MCKP is
 
 \[
-```{=tex}
 \begin{aligned}
-\max_{x_1,\ldots,x_N}\quad
-    & \sum_{i=1}^{N} U_i(x_i) \\
+\max_x\quad & \sum_{i=1}^{N}\sum_{j=1}^{M} p_{ij}x_{ij} \\
 \text{subject to}\quad
-    & \sum_{i=1}^{N} x_i \le C, \\
-    & m_i \le x_i \le M_i,\quad i=1,\ldots,N.
+& \sum_{j=1}^{M}x_{ij}\le 1, && i=1,\ldots,N, \\
+& \sum_{i=1}^{N}\sum_{j=1}^{M}c_{ij}x_{ij}\le B, \\
+& x_{ij}\in\{0,1\}.
 \end{aligned}
-```
 \]
 
-The lower and upper bounds ensure that each workload receives at least
-its minimum requirement and no more than its maximum useful allocation.
-Non-negativity is already implied when (m_i `\ge 0`{=tex}).
+### 3.1 Equivalent exactly-one allocation model
 
-For the example scenario:
+Add configuration \(j=0\) to each group with
+\(p_{i0}=c_{i0}=0\). The quantum allocator then solves
 
-\[ C=32 \]
-
-and the allocation bounds are:
-
-\[ 4`\le `{=tex}x\_{`\text{web}`{=tex}}`\le10`{=tex}, \]
-
-\[ 8`\le `{=tex}x\_{`\text{database}`{=tex}}`\le16`{=tex}, \]
-
-\[ 6`\le `{=tex}x\_{`\text{analytics}`{=tex}}`\le14`{=tex}, \]
-
-\[ 2`\le `{=tex}x\_{`\text{cache}`{=tex}}`\le8`{=tex}. \]
-
-The capacity constraint is:
-
-\[ x\_{`\text{web}`{=tex}}+x\_{`\text{database}`{=tex}}+
-x\_{`\text{analytics}`{=tex}}+x\_{`\text{cache}`{=tex}}`\le32`{=tex}. \]
-
-### 3.1 Why maximize utility?
-
-The objective should represent the system's benefit from the allocation,
-rather than simply maximizing the amount of RAM distributed. The server
-has a fixed capacity, and allocating more memory to one workload means
-less memory is available to others.
-
-A useful starting assumption is **diminishing marginal utility**: each
-additional unit of RAM provides no more benefit than the previous unit.
-This captures the idea that a workload's first few additional gigabytes
-may be more valuable than later ones.
-
-One possible model is a piecewise-linear utility function. For example,
-suppose the database receives its required minimum of 8 GB. Its
-additional-memory utility could be defined as:
-
-\[ U\_{`\text{database}`{=tex}}(x)=
-```{=tex}
-\begin{cases}
-10(x-8), & 8\le x\le12,\\
-40+6(x-12), & 12 < x\le16.
-\end{cases}
-```
+\[
+\begin{aligned}
+\max_x\quad & \sum_{i=1}^{N}\sum_{j=0}^{M} p_{ij}x_{ij} \\
+\text{subject to}\quad
+& \sum_{j=0}^{M}x_{ij}=1, && i=1,\ldots,N, \\
+& \sum_{i=1}^{N}\sum_{j=0}^{M}c_{ij}x_{ij}\le B, \\
+& x_{ij}\in\{0,1\}.
+\end{aligned}
 \]
 
-The first 4 GB above the minimum provide 10 utility units per GB; the
-next 4 GB provide 6 utility units per GB. The utility is continuous at
-12 GB, and the marginal benefit decreases after that point.
+Selecting option zero corresponds exactly to skipping a group upstream.
+Dropping zero selections recovers the original solution with the same cost
+and profit. Requiring one of the original positive-cost options instead
+would change the benchmark and can make a tight-budget instance infeasible.
 
-This is an illustrative utility curve, not an empirical claim about
-database performance. Equivalent curves must be defined for the other
-workloads before the complete instance can be solved.
+If a later application requires guaranteed minimum resources, fixed minima
+can be reserved before allocating the remaining budget. Such minima are
+not part of the selected benchmark data.
 
-### 3.2 A note on priority
+### 3.2 Objective and resource interpretation
 
-Priority can be incorporated into the utility model, for example by
-scaling a workload's utility or its marginal utility. However, priority
-should not be added as an arbitrary bonus without defining what it
-means. A high-priority workload might receive greater utility weight, a
-stronger minimum guarantee, or a service-level constraint. These choices
-represent different policies and can produce different allocations.
+The objective maximizes total profit, not the amount of resource consumed.
+An optimal allocation may leave some budget unused. Use the supplied
+profits and costs directly; adding priority weights, imposing concavity,
+or replacing configuration costs with unit costs changes the problem.
+
+This is a single pooled-resource model. Task placement would additionally
+require node-assignment variables and separate capacity constraints for
+each node, which are outside the present experiment.
 
 ### 3.3 From the Allocation Model to QUBO
 
-A standard QUBO model uses binary decision variables. It cannot
-represent arbitrary real-valued allocations directly. The continuous
-allocation model must therefore be discretized for the QUBO experiment.
-
-Choose an allocation granularity (`\Delta`{=tex}), measured in GB. For
-workload (i), define:
-
-\[ K_i=`\frac{M_i-m_i}{\Delta}`{=tex}, \]
-
-assuming the range is divisible by (`\Delta`{=tex}). Let
-(b\_{ij}`\in`{=tex}{0,1}) indicate whether the (j)-th additional memory
-increment is assigned to workload (i). Then:
-
-\[ x_i=m_i+`\Delta`{=tex}`\sum`{=tex}*{j=1}\^{K_i}b*{ij}. \]
-
-For the initial experiment, choose (`\Delta=1`{=tex}) GB. The number of
-optional binary variables is:
-
-  Workload           Optional 1 GB increments
-  ---------------- --------------------------
-  Web server                                6
-  Database                                  8
-  Data analytics                            8
-  Cache service                             6
-  **Total**                            **28**
-
-The 20 GB of minimum allocation is fixed, so the binary variables
-represent the remaining allocation decisions. The server has 12 GB of
-capacity remaining after minimum requirements are met.
-
-The capacity constraint becomes:
-
-\[ `\Delta`{=tex}`\sum`{=tex}*{i=1}\^{N}`\sum`{=tex}*{j=1}\^{K_i}b\_{ij}
-`\le`{=tex} C-`\sum`{=tex}\_{i=1}\^{N}m_i. \]
-
-For this example, with (`\Delta=1`{=tex}):
-
-\[ `\sum`{=tex}*{i,j}b*{ij}`\le12`{=tex}. \]
-
-The utility function must also be expressed in terms of the binary
-increments. For a piecewise-linear utility with non-increasing marginal
-gains, the utility can be represented as a sum of incremental gains:
-
-\[ U_i(x_i)= `\sum`{=tex}*{j=1}\^{K_i}g*{ij}b\_{ij}, \]
-
-where (g\_{ij}) is the utility gained by assigning the (j)-th additional
-increment to workload (i). The increments should be ordered so that
-earlier increments have at least as much marginal utility as later
-increments.
-
-This gives a binary optimization objective:
-
-\[ `\max`{=tex}*{`\mathbf `{=tex}b}
-`\sum`{=tex}*{i=1}\^{N}`\sum`{=tex}*{j=1}\^{K_i}g*{ij}b\_{ij} \]
-
-subject to the binary capacity constraint above.
-
-To express this as a QUBO, the inequality constraint must be handled
-using a suitable penalty construction, such as a slack-variable
-encoding. The resulting unconstrained binary objective has the general
-form:
+The configuration choices are already discrete, so no discretization of a
+continuous allocation is needed. Use one binary variable for each option,
+including option zero, and a nonnegative integer slack \(s\) to turn the
+budget inequality into an equality:
 
 \[
-`\min`{=tex}\_{`\mathbf `{=tex}z} `\mathbf `{=tex}z\^`\mathsf{T}`{=tex}Q`\mathbf `{=tex}z,
+\sum_{i=1}^{N}\sum_{j=0}^{M}c_{ij}x_{ij}+s=B.
 \]
 
-where (`\mathbf `{=tex}z) contains the allocation variables and any
-auxiliary slack bits. The sign of the utility term must be reversed
-because the original problem is a maximization problem. The penalty
-coefficient must be chosen large enough to discourage infeasible
-allocations without making the optimization numerically ill-conditioned.
+Represent \(s\) with binary variables covering every integer from zero to
+\(B\). A penalty-based QUBO minimizes
 
-**Important modeling detail:** The binary variables above are optional
-increments, not independent choices of arbitrary memory blocks. If the
-marginal gains are ordered from highest to lowest, an optimal solution
-to this particular capacity-allocation model will naturally prefer
-higher-value increments first. If the model includes other constraints
-or non-concave utility curves, explicit precedence constraints may be
-needed to prevent selecting a later increment without selecting an
-earlier one.
+\[
+\begin{aligned}
+E(x,s)={}&-\sum_{i=1}^{N}\sum_{j=0}^{M}p_{ij}x_{ij} \\
+&+A\sum_{i=1}^{N}\left(\sum_{j=0}^{M}x_{ij}-1\right)^2 \\
+&+D\left(\sum_{i=1}^{N}\sum_{j=0}^{M}c_{ij}x_{ij}+s-B\right)^2.
+\end{aligned}
+\]
+
+The negative profit term converts maximization to minimization. The two
+penalties enforce exactly one option per group and the shared budget.
+Because all coefficients in the constraints are integers, choosing both
+penalties greater than \(\sum_{i,j}p_{ij}\) is a conservative sufficient
+bound for a feasible global minimum. Smaller penalties may be investigated
+only after checking that they preserve the constrained optimum.
+
+The one-hot representation uses \(N(M+1)\) allocation bits, plus slack bits.
+Count every auxiliary bit when sizing a QAOA simulation. Validate the QUBO's
+minimum against the exact constrained solution on small instances before
+evaluating approximate solvers.
 
 ## 4. Research Plan
 
@@ -246,122 +173,104 @@ earlier one.
 
 The central research question is:
 
-> How effectively can QAOA solve a discretized RAM resource-allocation
-> problem, compared with classical optimization methods, in terms of
-> solution quality, feasibility, computational cost, and scalability?
+> How effectively can QAOA solve static Selective-MCKP resource allocation,
+> compared with HLD and an exact classical reference, in terms of solution
+> quality, feasibility, computational cost, and scalability?
 
 The work proceeds through the following stages:
 
-1.  Define a resource-allocation scenario and specify workload
-    requirements.
-2.  Construct utility functions with a clear interpretation and, where
-    possible, empirical justification.
-3.  Formulate the constrained allocation problem mathematically.
-4.  Discretize the allocation variables and derive the binary
-    optimization model.
-5.  Convert the constrained binary model into a QUBO, carefully
-    designing and validating penalty terms.
-6.  Map the QUBO to an Ising Hamiltonian and implement QAOA using
-    Qiskit.
-7.  Compare QAOA against exact and heuristic classical baselines.
-8.  Study how allocation granularity and problem size affect solution
-    quality and computational cost.
+1. Generate and save small instances from the pinned upstream generator,
+   recording all generation parameters and checksums.
+2. Construct the equivalent exactly-one model with explicit zero options.
+3. Obtain exact classical solutions and verify the conversion preserves
+   costs, profits, and feasible decisions.
+4. Encode the model as a QUBO and validate its penalties and slack encoding.
+5. Map the QUBO to an Ising Hamiltonian and implement QAOA using Qiskit.
+6. Run HLD and the exact reference on the same instances.
+7. Evaluate repeated quantum runs and increase problem size within the
+   available simulation or hardware limits.
 
-The first milestone is a correct classical solution to the discretized
-model. Once the objective, constraints, and optimal allocation have been
-independently verified, the same model can be encoded as a QUBO and used
-for the quantum experiments.
+The existing code still implements optional unit-cost RAM increments and
+simulated annealing. Supporting weighted, mutually exclusive configurations,
+the upstream data format, HLD, and QAOA requires implementation changes;
+this document specifies the target experiment.
 
 ### 4.2 Evaluation and baselines
 
-The QAOA solution should be compared with classical methods on exactly
-the same discretized problem and utility function.
+Compare all methods on identical costs, profits, and budgets:
 
-Recommended baselines are:
+1. **HLD (selected paper baseline):** Use the released implementation. HLD
+   estimates a Lagrangian resource price, partitions groups into batches,
+   allocates batch budgets using the estimated demand, and solves the
+   resulting subproblems with an open-source MILP solver such as HiGHS.
+   Run it on the original selective instance and map skipped groups to
+   zero options for comparison.
+2. **Exact HiGHS reference:** Solve the complete constrained instance to
+   proven optimality. This supplies the reference objective for the small
+   quantum experiments; an HLD result is not an optimality certificate.
+3. **QAOA:** Solve the equivalent one-hot QUBO and evaluate decoded samples
+   against the original allocation constraints.
 
-1.  **Exact classical optimizer:** Solve the discrete allocation problem
-    to obtain an optimal reference solution. For this small instance,
-    exhaustive search, dynamic programming, or a suitable
-    mathematical-optimization solver may be practical.
-2.  **Greedy marginal-utility allocation:** Repeatedly assign the next
-    available RAM increment with the highest marginal utility, until the
-    remaining capacity is exhausted or no useful increment remains.
-3.  **QAOA:** Encode the discrete model as a QUBO/Ising problem and
-    evaluate the quality of sampled solutions.
-
-First-Fit and Best-Fit Decreasing are primarily bin-packing or placement
-heuristics. They are not direct baselines for this divisible-resource
-utility-maximization problem unless the research question is changed to
-include indivisible tasks or placement decisions. For the present
-scenario, an exact solver and a greedy marginal-utility method are more
-meaningful comparisons.
+Record the HLD configuration, partition count, solver versions, thread
+counts, and time limits. Keep the partition count no greater than `N` and
+identify changes from the paper's released settings. With one partition,
+HLD reduces to a full-instance MILP solve; tiny instances cannot establish
+the paper's claimed large-scale decomposition benefits. If the released
+`guarded_hld` wrapper is evaluated, label it separately from raw HLD.
 
 Useful evaluation metrics include:
 
--   **Total utility:** The objective value achieved by an allocation.
--   **Optimality gap:** The difference between the QAOA result and the
-    exact optimum, reported with a clearly stated normalization.
--   **Feasibility rate:** The fraction of sampled solutions that satisfy
-    all constraints.
--   **RAM utilization:** The fraction of available memory allocated.
--   **Runtime:** Report problem construction, classical optimization,
-    circuit execution, and post-processing separately where possible.
--   **Scalability:** Repeat experiments with more workloads, larger
-    capacity, and finer allocation granularity.
+- **Total profit:** Report for feasible allocations in original units.
+- **Optimality gap:** For positive exact optimum \(P^*\), report
+  \(100(P^*-P)/P^*\) percent. If \(P^*=0\), report the absolute gap.
+- **Feasibility rate:** Fraction of samples satisfying both group choices
+  and the shared budget. Report any repair procedure separately.
+- **Optimal-solution success rate:** Fraction of runs or samples attaining
+  the exact optimum, with the denominator stated.
+- **Resource utilization:** Selected cost divided by `B`.
+- **Runtime:** Separate encoding, classical optimization, quantum circuit
+  execution, and post-processing; include end-to-end wall time.
+- **Scalability:** Vary group count, options per group, budget factor, and
+  coefficient range; report the resulting total qubit count.
 
-For stochastic QAOA runs, report results across multiple random seeds or
-independent runs. Distinguish the best observed sample from average
-performance.
+Use multiple instance seeds and independent quantum runs. Report average
+performance and variability alongside the best feasible sample. Small-instance
+comparisons do not establish quantum advantage at the paper's original scale.
 
 ### 4.3 Initial experimental configuration
 
-  -----------------------------------------------------------------------
-  Parameter                           Initial value
-  ----------------------------------- -----------------------------------
-  Server RAM capacity                 32 GB
+| Parameter | Initial value |
+| --- | --- |
+| Dataset family | Released Selective-MCKP generator, v1.1.2 |
+| Recipient groups `N` | 4 |
+| Generated options per group `M` | 2 |
+| Explicit zero options | 1 per group, added after generation |
+| Profit/cost amplitude `R` | 10 |
+| Correlation | `uncorrelated` |
+| Budget factor `f` | 0.5 |
+| Instance seed | 7 |
+| Budget `B` | Computed by the generator from the generated costs |
+| Allocation bits | 12, plus budget-slack bits |
+| Quantum algorithm | QAOA (planned) |
+| Quantum simulation | Qiskit Aer |
+| Classical comparisons | Released HLD and exact HiGHS |
 
-  Number of workloads                 4
-
-  Minimum total allocation            20 GB
-
-  Remaining allocatable RAM           12 GB
-
-  Allocation granularity              1 GB
-
-  Optional allocation bits            28
-
-  Utility model                       Piecewise-linear, diminishing
-                                      marginal utility
-
-  Quantum algorithm                   QAOA
-
-  Quantum simulation                  Qiskit Aer
-
-  Classical references                Exact solver and greedy
-                                      marginal-utility allocation
-  -----------------------------------------------------------------------
-
-Start with this small, static, single-server scenario. Do not introduce
-multiple servers, task migration, workload arrivals, or time-varying
-demands in the first experiment. Those extensions add modeling decisions
-that can obscure whether the initial QUBO formulation is correct.
+Start by validating this instance. Then expand to `N` from 3 to 5, `M` from
+2 to 3, all four correlation regimes, `f` in {0.25, 0.5, 0.75}, and instance
+seeds 0 through 9 as the qubit budget permits. Save the generated inputs so
+all methods receive the same instances. These reduced sizes and `R=10`
+are project settings, not the paper's original benchmark configuration.
 
 ### 4.4 Scope and assumptions
 
-The initial model deliberately makes several simplifying assumptions:
+- One fixed shared resource budget and a known set of recipient groups.
+- Finite, deterministic configuration costs and profits, with no time index.
+- At most one original option per group, represented by exactly one option
+  after adding the explicit zero choice.
+- Additive profit with no cross-recipient interactions.
+- Arbitrary integer option costs; no unit-increment or concavity assumption.
+- Synthetic benchmark data, without claims of measured application performance.
+- No task placement, migration, workload arrivals, or multiple resource types.
 
--   The server's usable RAM capacity is known and fixed.
--   All workloads are known before allocation.
--   Each workload has a minimum and maximum useful RAM allocation.
--   RAM is divisible at the selected allocation granularity.
--   Workload utility is additive: the total utility is the sum of
-    individual workload utilities.
--   Workload utilities are known and do not depend on the allocation of
-    other workloads.
--   The model does not account for operating-system overhead, memory
-    fragmentation, swapping, or dynamic changes in demand.
-
-These assumptions define a controlled baseline rather than a complete
-production memory manager. They can be relaxed in later experiments if
-the initial model and its QUBO encoding are validated.
-
+These assumptions define a controlled allocation benchmark for evaluating
+the quantum formulation against reproducible classical methods.

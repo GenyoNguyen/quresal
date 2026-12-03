@@ -8,13 +8,14 @@ import numpy as np
 from qiskit_addon_opt_mapper.converters import OptimizationProblemToQubo
 
 from .model import AllocationModel
+from .selective_mckp import SelectiveMckpModel
 
 
 @dataclass(frozen=True)
 class QuboModel:
     """A QUBO produced from an allocation model by Qiskit's mapper."""
 
-    allocation_model: AllocationModel
+    allocation_model: AllocationModel | SelectiveMckpModel
     converter: OptimizationProblemToQubo
     linear: np.ndarray
     quadratic: np.ndarray
@@ -37,7 +38,9 @@ class QuboResult:
     energy: float
 
 
-def build_qubo(model: AllocationModel, penalty: float = 20.0) -> QuboModel:
+def build_qubo(
+    model: AllocationModel | SelectiveMckpModel, penalty: float = 20.0
+) -> QuboModel:
     """Convert the constrained binary allocation model to an unconstrained QUBO."""
     converter = OptimizationProblemToQubo(penalty=penalty)
     qubo_problem = converter.convert(model.problem)
@@ -71,12 +74,11 @@ def solve_qubo(
         flips = rng.integers(variable_count, size=reads)
         directions = 1 - 2 * states[rows, flips]
         interactions = qubo.quadratic[flips] + qubo.quadratic[:, flips].T
-        changes = directions * (
-            qubo.linear[flips] + np.sum(interactions * states, axis=1)
-        ) + diagonal[flips]
-        accept = (changes <= 0) | (
-            rng.random(reads) < np.exp(-changes / temperature)
+        changes = (
+            directions * (qubo.linear[flips] + np.sum(interactions * states, axis=1))
+            + diagonal[flips]
         )
+        accept = (changes <= 0) | (rng.random(reads) < np.exp(-changes / temperature))
         accepted_rows = rows[accept]
         states[accepted_rows, flips[accept]] ^= 1
         energies[accept] += changes[accept]

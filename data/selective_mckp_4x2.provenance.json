@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/jkrajniak/knapsack-hld",
+  "release": "v1.1.2",
+  "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+  "parameters": {
+    "N": 4,
+    "M": 2,
+    "R": 10,
+    "correlation": "uncorrelated",
+    "f": 0.5,
+    "seed": 7
+  },
+  "generator_version": "0.1.0",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.5.4",
+    "pydantic": "2.14.4"
+  },
+  "source_sha256": {
+    "code/instances/generator.py": "a18c1e58eea13734d350396489e53799b8d535fb198903778106f84a2d995159",
+    "code/instances/schema.py": "c789da540749b5aa515b3f7171c37259413674010e4bdb109c8a4fb085f130ed"
+  },
+  "sample_sha256": "54865813dd763cd0884cec0db3ee0bed3fc5982641878569f194725e8bca8a6f",
+  "serialization": "InstanceModel.model_dump_json(indent=2) + newline, UTF-8"
+}
