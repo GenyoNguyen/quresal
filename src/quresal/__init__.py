@@ -1,1 +1,1 @@
-"""Small QUBO examples for RAM allocation."""
+"""Selective-MCKP allocation with classical baselines and QUBO annealing."""

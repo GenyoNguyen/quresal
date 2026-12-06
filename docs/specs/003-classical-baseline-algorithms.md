@@ -1,10 +1,11 @@
 # Classical Selective-MCKP baselines from the HLD paper
 
-- Status: Implemented
+- Status: Accepted
 - Spec ID: 003
 - Approval: User explicitly requested “PLEASE IMPLEMENT THIS PLAN” with the
   complete S0–S7 implementation plan in chat on 2026-12-03.
-- Acceptance: Pending
+- Acceptance: User stated “Accept the spec. Do the finishing works.” in chat
+  on 2026-12-06.
 - Clarification: Resolved; intent answered and remaining technical details
   explicitly delegated in chat on 2026-12-03.
 
@@ -836,11 +837,48 @@ input/metadata/config-validation findings with observed Red/Green regressions.
 No unresolved functional finding remains. Current docs were consolidated after
 S7 instead of updated after each individual slice; all are in the same change.
 
+## Acceptance closeout — 2026-12-06
+
+The user stated “Accept the spec. Do the finishing works.” Acceptance is recorded
+above; no requirement, public contract, mathematical assumption or experiment
+budget changed during closeout.
+
+The starting working tree was clean at commit `2658165`. A tracked/untracked
+file-hash snapshot was saved to `/tmp/quresal-003-acceptance-start.json` before
+editing. Closeout changes only this spec and `src/quresal/__init__.py`: record
+acceptance and replace the stale RAM package description with the implemented
+Selective-MCKP scope. These are documentation-only changes, so no behavioral
+Red/Green cycle is needed.
+
+A separate read-only agent reviewed the contracts, native validation,
+decomposition, CLI publication, current API docs, attribution and recorded
+acceptance evidence. Its sole actionable finding was the stale package
+docstring, now corrected; no remaining concrete blocker was found. This review
+is separate from the historical implementation self-review above.
+
+Fresh closeout checks used Python 3.13.5 and the locked environment:
+
+| Command | Observed result |
+| --- | --- |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv sync --locked` | Passed; 140 packages resolved, 131 installed packages checked. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked pytest -q --tb=short --basetemp=/tmp/quresal-003-acceptance-pytest` | **251 passed in 8.54s**. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked ruff check .` | All checks passed. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked ruff format --check .` | All 36 checked files already formatted. |
+| `git diff --check` | Passed. |
+
+The earlier temporary integration inputs/results, separate Python 3.11
+environment, upstream preparation and built wheel are absent in this session.
+Their historical execution evidence remains recorded above; those integration,
+compatibility and packaging checks were not repeated during this documentation
+closeout. No further experiment budget was used, and no remote CI run was
+dispatched.
+
 ## Completion and limitations
 
-Status **Implemented**; all AC-1–AC-10 are satisfied. User acceptance remains
-pending. This task added classical baseline execution/comparison and completely
-retired RAM compatibility, while preserving the user's pre-existing spec edits.
+Status **Accepted**; all AC-1–AC-10 are satisfied. The user accepted this spec
+in chat on 2026-12-06. This task added classical baseline execution/comparison
+and completely retired RAM compatibility, while preserving the user's
+pre-existing spec edits.
 
 Timeouts are cooperative and heuristics are not globally certified. Tiny
 integration checks do not reproduce the paper's large-scale experiments.
