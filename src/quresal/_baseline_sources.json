@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/jkrajniak/knapsack-hld",
+  "paper_doi": "10.1111/itor.70276",
+  "release": "v1.1.2",
+  "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+  "adaptation_revision": "quresal-baselines-v1",
+  "source_sha256": {
+    "code/solvers/hld.py": "b2846bb94a3f49b59dfbf806d5944472a41bc3646ca2ab9d16121a5d196561a2",
+    "code/solvers/highs.py": "5630244ace889c97cf088a35576d16dc80e29e79e820bab6e918b62c4f5eda74",
+    "code/heuristics/partition_optimal.py": "5371e5aa5965afdb42f615d6fedb7191cc1d26b4b384aa7de606fde00dfb02c2",
+    "code/solvers/_milp_common.py": "ec6dc9ca5d074c15eefc5a8a6472a22d1c3c14d652858f529d18eae34a4420bb",
+    "code/solvers/base.py": "23ab07f48f2b17c1fe38eb00baa8e161ae34394f77ec853f1c643a3473715ba1",
+    "LICENSE": "84a92984456d40f38f798c9cc699807a3f2af428b3dd233e4bd197018b9573c3"
+  },
+  "deviations": {
+    "DEV-1": "Quresal data types and Python/dependency adaptation",
+    "DEV-2": "Zero batch budgets; remove minimum-one clamps",
+    "DEV-3": "Strict incumbent, certificate and merged-result validation",
+    "DEV-4": "Rational budget floors and full-budget K=1",
+    "DEV-5": "Project defaults and HiGHS 1.15.1 with one thread and zero MIP gaps",
+    "DEV-6": "Shared cooperative deadlines and propagated termination status"
+  }
+}

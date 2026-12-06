@@ -7,7 +7,6 @@ from dataclasses import dataclass
 import numpy as np
 from qiskit_addon_opt_mapper.converters import OptimizationProblemToQubo
 
-from .model import AllocationModel
 from .selective_mckp import SelectiveMckpModel
 
 
@@ -15,7 +14,7 @@ from .selective_mckp import SelectiveMckpModel
 class QuboModel:
     """A QUBO produced from an allocation model by Qiskit's mapper."""
 
-    allocation_model: AllocationModel | SelectiveMckpModel
+    allocation_model: SelectiveMckpModel
     converter: OptimizationProblemToQubo
     linear: np.ndarray
     quadratic: np.ndarray
@@ -38,9 +37,7 @@ class QuboResult:
     energy: float
 
 
-def build_qubo(
-    model: AllocationModel | SelectiveMckpModel, penalty: float = 20.0
-) -> QuboModel:
+def build_qubo(model: SelectiveMckpModel, penalty: float = 20.0) -> QuboModel:
     """Convert the constrained binary allocation model to an unconstrained QUBO."""
     converter = OptimizationProblemToQubo(penalty=penalty)
     qubo_problem = converter.convert(model.problem)

@@ -198,13 +198,33 @@ def test_selective_rejects_invalid_input(tmp_path, raw):
     assert "Raw selected profit:" not in result.stdout
 
 
-@pytest.mark.parametrize(
-    ("filename", "utility"),
-    [("ram_allocation_3x3.json", 46), ("ram_allocation_5x5.json", 58)],
-)
-def test_legacy_commands(filename, utility):
-    result = run_command(ROOT / "data" / filename)
+def test_ram_schema_is_rejected(tmp_path):
+    path = tmp_path / "old.json"
+    path.write_text(
+        json.dumps(
+            {
+                "name": "old",
+                "capacity_gb": 2,
+                "workloads": [
+                    {
+                        "name": "worker",
+                        "minimum_ram_gb": 1,
+                        "incremental_utilities": [5],
+                    }
+                ],
+            }
+        )
+    )
+    result = run_command(path)
+    assert result.returncode == 2
+    assert "missing required field: N" in result.stderr
+    assert "Allocation" not in result.stdout
+
+
+def test_selective_extra_metadata(tiny_path):
+    raw = json.loads(tiny_path.read_text())
+    raw.update(workloads=[], capacity_gb=3)
+    tiny_path.write_text(json.dumps(raw))
+    result = run_command(tiny_path)
     assert result.returncode == 0, result.stderr
-    assert "RAM used:" in result.stdout
-    assert f"QUBO utility: {utility:.1f}" in result.stdout
-    assert f"Classical optimum: {utility:.1f}" in result.stdout
+    assert "Method: simulated annealing" in result.stdout

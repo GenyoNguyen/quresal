@@ -41,7 +41,11 @@ def _integer(value: object, field: str, minimum: int) -> int:
 
 def load_selective_mckp_data(path: Path) -> SelectiveMckpData:
     """Read and validate an uncompressed upstream JSON instance without coercion."""
-    raw = json.loads(path.read_text())
+    return _parse_selective_mckp_data(json.loads(path.read_text()))
+
+
+def _parse_selective_mckp_data(raw: object) -> SelectiveMckpData:
+    """Shared schema checks; the on-disk JSON contract remains list-based."""
     if not isinstance(raw, dict):
         raise ValueError("instance must be a JSON object")
     for field in (

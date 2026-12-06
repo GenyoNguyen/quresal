@@ -2142,6 +2142,7 @@ name = "quresal"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "highspy" },
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
@@ -2165,6 +2166,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "highspy", specifier = "==1.15.1" },
     { name = "matplotlib", specifier = ">=3.9,<4.0" },
     { name = "numpy", specifier = ">=2.0,<3.0" },
     { name = "pandas", specifier = ">=2.2,<4.0" },

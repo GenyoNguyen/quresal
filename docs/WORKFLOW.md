@@ -15,10 +15,10 @@ within drafting and technical planning, before the spec is ready for approval.
 | [Agent instructions](../AGENTS.md) | Persistent working rules and verification commands |
 | [Specs](specs/) | Per-change agreement, plan, decisions, and evidence |
 
-The problem statement currently targets Selective-MCKP. The code currently
-implements optional RAM increments, QUBO conversion, simulated annealing, and a
-SciPy MILP reference. Keep this gap visible in specs; do not carry legacy RAM
-assumptions into weighted configuration choices without justification.
+The problem statement targets Selective-MCKP. The code supports generation,
+weighted choices with explicit skips, QUBO conversion, simulated annealing, and
+HiGHS/HLD/partition-optimal baselines. RAM compatibility is removed. QAOA and
+full QUBO equivalence certification remain research goals; keep that gap visible.
 
 `AGENTS.md` is discovered as repository guidance. The other filenames and status
 labels here are project conventions. They do not require a workflow framework.

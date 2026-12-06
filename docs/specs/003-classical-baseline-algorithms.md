@@ -1,8 +1,9 @@
 # Classical Selective-MCKP baselines from the HLD paper
 
-- Status: Draft
+- Status: Implemented
 - Spec ID: 003
-- Approval: Pending; the user requested a spec, not implementation.
+- Approval: User explicitly requested “PLEASE IMPLEMENT THIS PLAN” with the
+  complete S0–S7 implementation plan in chat on 2026-12-03.
 - Acceptance: Pending
 - Clarification: Resolved; intent answered and remaining technical details
   explicitly delegated in chat on 2026-12-03.
@@ -12,6 +13,8 @@
 Run **HLD, exact HiGHS, and partition-optimal** on an existing Selective-MCKP
 dataset through Python and a separate CLI. Return auditable allocations,
 termination information, configuration, timings, and comparison metrics.
+Remove the old RAM datasets and all RAM-model compatibility so Selective-MCKP
+is the sole supported allocation model and input format.
 Establish exact references for small future quantum experiments without
 claiming that decomposition is globally optimal or reproducing the paper's
 large-scale results.
@@ -22,7 +25,7 @@ large-scale results.
   3.1–3.2, and 4.1–4.4: pinned release, selective/exactly-one equivalence,
   selected classical baselines, metrics, and reduced experiment sizes.
 - [API index](../api/README.md), [Selective-MCKP](../api/selective-mckp.md),
-  [legacy model](../api/model.md), [QUBO](../api/qubo.md),
+  `docs/api/model.md` (retired by S0), [QUBO](../api/qubo.md),
   [CLI](../api/cli.md), and [generation](../api/generation.md).
 - [Workflow](../WORKFLOW.md), [template](TEMPLATE.md), and [agent instructions](../../AGENTS.md).
 - `src/quresal/selective_mckp.py`: `SelectiveMckpData`,
@@ -37,6 +40,8 @@ large-scale results.
 - Related specs: [001](001-selective-mckp-dataset-workflow.md) supplies the
   loader/model; [002](002-configurable-dataset-generation.md) supplies generation.
   This spec consumes their current interfaces and does not close out spec 002.
+  Its removal requirement supersedes spec 001's RAM-preservation agreement;
+  historical acceptance evidence remains historical rather than being rewritten.
 - Krajniak's [published paper](https://doi.org/10.1111/itor.70276): publisher
   article/data-availability information and indexed manuscript passages on
   decomposition and comparisons. Direct PDF retrieval failed; the complete
@@ -70,6 +75,13 @@ runner, HLD implementation, partition baseline, common classical result
 contract, or comparison report. The inspected API pages accurately describe
 these boundaries; no immediate API correction is needed.
 
+The RAM compatibility surface includes both `data/ram_allocation_*.json`
+fixtures, `quresal.model`, union model types/imports in `quresal.qubo`, format
+dispatch and `_run_legacy` in the solver CLI, RAM-only tests, and current
+README/API/data documentation. The user explicitly added complete removal
+of that surface to this draft; retaining aliases or a legacy execution path
+is no longer a requirement.
+
 The problem statement's historical implementation-status paragraphs predate
 spec 001. Its model/research requirements remain authoritative; those paragraphs
 are not evidence that loading and weighted choices remain unimplemented.
@@ -98,9 +110,15 @@ These edits belong to earlier work. Starting status and hashes of tracked and
 untracked repository files are saved in `/tmp/quresal-003-draft-start.json`.
 Drafting changes only this spec. Re-snapshot before any later implementation.
 
+For the RAM-removal revision, the working tree was clean; the previous draft
+and prior generation work were already present in the checkout. The revision
+starting status/hashes are in `/tmp/quresal-003-ram-revision-start.json`.
+Only this spec is edited in this revision; the deletions below are proposed
+implementation work, not files deleted during drafting.
+
 ## Requirements and examples
 
-### R1. Implementation source, dependencies, and compatibility
+### R1. Implementation source, dependencies, and Python support
 
 Adapt the selected **released implementations** into Quresal's namespace,
 using its existing `SelectiveMckpData` instead of upstream Pydantic models.
@@ -367,7 +385,9 @@ Positional dataset uses the existing loader. `--method` is `compare` (default)
 or one method. Flags `--partitions`, `--hld-iterations`, `--hld-alpha`,
 `--hld-lambda-max`, `--time-limit`, `--solver-seed`, and `--batch-jobs` map to
 R3; defaults are identical. Relative paths resolve against launch directory.
-The existing annealer CLI and both RAM commands retain their behavior.
+The existing Selective-MCKP annealer workflow remains supported. Both CLIs
+use only the Selective-MCKP loader; RAM commands and format dispatch are
+removed under R8.
 
 Default stdout is a concise method/status/profit/cost/gap/time table plus
 selections and settings, labeling heuristic, fallback, and unavailable-reference
@@ -428,10 +448,81 @@ constructed data object, partitions=0/True, NaN alpha, infinite time limit,
 negative/oversized solver seed, unknown method, and numerically unrepresentable
 integer inputs. A backend vector containing 0.4/0.6 is not a valid incumbent.
 
+### R8. Remove RAM datasets and compatibility completely
+
+This is an intentional breaking removal, with no deprecation period,
+compatibility shim, import alias, format adapter, alternate RAM entry point,
+or automatic conversion of unit increments into Selective-MCKP choices.
+
+Delete these implementation/data/reference files:
+
+- `data/ram_allocation_3x3.json` and `data/ram_allocation_5x5.json`.
+- `src/quresal/model.py`, including `Workload`, `AllocationData`,
+  `AllocationModel`, `load_data`, and `build_allocation_model`. Do not repurpose
+  `quresal.model` as a bridge to the Selective-MCKP API.
+- `tests/test_qubo.py`, whose four cases cover only the removed RAM fixtures.
+  Its RAM-specific optimum/annealer expectations cease to be product requirements.
+- `docs/api/model.md`, the retired RAM API reference. Remove its active links
+  rather than retain a compatibility reference page.
+
+In `src/quresal/qubo.py`, remove the `quresal.model` import and
+`AllocationModel | SelectiveMckpModel` unions. `QuboModel.allocation_model`
+and `build_qubo` accept `SelectiveMckpModel` alone. Preserve the existing
+Selective-MCKP converter, explicit-penalty handling, annealer settings,
+converter-based decoding, and truthful feasibility reporting. No new QUBO
+algorithm, energy-equivalence claim, or annealing-quality guarantee is introduced.
+
+In `scripts/solve_allocation.py`, remove `_run_legacy`, the legacy model and
+`ScipyMilpSolver` imports, RAM output, schema auto-detection, and mixed-format
+branching. Call `load_selective_mckp_data` directly for every input, with
+schema/JSON validation errors producing argparse exit 2 and no allocation
+report. Keep the positional dataset and existing Selective-MCKP execution,
+penalty selection, output, and raw infeasibility handling.
+
+There is no special RAM-schema recognizer left behind. For example, the
+following previously supported RAM input is now rejected as a malformed
+Selective-MCKP input (missing required fields):
+
+```json
+{"name":"old","capacity_gb":2,
+ "workloads":[{"name":"worker","minimum_ram_gb":1,"incremental_utilities":[5]}]}
+```
+
+A complete valid
+Selective-MCKP object with an extra `workloads` or `capacity_gb` metadata key
+is handled like any other extra top-level metadata: ignored according to the
+existing loader contract. It neither activates another model nor triggers
+the former mixed-format error. The baseline CLI follows the same loader policy.
+
+Remove `tests/test_cli.py::test_legacy_commands` and update obsolete mixed-schema
+expectations. Retain and rerun the Selective-MCKP loader, independent model
+enumeration, saved-sample QUBO round trip, CLI reporting, and generation tests.
+Use new S2 exact-reference coverage for the target model; do not transplant
+the RAM objectives 46/58 or require the Selective-MCKP annealer to be optimal.
+
+Update `README.md`, `data/README.md`, `docs/api/README.md`,
+`docs/api/cli.md`, `docs/api/qubo.md`, and `docs/api/selective-mckp.md` to remove
+RAM commands, fixtures, API links, variable ordering, and compatibility claims.
+Update the current-implementation paragraphs in `AGENTS.md`, `docs/WORKFLOW.md`,
+and `PROBLEM_STATEMENT.md` to reflect the actual resulting Selective-MCKP
+capabilities. Keep research mathematics, workflow rules, and historical spec
+decisions/evidence intact. A brief breaking-removal note can identify what
+was removed; it must not advertise a supported RAM workflow.
+
+Verification includes a removal inventory and import/link review: active source,
+scripts, tests, and current user/API docs must not import, execute, or advertise
+the deleted model/datasets. Negative tests may embed a tiny old-schema object
+to verify generic rejection; that is not a retained dataset or compatibility
+layer. Historical specs may retain old paths and evidence as history, explicitly
+superseded by this requirement; current-code/current-doc checks exclude those
+historical records. Do not remove NumPy/SciPy or unrelated dependencies merely
+because the RAM path used them; dependency changes remain R1's focused scope.
+
 ## Non-goals
 
 - Guarded HLD, greedy, BISSA, TRS-2008, mcknap-style, SCIP, or CBC execution.
-- QAOA, Ising/QUBO changes, annealer comparisons/repair, or changing the
+- QAOA, Ising changes, QUBO algorithm changes beyond removal of RAM model
+  compatibility, annealer comparisons/repair, or changing the
   Selective-MCKP mathematical model or dataset-generation workflow.
 - Paper-scale benchmark reproduction, sweeps, tuning, new correlation families,
   alternate class ordering, rebalancing, hard process deadlines, or general
@@ -451,6 +542,7 @@ distinguished from user decisions; Q5 supplies explicit technical delegation.
 | Q3 / Technical planning | Isolated automatic runtime, minimal in-project adaptation/dependencies, or supplied checkout? Recommended isolation; user selected a different approach. | “Identify the minimal dependencies to implement the algorithms and add them under the current project's python version.” Keep >=3.11,<3.14; adapt release code to current data; promote existing highspy 1.15.1 to direct dependency. | R1; AC-9; S2/S7 |
 | Q4 / Technical planning | Narrow zero-budget/incumbent fixes versus unmodified execution with rejected cases? Recommended fixes. | “Pick 1 but keep that in mind for future discussions”. Apply and prominently record the fixes/deviations in R6 and source provenance; revisit explicitly in future algorithm discussions. | R4–R6; AC-3–AC-6; S2–S5 |
 | Q5 / Technical planning | Agent chooses remaining API/result/CLI contracts, settings, timeouts, metrics, TDD and small validation budget, or asks individually? | “Yes, choose sensible details and document all decisions in the draft (Recommended)”. Delegated details are specified throughout R1–R7 and the plan below; no implementation authorized. | All remaining requirements, ACs, and slices |
+| Q6 / Intent revision | Should legacy RAM compatibility remain in the baseline feature? | “The spec should also remove the old ram allocation dataset and drop its compatibility design completely.” Remove both RAM fixtures, model/API, dispatch, tests and active documentation under R8. Use Q5's technical delegation for the concrete removal plan; no further clarification is needed and implementation remains unauthorized. | R8; AC-8/AC-9/AC-10; S0/S7 |
 
 Confirmed understanding: provide the three methods on unchanged saved data via
 Python and a separate CLI; adapt pinned released code within the current
@@ -458,6 +550,9 @@ Python range and minimal current dependency graph; apply explicit feasibility
 and incumbent fixes; distinguish certified global references from heuristics,
 timeouts, and fallbacks; persist reproducible reports. The user delegated
 remaining technical choices, not implementation or a broader experiment.
+The revised scope additionally removes the entire RAM compatibility surface;
+only Selective-MCKP data/models/workflows remain supported. The old preservation
+requirements are superseded, not carried into the implementation plan.
 No intent or technical-planning question remains pending.
 
 ## Acceptance criteria
@@ -471,8 +566,9 @@ No intent or technical-planning question remains pending.
 | AC-5 | Adapted HLD matches the specified search/allocation phases and preserves all intended feasibility fixes. | Four-iteration hand case; all-zero-demand fallback; alpha=0; K=1; zero costs; constrained/overlarge K; sum caps <= B and merged feasibility. |
 | AC-6 | Shared deadlines/parallel orchestration and error precedence work without overspending or silently losing timeout status. | Fake-clock/subsolver tests, queued-expiry tests, out-of-order completed batches; one small real parallel solve checked against independent optima. |
 | AC-7 | Comparison formulas, undefined cases, negative heuristic gains, fallback labels and absent exact certificates are correct. | Fixed-result arithmetic tests including positive/zero optimum and failed/timed-out reference. |
-| AC-8 | New CLI runs saved inputs, prints truthful text/JSON, protects/persists output and preserves prior CLI behavior. | Subprocess sample, controlled error/timeout/output tests, file failure injection and existing CLI regressions. |
+| AC-8 | New CLI runs saved Selective-MCKP inputs, prints truthful text/JSON, protects/persists output and retains the Selective-MCKP annealer workflow, with both CLIs using the sole supported input schema. | Subprocess sample, controlled error/timeout/output tests, file failure injection, generic old-schema rejection and retained Selective-MCKP CLI regressions. |
 | AC-9 | Adaptation attribution, dependency scope, Python compatibility and current API docs are complete. | Source/dependency diff review, Python 3.11/3.13 checks, small real integration set, full repository gates, API/docs review. |
+| AC-10 | Both RAM fixtures, the RAM module/public API, QUBO model compatibility, CLI branches/imports, obsolete tests and active documentation are removed, without aliases or replacement RAM support; target-model behavior remains covered. | S0 rejection/removed-import/extra-metadata tests and Selective-MCKP regressions; review deleted-file inventory and active-source/current-doc references against R8. |
 
 ### Validation/resource budget
 
@@ -495,163 +591,261 @@ substitute mocked generation as integration evidence.
 
 ## Test-driven implementation plan
 
-Proposals only: **do not create or run these tests before implementation is
-authorized**. Use independent fixture arithmetic/enumeration, not implementation
-helpers or upstream permissive assertions as oracles. Existing behavior may
-already pass: record reused coverage instead of manufacturing a Red failure.
+The approved plan below was executed after implementation authorization. Tests
+use independent arithmetic/enumeration rather than implementation helpers or
+upstream permissive assertions as oracles. Actual Red/Green evidence and reused
+coverage are recorded below.
 
 | Slice | AC IDs | Proposed test path and names | Inputs / independent expected assertions | Intended Red | Focused command |
 | --- | --- | --- | --- | --- | --- |
+| S0 | AC-10/AC-8/AC-9 | `tests/test_cli.py::test_ram_schema_is_rejected`, `test_selective_extra_metadata`, `tests/test_selective_mckp.py::test_removed_ram_api_is_unavailable`, retained sample/model/QUBO tests | Inline old-schema object exits 2 with a Selective-MCKP required-field error and no allocation; full valid Selective-MCKP with extra `workloads`/`capacity_gb` metadata succeeds; importing `quresal.model` raises `ModuleNotFoundError`; saved sample still loads, builds 12 allocation bits, converts and reports actual totals. | Old RAM command succeeds, old module imports, and former mixed-format dispatch rejects a valid Selective-MCKP object. Existing target-model tests may already pass and count as reused coverage. | `uv run --locked pytest tests/test_cli.py tests/test_selective_mckp.py` |
 | S1 | AC-1 | `tests/test_baselines.py::test_config_validation`, `test_direct_data_validation`, `test_result_contract_and_serialization` | R2/R3 invalid values; choices (2,1) map to profit 10/cost 4; malformed choice lengths/indices/totals rejected; error nulls and finite JSON. | Missing public baseline API/validator. | `uv run --locked pytest tests/test_baselines.py -k 'config or direct_data or result_contract'` |
 | S2 | AC-2/AC-3/AC-9 | `tests/test_baseline_highs.py::test_exact_matches_enumeration`, `test_incumbent_validation`, `test_certificate_and_timeout_status` | Tiny optimum 10; saved sample enumerated independently; all-skip/free/zero/tied cases; fake native statuses/validity/0.4–0.6/NaN/duplicate picks/mismatched bound. | Missing native adapter and certificate/strict extraction behavior. | `uv run --locked pytest tests/test_baseline_highs.py` |
 | S3 | AC-4/AC-3 | `tests/test_baseline_decomposition.py::test_partition_optimum`, `test_partition_membership_and_mapping`, `test_partition_zero_caps`, `test_partition_k_one` | Tiny profit 5/cost 3/caps (2,2); balanced N=5/K=2 split; B=1,K=2 cannot spend 2; free item survives zero cap; K=1 profit equals independently enumerated global optimum. | Missing equal-budget adapter or unsafe budget/mapping behavior. | `uv run --locked pytest tests/test_baseline_decomposition.py -k partition` |
 | S4 | AC-5 | `tests/test_baseline_decomposition.py::test_hld_hand_trajectory`, `test_hld_allocation_boundaries`, `test_hld_k_one`, `test_hld_lambda_override` | R7 hand case costs (4,7,7,4), lambda 1.75, demands/caps (1,3), profit 10; alpha=0/fallback floors; zero coefficients; B<K; unused remainder; K>N; override caveat; no imposed HLD>=PO assertion. | Missing HLD phases or required budget corrections. | `uv run --locked pytest tests/test_baseline_decomposition.py -k hld` |
 | S5 | AC-3/AC-6 | `tests/test_baseline_decomposition.py::test_shared_deadline`, `test_parallel_mapping`, `test_batch_status_precedence` | Controlled clock proves shrinking limits and no expired batch launch; native timeout with/without incumbent; late completions; error > timeout > feasible; deterministic mapping and original-budget validation. | Per-batch fresh budgets, lost status, invalid merge, or missing parallel orchestration. | `uv run --locked pytest tests/test_baseline_decomposition.py -k 'deadline or parallel or status'` |
 | S6 | AC-7 | `tests/test_baselines.py::test_comparison_metrics`, `test_uncertified_reference`, `test_zero_denominators`, `test_negative_hld_gain` | Exact 10/PO5/HLD10 gives PO gap50%, gain5/100%; optimum0 uses absolute gap; timed-out reference gives null exact gaps; worse HLD retains negative gain; invalid candidate cannot acquire gap. | Missing comparison/formulas or dishonest reference labeling. | `uv run --locked pytest tests/test_baselines.py -k 'comparison or reference or denominators or gain'` |
-| S7 | AC-8/AC-9 | `tests/test_baseline_cli.py::test_saved_sample_command`, `test_json_report`, `test_error_exit_codes`, `test_output_protection_and_failure`, existing `tests/test_cli.py` | Real sample and controlled outputs; exact-byte dataset hash; finite JSON/schema; no log pollution; invalid input/old formats; file/symlink conflicts; caught failed writes preserve old output; legacy outputs unchanged. | Missing baseline script, serialization/publication, or documented exit behavior. | `uv run --locked pytest tests/test_baseline_cli.py tests/test_cli.py` |
+| S7 | AC-8/AC-9/AC-10 | `tests/test_baseline_cli.py::test_saved_sample_command`, `test_json_report`, `test_error_exit_codes`, `test_output_protection_and_failure`, retained `tests/test_cli.py` | Real sample and controlled outputs; exact-byte dataset hash; finite JSON/schema; no log pollution; generic old-schema rejection and ignored extra metadata; file/symlink conflicts; caught failed writes preserve old output; Selective-MCKP annealer output remains supported. | Missing baseline script, serialization/publication, or documented exit behavior. | `uv run --locked pytest tests/test_baseline_cli.py tests/test_cli.py` |
+
+S0 (before baseline additions):
+
+- [x] **Red:** Add the retirement/schema tests before removing any RAM behavior;
+  observe the intended command/import/dispatch failures. Record already-passing
+  Selective-MCKP regression coverage without manufacturing failures.
+- [x] **Green:** Delete the two RAM fixtures, `src/quresal/model.py`,
+  RAM-only `tests/test_qubo.py`, and `docs/api/model.md`; remove the CLI branch,
+  imports/format discrimination, QUBO union types and RAM command tests. Add no
+  compatibility aliases or migration adapter. Update affected current docs.
+- [x] **Refactor:** Simplify the sole-schema CLI while retaining its
+  Selective-MCKP reporting helper and semantics; rerun the focused command and
+  generation tests. Review deletions/imports/current-doc references against R8.
 
 S1:
 
-- [ ] **Red:** Write public/config/data/result contract tests and observe missing APIs.
-- [ ] **Green:** Add `src/quresal/baselines.py` contracts/validation; extract
+- [x] **Red:** Write public/config/data/result contract tests and observe missing APIs.
+- [x] **Green:** Add `src/quresal/baselines.py` contracts/validation; extract
   shared loader validation in `selective_mckp.py` only as necessary, preserving
   existing load/build behavior. No baseline solver yet.
-- [ ] **Refactor:** Share schema/total checks if useful; rerun S1 and loader tests.
+- [x] **Refactor:** Share schema/total checks if useful; rerun S1 and loader tests.
 
 S2:
 
-- [ ] **Red:** Write actual tiny-reference and controlled native-response tests.
+- [x] **Red:** Write actual tiny-reference and controlled native-response tests.
   An absent highspy installation is setup failure, not valid behavioral Red.
-- [ ] **Green:** Promote highspy to a direct dependency with a minimal lock
+- [x] **Green:** Promote highspy to a direct dependency with a minimal lock
   update; add `src/quresal/_baseline_highs.py`, adapted from the release's
   model builder, with incumbent/certificate/status handling and zero-cap support.
   Add upstream notices/source mapping. Wire `solve_baseline(..., "highs")`.
-- [ ] **Refactor:** Separate native-status interpretation from validation;
-  rerun S1/S2 and existing exact RAM regressions.
+- [x] **Refactor:** Separate native-status interpretation from validation;
+  rerun S0–S2 and retained target-model enumeration/QUBO regressions.
 
 S3:
 
-- [ ] **Red:** Add partition/mapping/zero-cap tests before decomposition code.
-- [ ] **Green:** Add `src/quresal/_baseline_decomposition.py` with adapted
+- [x] **Red:** Add partition/mapping/zero-cap tests before decomposition code.
+- [x] **Green:** Add `src/quresal/_baseline_decomposition.py` with adapted
   splitting, equal allocation, internal batch representation (B may be zero),
   sequential solving, and merged validation; wire partition-optimal.
-- [ ] **Refactor:** Share batch result translation and exact integer accounting;
+- [x] **Refactor:** Share batch result translation and exact integer accounting;
   rerun S1–S3. Do not weaken B<K assertions to match upstream clamps.
 
 S4:
 
-- [ ] **Red:** Add independently fixed trajectory and budget-boundary tests.
-- [ ] **Green:** Adapt released HLD price search and demand allocation in the
+- [x] **Red:** Add independently fixed trajectory and budget-boundary tests.
+- [x] **Green:** Adapt released HLD price search and demand allocation in the
   decomposition module; preserve source tie behavior, implement rational floors,
   K=1 cap and nonnegative zero caps; wire HLD and diagnostic provenance.
-- [ ] **Refactor:** Reuse partition batch solving without changing phase logic;
+- [x] **Refactor:** Reuse partition batch solving without changing phase logic;
   rerun S1–S4. Compare adapted functions to pinned source and deviation list.
 
 S5:
 
-- [ ] **Red:** Add fake-clock, queued batch, mixed result, and parallel tests.
-- [ ] **Green:** Extend shared orchestration with a method-wide deadline,
+- [x] **Red:** Add fake-clock, queued batch, mixed result, and parallel tests.
+- [x] **Green:** Extend shared orchestration with a method-wide deadline,
   bounded executor, truthful timeout/error aggregation, and labeled fallback
   handling. Preserve validated integer totals and global ordering.
-- [ ] **Refactor:** Consolidate clock/status handling; rerun decomposition/native
+- [x] **Refactor:** Consolidate clock/status handling; rerun decomposition/native
   tests and one real two-worker tiny case. Do not assert scheduler speedup.
 
 S6:
 
-- [ ] **Red:** Add fixed-result arithmetic and unavailable-reference tests.
-- [ ] **Green:** Add `BaselineComparison`, `compare_baselines`, JSON-compatible
+- [x] **Red:** Add fixed-result arithmetic and unavailable-reference tests.
+- [x] **Green:** Add `BaselineComparison`, `compare_baselines`, JSON-compatible
   `to_dict()` methods and the R7 metrics in `baselines.py`.
-- [ ] **Refactor:** Centralize undefined-metric reasons and numeric serialization;
+- [x] **Refactor:** Centralize undefined-metric reasons and numeric serialization;
   rerun all baseline API/native/decomposition tests.
 
 S7:
 
-- [ ] **Red:** Write CLI/subprocess/controlled-output/publication tests.
-- [ ] **Green:** Add `scripts/run_baselines.py`; validate inputs/settings/output
+- [x] **Red:** Write CLI/subprocess/controlled-output/publication tests.
+- [x] **Green:** Add `scripts/run_baselines.py`; validate inputs/settings/output
   conflicts before solving, format human/JSON reports, and safely persist the
-  single report. Do not change `scripts/solve_allocation.py` behavior.
-- [ ] **Refactor:** Share report construction with Python serialization, then
-  rerun CLI and existing input/annealing/RAM regression suites.
+  single report. Retain the Selective-MCKP annealer behavior after S0's
+  intentional removal of RAM support and format dispatch.
+- [x] **Refactor:** Share report construction with Python serialization, then
+  rerun both CLIs and retained Selective-MCKP input/annealing/generation tests.
 
 Documentation/configuration and final verification (no behavioral Red needed
 for prose/configuration-only changes):
 
-- [ ] Add `docs/api/baselines.md`; update `docs/api/README.md`,
-  `docs/api/cli.md`, `docs/api/selective-mckp.md`, and `README.md` with the
+- [x] Add `docs/api/baselines.md`; update `docs/api/README.md`,
+  `docs/api/cli.md`, `docs/api/qubo.md`, `docs/api/selective-mckp.md`,
+  `data/README.md`, and `README.md` with the
   implemented interface, numbering, numerical limits, commands, dependencies,
   statuses, metrics, cooperative limits, and recorded upstream deviations.
   Keep proposed contracts out of current API docs until implemented.
-- [ ] Complete MIT/source provenance, ensure notices are included in the
+- [x] Complete R8's deletion/current-reference audit and current-status updates
+  in `AGENTS.md`, `docs/WORKFLOW.md`, and `PROBLEM_STATEMENT.md`. Preserve
+  historical spec evidence; record that RAM compatibility is superseded here.
+- [x] Complete MIT/source provenance, ensure notices are included in the
   built distribution, and review derived code against pinned originals.
-- [ ] Extend the existing CI check job to Python **3.11 and 3.13**, retaining
+- [x] Extend the existing CI check job to Python **3.11 and 3.13**, retaining
   its locked install/lint/format/test steps. Locally run the required gates
   and a Python 3.11 baseline smoke/regression check when an interpreter is
   available; disclose unavailable matrix execution rather than claiming it ran.
-- [ ] Perform the nine-instance/one-parallel real validation within the stated
+- [x] Perform the nine-instance/one-parallel real validation within the stated
   budget, preserving generated inputs/provenance/evidence in temporary storage.
-- [ ] Review the final diff against every criterion and record all actual
+- [x] Review the final diff against every criterion and record all actual
   Red/Green/refactor outcomes, integration evidence, dependency changes,
   limitations, and the task-only changed-file tree.
 
 ## Verification evidence
 
-**Drafting only.** Repository/source/dependency metadata was inspected;
-no proposed tests, solver runs, installations, dependency/lock changes, or
-implementation files were created during drafting. The existing installed
-highspy reports version 1.15.1 and exposes solution validity/primal status.
-That is API discovery, not solver correctness or Python 3.11 runtime evidence.
+Implementation authorized on **2026-12-03** by the user's explicit
+“PLEASE IMPLEMENT THIS PLAN” request containing the complete S0–S7 plan.
+The implementation starting snapshot is
+`/tmp/quresal-003-implementation-start.json`. At that point only this spec had
+pre-existing edits (the RAM-removal revision); those requirements were preserved.
+No subagents were used. Review below is self-review.
 
-| Slice / AC IDs | Red command / observed failure | Green result | Refactor / regressions |
-| --- | --- | --- | --- |
-| S1 / AC-1 | Pending authorization | Pending | Pending |
-| S2 / AC-2/AC-3/AC-9 | Pending authorization | Pending | Pending |
-| S3 / AC-4/AC-3 | Pending authorization | Pending | Pending |
-| S4 / AC-5 | Pending authorization | Pending | Pending |
-| S5 / AC-3/AC-6 | Pending authorization | Pending | Pending |
-| S6 / AC-7 | Pending authorization | Pending | Pending |
-| S7 / AC-8/AC-9 | Pending authorization | Pending | Pending |
+### Setup and baseline
 
-| Criterion | Required evidence | Observed result |
+- `uv sync --locked` initially failed because the configured cache at
+  `/home/genyonguyen/Data/uv` is read-only. The existing-venv fallback
+  `.venv/bin/python -m pytest -q` established **146 passing tests**.
+- `UV_CACHE_DIR=/tmp/quresal-uv-cache uv sync --locked` initially succeeded.
+  Later dependency/build resolution required registry access that sandbox DNS
+  could not provide. Network-enabled `uv lock` and `uv sync --locked` completed
+  successfully under the approved dependency work. No automatic approval review
+  rejected an action; temporary-cache locked commands now run normally.
+- Promoted highspy1.15.1 to a direct dependency. Removed incidental marker-order
+  churn from uv's lock output: the final lock diff adds only the root dependency
+  and its requires-dist entry. Parsed old/new lock package identities confirm
+  **all 140 package identities/versions are unchanged**.
+- Retrieved pinned upstream source through the GitHub connector. Original UTF-8
+  bytes, source hashes and MIT notice are recorded in the source manifest and
+  `third_party/knapsack-hld/`; source preparation copies are under
+  `/tmp/quresal-003-upstream`. Normal solver execution never downloads code.
+
+Commands below used the existing venv while locked resolution/build access was
+blocked. Final gates used uv with the temporary cache; the fallback was not used
+as a substitute for final locked installation/testing.
+
+### Actual TDD results
+
+| Slice / criteria | Red command and observed missing behavior | Green and refactor evidence |
 | --- | --- | --- |
-| AC-1 | S1 contract/validation/serialization tests | Pending |
-| AC-2 | S2 exact/enumeration and real validation set | Pending |
-| AC-3 | S2/S5 controlled invalid incumbent/fallback/status tests | Pending |
-| AC-4 | S3 partition/zero-budget/mapping tests | Pending |
-| AC-5 | S4 HLD hand calculations/boundaries | Pending |
-| AC-6 | S5 deadline/parallel and real parallel check | Pending |
-| AC-7 | S6 fixed arithmetic/undefined metrics | Pending |
-| AC-8 | S7 new CLI and existing CLI regressions | Pending |
-| AC-9 | Attribution/dependency/API/CI review and compatibility checks | Pending |
+| S0 / AC-8/AC-9/AC-10 | `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked pytest tests/test_cli.py tests/test_selective_mckp.py -q --tb=short`: **3 failed, 76 passed**. Old RAM command succeeded, removed API still imported, and old dispatch rejected valid Selective-MCKP with extra metadata. | Added the retirement changes and removed the explicitly retired RAM-only tests. Same two modules plus `tests/test_generate_dataset.py`: **143 passed**. Simplified sole-schema runner, narrowed QUBO model types, and later consolidated current-documentation cleanup into the same change. |
+| S1 / AC-1 | `.venv/bin/python -m pytest tests/test_baselines.py -q --tb=short` (initial invocation through temporary-cache locked uv): collection failed on missing `quresal.baselines`. | Contract/validation tests plus `tests/test_selective_mckp.py`: **109 passed**. Shared the existing schema parser with strict typed-input checks; frozen results and JSON copies added. |
+| S2 / AC-2/AC-3/AC-9 | `.venv/bin/python -m pytest tests/test_baseline_highs.py -q --tb=short`: collection failed on the missing native adapter. | Native, contract, and Selective-MCKP tests: **123 passed**. Added selective MILP, local certificates, validated incumbents and source attribution. Unrelated uv cache/build failures were diagnosed separately and are not Red evidence. |
+| S3 / AC-3/AC-4 | `.venv/bin/python -m pytest tests/test_baseline_decomposition.py -q --tb=short`: **5 failed**, all reaching missing partition implementation. | Decomposition/native/contracts: **65 passed**. Shared balanced partition mapping and integer accounting; zero caps remain zero and free choices survive. |
+| S4 / AC-5 | `.venv/bin/python -m pytest tests/test_baseline_decomposition.py -k hld -q --tb=short`: **13 failed**, reaching missing HLD phases. | Decomposition/native/contracts: **78 passed**. Search and allocation derive from pinned HLD source, with rational floors, full-budget K=1 and explicit bracket diagnostics. |
+| S5 / AC-3/AC-6 | `.venv/bin/python -m pytest tests/test_baseline_decomposition.py -k 'deadline or parallel or status' -q --tb=short`: **4 failed, 1 passed**. Tests exposed expired queued native work, absent parallel execution, invalid merged totals escaping as an exception, and unchecked phase expiry. | Decomposition/native/contracts: **83 passed** after bounded workers, shared deadline checks and error/status propagation. The pre-existing real-output assertion passed before parallelization and was recorded as existing coverage, not manufactured Red. |
+| S6 / AC-7 | `.venv/bin/python -m pytest tests/test_baselines.py -k 'comparison or reference or denominators or gain' -q --tb=short`: **4 failed** on missing comparison API. | Decomposition/native/contracts: **87 passed**. Fixed independent arithmetic covers 50% partition gap, gain5/100%, zero/absent references and negative HLD gain. Contradictory candidate profit is rejected, not clamped. |
+| S7 / AC-8/AC-9/AC-10 | `.venv/bin/python -m pytest tests/test_baseline_cli.py -q --tb=no`: **11 failed, 5 errors** on the missing script. An initial test draft had eight false-positive invalid-argument passes because a missing script also exits2; requiring argparse diagnostics corrected those tests before implementation. | New and retained CLI tests: **30 passed**. Report construction reuses Python serialization/metrics; staged exclusive publication and overwrite protection cover caught failures. Ruff import/format refactoring preserved behavior. |
 
-After approval: establish the baseline with `uv sync --locked`, then follow the
-slices. Make the intentional direct-dependency/lock update in S2 and sync the
-updated locked environment. Do not rewrite the lock just to work around setup
-failures. Use/disclose the AGENTS.md existing-venv fallback when applicable;
-if the approved highspy version is unavailable, report it rather than switch
-versions silently. Mypy is not a required gate.
+Self-review added meaningful regressions before the corresponding fixes:
 
-| Repository check | Observed result |
+- `tests/test_baselines.py -k 'final_validation or certificate_requires'`:
+  **2 failed**, then passed. Final validation was missing from measured method
+  time/deadline enforcement; manually constructed certificates did not require
+  native incumbent validity flags. Both were corrected, and comparison fixtures
+  gained the actual required native flags without weakening arithmetic assertions.
+- Combined `-k 'numerical_envelope or malformed_metadata or oversized_numeric'`
+  selections across baseline API/CLI tests: **3 failed**, then **3 passed**.
+  Oversized solver inputs were being classified as execution errors instead of
+  input exit2; invalid result metadata was not consistently rejected; huge numeric
+  config values leaked OverflowError. Added preflight validation and consistent
+  ValueError handling. Existing valid assertions remained unchanged.
+
+### Real generated-instance integration
+
+Executed `/tmp/quresal-003-validate.py` using the existing generation launcher and
+its verified warm cache at `/tmp/quresal-002-integration/cache`. No checked-in
+input/provenance was overwritten. Evidence is saved under
+`/tmp/quresal-003-validation-ujxu_064/`:
+
+- Eight fresh generated inputs and provenance pairs: N=4, M=2, R=10, f=.5,
+  seeds0/1 across all four correlations, plus the existing saved sample.
+- Nine CLI comparison reports and one two-worker HLD report: **28 method solves**,
+  five-second per-method budget, K=2, solver seed7, native threads1.
+- Independent enumeration of all 81 selective decisions for each instance;
+  independent recomputation of every returned choice's cost/profit and checks
+  against the original budget. Every global reference certified and matched
+  enumeration; every returned allocation passed its independent checks.
+- Total validation script wall time: **12.96 seconds**, within the agreed
+  140 seconds of requested method budgets plus setup/overhead.
+
+| Input | Enumerated/global HiGHS profit | Partition-optimal | Raw HLD |
+| --- | --- | --- | --- |
+| Existing 4x2 sample | 34 | 26 | 26 |
+| inversely_strongly, seed0 | 9 | 7 | 7 |
+| inversely_strongly, seed1 | 12 | 8 | 8 |
+| strongly, seed0 | 11 | 9 | 8 |
+| strongly, seed1 | 15 | 10 | 13 |
+| uncorrelated, seed0 | 19 | 13 | 13 |
+| uncorrelated, seed1 | 20 | 20 | 19 |
+| weakly, seed0 | 10 | 8 | 7 |
+| weakly, seed1 | 13 | 8 | 13 |
+
+The parallel saved-sample HLD profit was26. Lower HLD profits in some rows are
+valid observed heuristic outcomes, not failed acceptance criteria. No general
+quality ordering, solver-scale claim, or quantum advantage follows from this set.
+
+### Acceptance evidence and repository gates
+
+| Criterion | Observed evidence |
 | --- | --- |
-| `uv sync --locked` | Not run during drafting |
-| `uv run --locked pytest` | Not run during drafting |
-| `uv run --locked ruff check .` | Not run during drafting |
-| `uv run --locked ruff format --check .` | Not run during drafting |
-| `git diff --check` | Passed during drafting; the untracked spec was separately checked with `git diff --no-index --check /dev/null <spec>` without whitespace diagnostics. Exit 1 denotes added content. |
+| AC-1 | Config/direct-data/result/serialization tests, malformed metadata and numeric-boundary regressions pass. |
+| AC-2 | Native tiny/free/skip/zero/tied tests and all nine independently enumerated integration references pass; saved optimum34. |
+| AC-3 | Controlled fractional/nonfinite/wrong-length/multiple-choice/over-budget responses fail safely; native validity, fallback, certificate and aggregate-status checks pass. |
+| AC-4 | Tiny partition profit5/cost3, balanced mapping, zero caps/free choices and K=1 tests pass. |
+| AC-5 | Exact four-step hand trajectory, demands/caps(1,3), profit10, fallback/alpha/zero-cost/overlarge-K/bracket/K=1 tests pass. |
+| AC-6 | Fake-clock queue/phase expiry, barrier-based concurrent mapping, mixed statuses, final-validation expiry and real parallel tests pass. |
+| AC-7 | Fixed-result metric, unavailable/zero reference, negative gain and contradiction tests pass. |
+| AC-8 | Both Selective-MCKP CLIs pass subprocess/controlled-result tests; JSON, protected input/sidecar/output, symlink collision and caught publication failures pass. |
+| AC-9 | Minimal dependency diff, unchanged140 locked packages, actual Python3.11/3.13 full suites, CI matrix, current API docs, source provenance and wheel notices verified. |
+| AC-10 | Both RAM datasets, model module, RAM reference page and RAM-only tests deleted; no active RAM dispatch/imports/union model types remain. Sole-schema/removed-import/extra-metadata and retained target-model regressions pass. |
 
-Review: **Draft self-review**. Checked scope against the five actual answers,
-dependency metadata/current lock, pinned algorithms, tiny-case arithmetic,
-certificate/status consistency, budget safety, TDD/AC mapping, and relative
-links. Resolved deadline/certificate precedence and output/input protection in
-the draft. No unresolved intent/design question remains. No separate
-agent/reviewer was used; implementation correctness is unverified.
+| Check | Observed result |
+| --- | --- |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv sync --locked` | Passed, including editable rebuild after dependency declaration; project active Python remains3.13.5. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked pytest -q --tb=short --basetemp=/tmp/quresal-003-pytest313` | **251 passed in16.84s**, Python3.13.5. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache UV_PROJECT_ENVIRONMENT=/tmp/quresal-003-py311 uv sync --locked --python 3.11` | Passed in a separate temporary environment with Python3.11.17 and the same lock. |
+| `/tmp/quresal-003-py311/bin/python -m pytest -q --tb=short --basetemp=/tmp/quresal-003-pytest311` | **251 passed in17.03s**. The active project environment was not replaced. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked ruff check .` | All checks passed. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv run --locked ruff format --check .` | All36 checked files already formatted. |
+| `git diff --check` | Passed; new/untracked files also checked separately for whitespace. |
+| `UV_CACHE_DIR=/tmp/quresal-uv-cache uv build --offline --wheel --out-dir /tmp/quresal-003-dist` | Passed. Wheel contains exact upstream MIT notice, attribution README, source manifest and direct highspy requirement; no RAM module. |
+| Documentation and source audit | Current relative links resolve; active code/docs have no retired imports/advertised RAM workflow. Historical specs retain original evidence. Saved Selective-MCKP input/provenance and generation implementation/tests remain unchanged. |
+
+Review: **Self-review**, not separate-agent review. Reviewed tracked diff and all
+new files against R1–R8/AC-1–AC-10, pinned originals/deviation records, numerical
+examples, source/license packaging, failure paths, input/output protection,
+Python compatibility and task ownership. Resolved the timing/certificate and
+input/metadata/config-validation findings with observed Red/Green regressions.
+No unresolved functional finding remains. Current docs were consolidated after
+S7 instead of updated after each individual slice; all are in the same change.
 
 ## Completion and limitations
 
-Status **Draft**, ready for review; implementation
-requires spec approval under AGENTS.md. No acceptance criterion has been
-implemented by this task. Package compatibility metadata does not establish
-an executed Python-version matrix. The direct PDF was inaccessible; algorithm
-contracts are grounded in the pinned released implementation and independent
-tiny calculations. Future comparisons must retain the documented clamp,
-incumbent-validation, rounding, configuration, and solver-version deviations
-rather than describe these adapted runs as bit-for-bit paper reproduction.
+Status **Implemented**; all AC-1–AC-10 are satisfied. User acceptance remains
+pending. This task added classical baseline execution/comparison and completely
+retired RAM compatibility, while preserving the user's pre-existing spec edits.
+
+Timeouts are cooperative and heuristics are not globally certified. Tiny
+integration checks do not reproduce the paper's large-scale experiments.
+Documented source adaptations, project settings and HiGHS1.15.1 differ from the
+released experiment environment and must remain explicit in future discussions.
+QAOA, Ising execution and full QUBO equivalence certification remain outside this
+change. Local full-suite compatibility was verified on Python3.11 and3.13;
+remote GitHub Actions has been configured but not dispatched by this task.

@@ -40,8 +40,7 @@ than distributed as materialized instance files.
 
 The quantum experiments will use **small instances generated with this
 released generator**. These are adaptations of the paper's benchmark family,
-not a reproduction of its large-scale experiments. They require numerical
-profit/cost tables, with no LLM training, quantization, or inference.
+not a reproduction of its large-scale experiments.
 
 ### 2.1 Dataset interpretation
 
@@ -190,10 +189,11 @@ The work proceeds through the following stages:
 7. Evaluate repeated quantum runs and increase problem size within the
    available simulation or hardware limits.
 
-The existing code still implements optional unit-cost RAM increments and
-simulated annealing. Supporting weighted, mutually exclusive configurations,
-the upstream data format, HLD, and QAOA requires implementation changes;
-this document specifies the target experiment.
+The current code supports generated/saved upstream inputs, weighted mutually
+exclusive configurations with explicit skips, simulated annealing, HLD,
+partition-optimal, and a full-instance HiGHS reference. RAM compatibility is
+removed. Full QUBO equivalence validation, Ising execution, and QAOA remain
+unimplemented research stages; this document specifies the target experiment.
 
 ### 4.2 Evaluation and baselines
 

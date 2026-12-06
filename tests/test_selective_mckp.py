@@ -222,3 +222,10 @@ def test_sample_qubo_round_trip():
     assert isinstance(feasible, (bool, np.bool_))
     expected = all(sum(group) == 1 for group in bits.reshape(4, 3)) and cost <= 10
     assert bool(feasible) == bool(expected)
+
+
+def test_removed_ram_api_is_unavailable():
+    import importlib
+
+    with pytest.raises(ModuleNotFoundError, match="quresal.model"):
+        importlib.import_module("quresal.model")

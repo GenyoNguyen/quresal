@@ -28,8 +28,10 @@ verified upstream generator and cached isolated runtime. Saved instances run
 through validated loading, weighted exactly-one choices with explicit skips, QUBO
 conversion, and classical simulated annealing. Feasibility and raw cost/profit
 are reported even when the annealer returns an invalid allocation; no optimality
-or feasibility guarantee is provided. HLD and QAOA remain unimplemented.
-The original RAM examples and their SciPy MILP comparison remain supported.
+or feasibility guarantee is provided.
+HLD, partition-optimal, and a certified full-instance HiGHS reference are available
+through Python and a separate baseline CLI. QAOA remains planned.
+Legacy RAM datasets and APIs have been removed.
 
 # Installation
 
@@ -41,14 +43,11 @@ uv sync --locked
 
 - `data/selective_mckp_4x2.json` — upstream-generated 4-group × 2-option
   sample, budget 10; [provenance and regeneration](data/README.md).
-- `data/ram_allocation_3x3.json` — legacy example: 3 workloads × 3 optional RAM increments.
-- `data/ram_allocation_5x5.json` — legacy example: 5 workloads × 5 optional RAM increments.
-- `src/quresal/model.py` — legacy RAM-example loader and binary model.
 - `src/quresal/selective_mckp.py` — validated upstream loader and weighted
   allocation model, with an in-memory zero choice per group.
 - `src/quresal/qubo.py` — Qiskit QUBO conversion and the small
   simulated-annealing solver.
-- `scripts/solve_allocation.py` — runner for Selective-MCKP and legacy RAM JSON.
+- `scripts/solve_allocation.py` — Selective-MCKP annealing runner.
 - `scripts/generate_dataset.py` — configurable upstream generation and provenance.
 
 ## Generate a dataset
@@ -89,16 +88,26 @@ budget usage, and actual feasibility. The sample has 12 allocation variables
 and, with the current converter, 16 total QUBO variables. It runs simulated
 annealing; it does not run QAOA or an HLD/MILP comparison.
 
-The existing RAM commands also remain available:
+## Classical baselines
 
 ```bash
-.venv/bin/python scripts/solve_allocation.py data/ram_allocation_3x3.json
-.venv/bin/python scripts/solve_allocation.py data/ram_allocation_5x5.json
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --json --output results/sample-baselines.json
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --method hld --partitions 2 --batch-jobs 2
 ```
 
-The RAM commands report QUBO energy, RAM allocation, utility, and the SciPy
-MILP reference. Their independent optional increments differ from the weighted
-mutually exclusive configurations in the new dataset.
+The default compares full-instance HiGHS, equal-budget partition-optimal, and
+raw HLD on identical coefficients/budget. Only certified full-instance HiGHS
+results supply exact gaps. Heuristics may leave budget unused or underperform
+one another; timeouts and skip fallbacks are labeled. Settings default to K=2,
+20 HLD iterations, alpha=.9, derived lambda maximum, seed7, one worker/native
+thread and 60 seconds per method. Output replacement requires `--overwrite`.
+After project installation these runs work offline; `highspy==1.15.1` is a direct
+dependency compatible with the existing Python >=3.11,<3.14 range.
+
+See [baseline API/settings/results](docs/api/baselines.md) for Python examples,
+all flags, statuses, metrics, cooperative time limits, and documented adaptations
+from the paper's pinned release. No RAM schema dispatch or compatibility API remains.
 
 ## Test
 

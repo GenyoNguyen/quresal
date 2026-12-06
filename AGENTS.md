@@ -3,8 +3,9 @@
 ## Project context
 
 The target is static Selective-MCKP allocation, as defined in
-`PROBLEM_STATEMENT.md`. The current Python implementation still solves legacy
-RAM-increment examples using simulated annealing and a SciPy MILP reference.
+`PROBLEM_STATEMENT.md`. The Python implementation supports Selective-MCKP
+generation/loading, weighted choices, simulated annealing, and classical
+HiGHS/HLD/partition-optimal baselines. RAM datasets and compatibility are removed.
 Do not confuse installed Qiskit dependencies with implemented QAOA support.
 
 ## Start every feature or behavior change with context
@@ -144,8 +145,8 @@ had user edits, identify your contribution. Example:
 ```text
 quresal/
 ├── docs/
-│   ├── api/model.md                         [M]
+│   ├── api/selective-mckp.md                [M]
 │   └── specs/001-validate-allocation-data.md [A]
-├── src/quresal/model.py                     [M]
-└── tests/test_model.py                      [A]
+├── src/quresal/selective_mckp.py            [M]
+└── tests/test_selective_mckp.py             [M]
 ```

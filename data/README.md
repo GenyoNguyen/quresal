@@ -58,9 +58,3 @@ cmp data/selective_mckp_4x2.provenance.json /tmp/quresal-reproduction/selective_
 These comparisons check both exact byte sequences. Ordinary loading and solving
 still require neither network nor a generator cache. Generation does not add
 skip options or invoke a solver.
-
-## Legacy fixtures
-
-`ram_allocation_3x3.json` and `ram_allocation_5x5.json` retain the original
-unit-cost RAM-increment format. They are independent regression examples and
-do not establish correctness for Selective-MCKP.

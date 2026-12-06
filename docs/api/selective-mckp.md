@@ -1,7 +1,7 @@
 # Selective-MCKP data and allocation model
 
 Source: [selective_mckp.py](../../src/quresal/selective_mckp.py).
-Related: [CLI](cli.md), [QUBO](qubo.md), [legacy RAM API](model.md),
+Related: [CLI](cli.md), [QUBO](qubo.md),
 [sample provenance and regeneration](../../data/README.md).
 
 ## Data interface
@@ -80,5 +80,6 @@ binary vector of a two-group model to check weighted capacity, exactly-one
 constraints, objective values, and skip feasibility. Loader/provenance tests
 and a real saved-sample QUBO round trip cover the workflow. The latter does
 not require a feasible or optimal annealing result. This is not full QUBO
-energy-equivalence certification, a general solver-quality guarantee, HLD,
-an exact-reference experiment interface, or QAOA.
+energy-equivalence certification, a general solver-quality guarantee, or QAOA.
+Separate [classical baselines](baselines.md) provide HLD, partition-optimal,
+and certified full-instance HiGHS comparisons.

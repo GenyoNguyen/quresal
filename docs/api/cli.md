@@ -1,116 +1,86 @@
-# Command-line runner
+# Allocation command-line runners
 
-Source: [scripts/solve_allocation.py](../../scripts/solve_allocation.py).
-Related references: [legacy RAM input](model.md), [Selective-MCKP input](selective-mckp.md),
-[QUBO defaults and limitations](qubo.md), [API index](README.md).
+Sources: [annealer](../../scripts/solve_allocation.py),
+[classical baselines](../../scripts/run_baselines.py).
+Related: [input/model](selective-mckp.md), [QUBO](qubo.md), [baselines](baselines.md).
+Both scripts use Selective-MCKP JSON only; RAM format detection and execution
+have been removed. Extra top-level metadata follows the loader's ignored-field
+policy, including keys that used to trigger mixed-format detection.
 
-## Invocation and arguments
-
-After installing dependencies with `uv sync --locked`, run from the repository root:
+## Simulated annealing
 
 ```bash
 uv run --locked python scripts/solve_allocation.py data/selective_mckp_4x2.json
-uv run --locked python scripts/solve_allocation.py data/ram_allocation_3x3.json
-uv run --locked python scripts/solve_allocation.py data/ram_allocation_5x5.json
 ```
 
-```text
-usage: solve_allocation.py [-h] dataset
+The only argument is the dataset path (relative paths use the launch directory).
+`main() -> None` uses argparse, the validated loader, and the weighted exactly-one
+builder. Schema/JSON errors exit 2 with an argparse diagnostic and no allocation;
+filesystem errors propagate. The script locates its own `src` directory.
+
+The runner passes penalty `1 + sum(original profits)` and runs the existing
+annealer with reads=256, sweeps=2000, seed=7. It decodes through the converter and
+checks original constraints. No baseline solver is invoked by this command.
+
+Output includes path, method, N/M/B, allocation/QUBO variable counts, penalty,
+energy, feasibility, every selected model option and its original profit/cost,
+and raw totals. Option 0 means skip; JSON option j maps to j+1. No or multiple
+active choices are flagged; an infeasible allocation retains its actual totals
+and is explicitly labeled. No repair, retry or optimality assertion is applied.
+A completed infeasible annealing run still exits 0. The sample has 12 allocation
+bits, 16 current-converter QUBO bits, and penalty60.
+
+## Classical baselines
+
+```bash
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --method hld --partitions 2 --batch-jobs 2 --json
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --output results/sample-baselines.json
 ```
 
-`dataset` is the single required positional argument. `argparse` converts
-it to `pathlib.Path`; relative dataset paths are resolved against the
-process's working directory. `-h` / `--help` displays argument help. The
-script prepends the repository's `src` directory to `sys.path` using its
-own location, but does not change the working directory. There is no
-installed console-script entry point in [pyproject.toml](../../pyproject.toml).
+`main(argv: list[str] | None = None) -> int` returns the exit status; direct
+execution exits with it. The script has no installed console entry point.
 
-The only public runner function is:
+| Argument | Default / meaning |
+| --- | --- |
+| `dataset` | Required saved JSON path |
+| `--method` | `compare`; alternatively `highs`, `partition_optimal`, `hld` |
+| `--partitions` | 2; positive integer, effective K=min(requested,N) |
+| `--hld-iterations` | 20; positive integer |
+| `--hld-alpha` | .9; finite numeric in [0,1] |
+| `--hld-lambda-max` | None; derived bound, or finite positive override used unchanged |
+| `--time-limit` | 60; finite positive seconds **per method** |
+| `--solver-seed` | 7; integer in [0,2**31-2], separate from instance seed |
+| `--batch-jobs` | 1; positive integer, capped at effective K |
+| `--json` | Emit one JSON report on stdout instead of human text |
+| `--output` | Optional JSON destination; relative to launch directory |
+| `--overwrite` | Replace an existing report; requires `--output` |
 
-```python
-main() -> None
-```
+Compare runs HiGHS, partition-optimal, and raw HLD in that order. Native threads
+are fixed to one, presolve on, both MIP gaps zero. Defaults are project settings,
+not the paper's tuned experiment configuration. Runs work offline after install.
+See [baselines](baselines.md) for algorithms, result semantics and formulas.
 
-It reads arguments from the process command line and prints results to
-standard output; it does not accept an explicit argument list or return a
-structured result. Running the script directly invokes `main()`.
+Human output includes status, profit, cost/budget, gap, method wall time,
+certificate/heuristic/fallback labels, choices, settings, and HLD gain. JSON
+contains schema_version1, input absolute path/byte SHA-256 and generation metadata,
+requested/effective configuration, results/metrics, and CLI timing. Diagnostics
+go to stderr; native logging is disabled. Report-preparation/end-to-end timing
+ends at report finalization, before JSON serialization/publication/stdout I/O.
+Method wall times include validation, construction, native work and postprocessing.
 
-## Format selection
+Output parent directories are created. Existing paths (including dangling links)
+are protected unless overwrite is requested; input/provenance aliases are always
+rejected. A complete temporary report is staged beside the destination and
+published by exclusive link or atomic replacement. Caught failures preserve prior
+output and clean staging files. No concurrent-writer or crash-durability guarantee.
 
-The root must be a JSON object. Presence of any `N`, `M`, `B`, or `items`
-key selects the Selective-MCKP loader, even if the rest of that schema is
-malformed. Mixing those keys with `workloads` is rejected as ambiguous.
-Other objects use the legacy RAM loader. The saved sample needs no network
-access; the command does not generate or download instances.
+| Exit | Meaning |
+| --- | --- |
+| 0 | Completed validated run, including honest timeout/unavailable reference |
+| 2 | Invalid arguments/schema/config or output conflict |
+| 1 | Filesystem, backend, result validation or publication failure |
 
-## Selective-MCKP execution and output
-
-The command builds weighted exactly-one choices with synthetic option zero
-for skipping, converts to QUBO with penalty `1 + sum(original profits)`, and
-runs simulated annealing with `reads=256`, `sweeps=2000`, `seed=7`. Decoding
-uses the converter; feasibility is checked against the constrained model.
-No classical MILP/HLD reference is run for this branch.
-
-Printed fields are `Dataset` (the supplied path), `Method: simulated annealing`,
-`Groups`, `Original options per group`, `Budget`, `Allocation variables`,
-`QUBO variables` (including auxiliaries), `Penalty`, `QUBO energy` (one decimal),
-and `Feasible allocation`. The saved sample has budget 10, 12 decision bits,
-16 QUBO bits with the current converter, and penalty 60.
-
-Under `Allocation`, each group lists all selected model option indices and
-their summed original cost/profit, followed by each selected option's individual
-profit/cost pair. Option zero is synthetic; original JSON option `j` maps to
-model option `j+1`. A sole zero is labeled `skipped`. Zero or multiple selected
-choices are labeled `INVALID: expected exactly one choice`; actual selections
-are retained. No arbitrary choice or repair is applied.
-
-Finally, `Raw selected cost: used/B` and `Raw selected profit` report all active
-choices. An infeasible result prints `INFEASIBLE: raw totals do not describe a
-valid allocation`. A completed run exits successfully even if infeasible. No
-result is labeled optimal, and feasibility/optimality are not guaranteed.
-
-## Legacy RAM execution and output
-
-The script loads the legacy RAM JSON, builds the constrained allocation
-model, builds a QUBO using penalty `20.0`, and runs the annealer with
-`reads=256`, `sweeps=2_000`, and `seed=7`. It decodes the bit vector and
-checks constrained feasibility. It then independently solves the original
-constrained model using `ScipyMilpSolver`.
-
-Printed fields, in order, are:
-
-1. `Dataset`: the JSON name.
-2. `QUBO variables`: original allocation bits plus converter auxiliaries.
-3. `QUBO energy`: the annealer's reported energy, to one decimal place.
-4. `Feasible allocation`: the mapper's feasibility Boolean.
-5. `Allocation`: each workload name in input order and its minimum RAM
-   plus the number of selected increments, in GB.
-6. `RAM used`: summed allocation versus total capacity, in GB.
-7. `QUBO utility`: original-model objective evaluated on the decoded
-   allocation, to one decimal place.
-8. `Classical optimum`: `reference.fval` from `ScipyMilpSolver`, to one
-   decimal place.
-
-The reference solver's status is not inspected before printing
-`Classical optimum`; the runner relies on its result. It also prints an
-infeasible annealing allocation without retrying, repairing, or deliberately
-exiting with an error status. Utility output alone is not a feasibility or
-optimality certificate. For the checked-in fixtures, tests establish
-feasible default-seed allocations with utilities `46` and `58`; see the
-[coverage summary](README.md#existing-examples-and-tests).
-
-## Error handling and scope
-
-Argument errors and help use standard `argparse` behavior. Non-object roots,
-mixed formats, and Selective-MCKP schema validation errors use `parser.error`
-(stderr with a useful message, exit 2, no allocation report). File, JSON syntax,
-legacy-loader, model-building, conversion, and solver errors propagate as
-exceptions. There are no command options for penalty, seed, number of
-reads, sweeps, solver selection, output file, JSON output, or experimental
-metadata. The runner does not save results.
-
-The command supports upstream Selective-MCKP and optional unit-cost RAM
-increments. It does not generate instances, invoke HLD, expose an exact
-HiGHS benchmark interface, map an Ising Hamiltonian, or run QAOA. Those are
-target work described in
-[PROBLEM_STATEMENT.md](../../PROBLEM_STATEMENT.md), not existing CLI features.
+Runtime error results can be reported as JSON with null allocations/totals.
+Invalid inputs produce no allocation report. No command generates instances,
+adds RAM compatibility, performs a sweep, or runs QAOA.

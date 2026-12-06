@@ -1,7 +1,7 @@
 # QUBO conversion and simulated annealing
 
 Source: [src/quresal/qubo.py](../../src/quresal/qubo.py).
-Related references: [allocation model](model.md), [CLI](cli.md),
+Related references: [allocation model](selective-mckp.md), [CLI](cli.md),
 [API index and tested guarantees](README.md).
 
 ## Public data classes
@@ -12,7 +12,7 @@ fields provide no deep immutability or array validation.
 
 ```python
 QuboModel(
-    allocation_model: AllocationModel | SelectiveMckpModel,
+    allocation_model: SelectiveMckpModel,
     converter: OptimizationProblemToQubo,
     linear: numpy.ndarray,
     quadratic: numpy.ndarray,
@@ -52,7 +52,7 @@ stored.
 
 ```python
 build_qubo(
-    model: AllocationModel | SelectiveMckpModel,
+    model: SelectiveMckpModel,
     penalty: float = 20.0,
 ) -> QuboModel
 ```
@@ -63,20 +63,17 @@ linear vector, quadratic matrix, and constant into a `QuboModel`. The
 original allocation model and the configured converter are retained for
 decoding.
 
-`AllocationModel` is the [legacy RAM model](model.md);
 `SelectiveMckpModel` is the [weighted exactly-one model](selective-mckp.md).
-Both use the same conversion, annealing, and interpretation implementation.
+RAM allocation models and their former union types have been removed.
 
 Constraint elimination, slack-variable construction, variable ordering,
 and maximization-to-minimization conversion are delegated to the installed
 mapper. Do not hard-code slack counts or decode by slicing the QUBO vector;
-use `interpret_allocation`. The existing fixtures yield 12 and 28 total
-QUBO variables with the current converter, including 3 slack bits each.
-The saved Selective-MCKP sample yields 16 QUBO variables from 12 decision
+use `interpret_allocation`. The saved Selective-MCKP sample yields 16 QUBO variables from 12 decision
 variables, including 4 slack bits with the current converter.
 
 The function does not compute or validate a sufficient penalty. The default
-`20.0` is used in legacy regressions. The Selective-MCKP CLI explicitly passes
+`20.0` remains the explicit scalar API default; it is not a data-dependent bound. The Selective-MCKP CLI explicitly passes
 `1 + sum(original profits)` (60 for the saved sample), following the conservative
 integer-constraint bound in the problem statement. The function default is
 unchanged; callers must select an appropriate penalty. Full QUBO equivalence
@@ -138,15 +135,14 @@ interpret_allocation(qubo: QuboModel, result: QuboResult) -> numpy.ndarray
 
 Calls `qubo.converter.interpret(result.bits)`, rounds with `numpy.rint`,
 and casts to integers. It maps away auxiliary bits and returns the original
-allocation variables in insertion order: workload-major/increment-major for
-[RAM](model.md), or group-major/option-major (including skip at zero) for
+allocation variables in insertion order: group-major/option-major (including skip at zero) for
 [Selective-MCKP](selective-mckp.md). The output is a one-dimensional
 integer array with length `qubo.allocation_model.problem.get_num_vars()`
 for an unmodified model/converter pair.
 
 Use the result from the same QUBO and converter. The function ignores
 `result.energy`; it does not check vector compatibility, enforce capacity,
-validate binary values, repair an allocation, or compute per-workload RAM.
+validate binary values, repair an allocation, or compute allocation totals.
 Converter and NumPy errors propagate. Check feasibility explicitly:
 
 ```python
@@ -159,6 +155,6 @@ feasible, _, _ = model.problem.get_feasibility_info(allocation)
 utility = model.problem.objective.evaluate(allocation)
 ```
 
-The example assumes `model` was built as shown in [model.md](model.md).
+The example assumes `model` was built as shown in [selective-mckp.md](selective-mckp.md).
 See the [API index](README.md#existing-examples-and-tests) for the narrow
 scope of the existing regression evidence.

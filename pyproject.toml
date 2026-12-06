@@ -22,6 +22,7 @@ dependencies = [
     # Mathematical modeling and optimization
     "numpy>=2.0,<3.0",
     "scipy>=1.14,<2.0",
+    "highspy==1.15.1",
     "sympy>=1.13,<2.0",
 
     # Data analysis and visualization
@@ -41,6 +42,11 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/quresal"]
+
+
+[tool.hatch.build.targets.wheel.force-include]
+"third_party/knapsack-hld/LICENSE" = "quresal/_third_party/knapsack_hld/LICENSE"
+"third_party/knapsack-hld/README.md" = "quresal/_third_party/knapsack_hld/README.md"
 
 
 [tool.pytest.ini_options]
