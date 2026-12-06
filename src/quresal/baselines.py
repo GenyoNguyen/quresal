@@ -36,6 +36,10 @@ def solve_baseline(
     if method not in METHODS:
         raise ValueError("unknown method")
     validated = time.perf_counter()
+    if method == "qubo":
+        from ._baseline_qubo import solve_qubo_baseline
+
+        return solve_qubo_baseline(data, config, started=started, validated=validated)
     from ._baseline_highs import solve_native
 
     meta = result_metadata(data, config)

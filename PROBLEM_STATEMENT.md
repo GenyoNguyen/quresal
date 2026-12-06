@@ -192,8 +192,10 @@ The work proceeds through the following stages:
 The current code supports generated/saved upstream inputs, weighted mutually
 exclusive configurations with explicit skips, simulated annealing, HLD,
 partition-optimal, and a full-instance HiGHS reference. RAM compatibility is
-removed. Full QUBO equivalence validation, Ising execution, and QAOA remain
-unimplemented research stages; this document specifies the target experiment.
+removed. Shared fixed-penalty QUBO comparisons, cooperative deadlines, and
+bounded tiny-instance energy/minimum checks are implemented. Broader QUBO
+equivalence validation, Ising execution, and QAOA remain research stages; this
+document specifies the target experiment.
 
 ### 4.2 Evaluation and baselines
 

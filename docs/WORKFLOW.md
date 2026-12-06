@@ -17,8 +17,9 @@ within drafting and technical planning, before the spec is ready for approval.
 
 The problem statement targets Selective-MCKP. The code supports generation,
 weighted choices with explicit skips, QUBO conversion, simulated annealing, and
-HiGHS/HLD/partition-optimal baselines. RAM compatibility is removed. QAOA and
-full QUBO equivalence certification remain research goals; keep that gap visible.
+HiGHS/HLD/partition-optimal baselines, shared fixed-penalty QUBO comparisons,
+and bounded exact energy/minimum checks. RAM compatibility is removed. QAOA
+and broader QUBO equivalence certification remain research goals; keep that gap visible.
 
 `AGENTS.md` is discovered as repository guidance. The other filenames and status
 labels here are project conventions. They do not require a workflow framework.

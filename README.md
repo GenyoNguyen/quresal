@@ -30,7 +30,10 @@ conversion, and classical simulated annealing. Feasibility and raw cost/profit
 are reported even when the annealer returns an invalid allocation; no optimality
 or feasibility guarantee is provided.
 HLD, partition-optimal, and a certified full-instance HiGHS reference are available
-through Python and a separate baseline CLI. QAOA remains planned.
+through Python and a comparison CLI that also includes QUBO simulated annealing
+by default. Both runners share fixed penalty 20.0, raw feasibility diagnostics
+and cooperative deadlines. Tiny exact tests verify energies and penalty
+limitations; QAOA remains planned.
 Legacy RAM datasets and APIs have been removed.
 
 # Installation
@@ -86,22 +89,31 @@ uv run --locked python scripts/solve_allocation.py data/selective_mckp_4x2.json
 This runs offline and reports the selected options, original profits/costs,
 budget usage, and actual feasibility. The sample has 12 allocation variables
 and, with the current converter, 16 total QUBO variables. It runs simulated
-annealing; it does not run QAOA or an HLD/MILP comparison.
+annealing with fixed penalty **20.0**, 256 reads, 2000 sweeps, seed7 and a
+cooperative 60-second method deadline. Use `--reads`, `--sweeps`,
+`--solver-seed`, `--time-limit` or `--help`. It does not invoke a reference
+solver; infeasible results retain their actual choices/totals without repair.
 
-## Classical baselines
+## Baselines and QUBO comparisons
 
 ```bash
 uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json
 uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --json --output results/sample-baselines.json
 uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --method hld --partitions 2 --batch-jobs 2
+uv run --locked python scripts/run_baselines.py data/selective_mckp_4x2.json --method qubo --qubo-reads 128 --qubo-sweeps 1000
+uv run --locked python scripts/run_baselines.py --help
 ```
 
-The default compares full-instance HiGHS, equal-budget partition-optimal, and
-raw HLD on identical coefficients/budget. Only certified full-instance HiGHS
+The default compares full-instance HiGHS, equal-budget partition-optimal, raw
+HLD, then QUBO simulated annealing on identical coefficients/budget. Only certified full-instance HiGHS
 results supply exact gaps. Heuristics may leave budget unused or underperform
 one another; timeouts and skip fallbacks are labeled. Settings default to K=2,
 20 HLD iterations, alpha=.9, derived lambda maximum, seed7, one worker/native
-thread and 60 seconds per method. Output replacement requires `--overwrite`.
+thread and 60 cooperative seconds per method. QUBO defaults match the standalone
+runner. Fixed penalty 20 can admit infeasible QUBO minima; raw invalid profit
+never enters exact-gap comparisons. JSON reports now use **schema_version=2**;
+external consumers must accept the expanded method/status contract.
+Output replacement requires `--overwrite`.
 After project installation these runs work offline; `highspy==1.15.1` is a direct
 dependency compatible with the existing Python >=3.11,<3.14 range.
 

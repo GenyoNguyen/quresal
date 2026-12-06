@@ -4,10 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
 import pytest
-
-from quresal.qubo import QuboResult
 
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "scripts" / "solve_allocation.py"
@@ -35,7 +32,7 @@ def test_selective_sample_command():
         "Budget: 10",
         "Allocation variables: 12",
         "QUBO variables:",
-        "Penalty: 60",
+        "Penalty: 20",
         "QUBO energy:",
         "Feasible allocation:",
         "Raw selected cost:",
@@ -144,29 +141,38 @@ def tiny_path(tmp_path):
     ],
 )
 def test_selective_reports_actual_selections(
-    runner, tiny_path, monkeypatch, capsys, bits, feasible, cost, profit, group_lines
+    runner,
+    tiny_path,
+    monkeypatch,
+    capsys,
+    qubo_result,
+    bits,
+    feasible,
+    cost,
+    profit,
+    group_lines,
 ):
     calls = []
-    real_build_qubo = runner.build_qubo
+    data = runner.load_selective_mckp_data(tiny_path)
+    candidate = qubo_result(data, bits)
 
-    def capture_build(model, penalty):
-        calls.append(("build", penalty))
-        return real_build_qubo(model, penalty=penalty)
+    def controlled_solve(data, method, *, config):
+        calls.append(
+            (
+                method,
+                config.qubo_reads,
+                config.qubo_sweeps,
+                config.solver_seed,
+                config.time_limit_s,
+            )
+        )
+        return candidate
 
-    def controlled_solve(qubo, *, reads, sweeps, seed):
-        calls.append(("solve", reads, sweeps, seed))
-        # Only the decoded decision vector is controlled; model/QUBO stay real.
-        return QuboResult(np.zeros(qubo.number_of_variables, dtype=np.int8), 123.0)
-
-    monkeypatch.setattr(runner, "build_qubo", capture_build)
-    monkeypatch.setattr(runner, "solve_qubo", controlled_solve)
-    monkeypatch.setattr(
-        runner, "interpret_allocation", lambda qubo, result: np.array(bits)
-    )
-    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(tiny_path)])
-    runner.main()
+    monkeypatch.setattr(runner, "solve_baseline", controlled_solve)
+    assert runner.main([str(tiny_path)]) == 0
     output = capsys.readouterr().out
-    assert calls == [("build", 21), ("solve", 256, 2000, 7)]
+    assert calls == [("qubo", 256, 2000, 7, 60)]
+    assert "Penalty: 20" in output
     assert f"Feasible allocation: {feasible}" in output
     assert f"Raw selected cost: {cost}/4" in output
     assert f"Raw selected profit: {profit}" in output
@@ -228,3 +234,169 @@ def test_selective_extra_metadata(tiny_path):
     result = run_command(tiny_path)
     assert result.returncode == 0, result.stderr
     assert "Method: simulated annealing" in result.stdout
+
+
+def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result):
+    candidate = qubo_result(
+        runner.load_selective_mckp_data(tiny_path), [0, 0, 1, 0, 1, 0]
+    )
+    calls = []
+
+    def solve(data, method, *, config):
+        calls.append(
+            (
+                method,
+                config.qubo_reads,
+                config.qubo_sweeps,
+                config.solver_seed,
+                config.time_limit_s,
+            )
+        )
+        return candidate
+
+    monkeypatch.setattr(runner, "solve_baseline", solve)
+    assert (
+        runner.main(
+            [
+                str(tiny_path),
+                "--reads",
+                "3",
+                "--sweeps",
+                "0",
+                "--solver-seed",
+                "9",
+                "--time-limit",
+                "2",
+            ]
+        )
+        == 0
+    )
+    assert calls == [("qubo", 3, 0, 9, 2)]
+    capsys.readouterr()
+
+
+@pytest.mark.parametrize(
+    "status,has_candidate,code",
+    [("timeout", True, 0), ("timeout", False, 0), ("error", False, 1)],
+)
+def test_standalone_termination(
+    runner, tiny_path, monkeypatch, capsys, qubo_result, status, has_candidate, code
+):
+    import copy
+    from dataclasses import replace
+
+    result = qubo_result(runner.load_selective_mckp_data(tiny_path), [0, 0, 1, 0, 1, 0])
+    meta = copy.deepcopy(result.metadata)
+    meta["deadline_exceeded"] = status == "timeout"
+    meta["error"] = "controlled failure" if status == "error" else None
+    if not has_candidate:
+        for key in (
+            "raw_bits",
+            "allocation_bits",
+            "selected_options_by_group",
+            "energy",
+            "annealer_energy",
+            "raw_profit",
+            "raw_total_cost",
+            "invalid_groups",
+            "budget_excess",
+        ):
+            meta["qubo"][key] = None
+    result = replace(
+        result,
+        status=status,
+        choices=result.choices if has_candidate else None,
+        profit=result.profit if has_candidate else None,
+        total_cost=result.total_cost if has_candidate else None,
+        solution_source="solver" if has_candidate else None,
+        feasible=has_candidate,
+        metadata=meta,
+    )
+    monkeypatch.setattr(runner, "solve_baseline", lambda *args, **kwargs: result)
+    assert runner.main([str(tiny_path)]) == code
+    output = capsys.readouterr()
+    assert f"Status: {status}" in output.out
+    if not has_candidate:
+        assert "No annealing candidate available" in output.out
+        assert "Group 0:" not in output.out
+        assert "Raw selected profit:" not in output.out
+    else:
+        assert "Raw selected profit: 10" in output.out
+    if status == "error":
+        assert "controlled failure" in output.err
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ("--reads", "0"),
+        ("--sweeps", "-1"),
+        ("--time-limit", "nan"),
+        ("--solver-seed", "-1"),
+    ],
+)
+def test_standalone_argument_errors(tiny_path, args):
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(tiny_path), *args],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        timeout=30,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert "error:" in result.stderr
+
+
+def test_standalone_missing_file(tmp_path):
+    result = run_command(tmp_path / "missing.json")
+    assert result.returncode == 1
+    assert "input/output error:" in result.stderr
+    assert "Traceback" not in result.stderr
+
+
+def test_standalone_matches_comparison(tiny_path):
+    standalone = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            str(tiny_path),
+            "--reads",
+            "3",
+            "--sweeps",
+            "0",
+            "--solver-seed",
+            "9",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        timeout=30,
+    )
+    comparison = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/run_baselines.py"),
+            str(tiny_path),
+            "--method",
+            "qubo",
+            "--qubo-reads",
+            "3",
+            "--qubo-sweeps",
+            "0",
+            "--solver-seed",
+            "9",
+            "--json",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        timeout=30,
+    )
+    assert standalone.returncode == comparison.returncode == 0
+    item = json.loads(comparison.stdout)["results"][0]
+    raw = item["metadata"]["qubo"]
+    assert f"Feasible allocation: {item['feasible']}" in standalone.stdout
+    assert f"Raw selected profit: {raw['raw_profit']}" in standalone.stdout
+    assert f"Raw selected cost: {raw['raw_total_cost']}/4" in standalone.stdout
+    for i, selected in enumerate(raw["selected_options_by_group"]):
+        assert f"Group {i}: selected {selected};" in standalone.stdout

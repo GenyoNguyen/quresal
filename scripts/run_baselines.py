@@ -80,12 +80,39 @@ def _text(report):
             if result["method"] == "highs"
             else "heuristic"
         )
+        profit = result["profit"] if result["profit"] is not None else "unavailable"
+        cost = (
+            result["total_cost"] if result["total_cost"] is not None else "unavailable"
+        )
         print(
-            f"{result['method']:19} {result['status']:11} {result['profit']}  "
-            f"{result['total_cost']}/{report['dataset']['B']}  {gap_label}  "
+            f"{result['method']:19} {result['status']:11} {profit}  "
+            f"{cost}/{report['dataset']['B']}  {gap_label}  "
             f"{result['wall_time_s']:.6f} ({kind}; {result['solution_source']})"
         )
         print(f"  Choices (0=skip): {result['choices']}")
+        if result["method"] == "qubo":
+            raw = result["metadata"]["qubo"]
+            print(f"  Backend: {raw['backend']}; feasible: {result['feasible']}")
+            print(
+                f"  Penalty: {raw['penalty']}; reads: {raw['reads']}; "
+                f"sweeps: {raw['sweeps']}; seed: {raw['seed']}; "
+                f"completed sweeps: {raw['sweeps_completed']}"
+            )
+            print(
+                f"  Allocation/QUBO variables: {raw['allocation_variables']}/"
+                f"{raw['qubo_variables']}; energy: {raw['energy']}"
+            )
+            if raw["raw_bits"] is not None:
+                print(f"  Raw selected options: {raw['selected_options_by_group']}")
+                print(f"  Raw selected profit: {raw['raw_profit']}")
+                print(
+                    f"  Raw selected cost: {raw['raw_total_cost']}/"
+                    f"{report['dataset']['B']}"
+                )
+                if not result["feasible"]:
+                    print("  INFEASIBLE: raw totals do not describe a valid allocation")
+            else:
+                print("  No annealing candidate available")
     print("Settings: " + json.dumps(report["config"], sort_keys=True))
     print(
         "HLD versus partition: "
@@ -95,35 +122,131 @@ def _text(report):
 
 def main(argv=None):
     started = time.perf_counter()
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", type=Path)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+        epilog=(
+            "QUBO uses classical simulated annealing with fixed penalty 20.0; "
+            "no repair or optimality guarantee."
+        ),
+    )
+    parser.add_argument(
+        "dataset", type=Path, help="Path to a saved Selective-MCKP JSON dataset."
+    )
     parser.add_argument(
         "--method",
-        choices=("compare", "highs", "partition_optimal", "hld"),
+        choices=("compare", "highs", "partition_optimal", "hld", "qubo"),
         default="compare",
+        help="Run all four methods or one method; qubo uses simulated annealing.",
     )
-    parser.add_argument("--partitions", type=int, default=2)
-    parser.add_argument("--hld-iterations", type=int, default=20)
-    parser.add_argument("--hld-alpha", type=float, default=0.9)
-    parser.add_argument("--hld-lambda-max", type=float)
-    parser.add_argument("--time-limit", type=float, default=60)
-    parser.add_argument("--solver-seed", type=int, default=7)
-    parser.add_argument("--batch-jobs", type=int, default=1)
-    parser.add_argument("--json", action="store_true")
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument(
+        "--partitions",
+        type=int,
+        default=2,
+        help=(
+            "Positive partition count for HLD/partition-optimal; capped at group count."
+        ),
+    )
+    parser.add_argument(
+        "--hld-iterations",
+        type=int,
+        default=20,
+        help="Positive number of HLD resource-price bisection iterations.",
+    )
+    parser.add_argument(
+        "--hld-alpha",
+        type=float,
+        default=0.9,
+        help=(
+            "HLD budget-mixing weight in [0,1]; 0 uses equal shares, 1 "
+            "estimated demand."
+        ),
+    )
+    parser.add_argument(
+        "--hld-lambda-max",
+        type=float,
+        help=(
+            "Positive HLD price upper bound; omitted uses the derived "
+            "profit/cost bound."
+        ),
+    )
+    parser.add_argument(
+        "--time-limit",
+        type=float,
+        default=60,
+        help=(
+            "Positive seconds per method, including all solve stages; "
+            "cooperative deadline, may overrun in-flight work."
+        ),
+    )
+    parser.add_argument(
+        "--solver-seed",
+        type=int,
+        default=7,
+        help=(
+            "Solver/annealing randomness seed in [0,2147483646]; distinct from "
+            "dataset generation seed."
+        ),
+    )
+    parser.add_argument(
+        "--batch-jobs",
+        type=int,
+        default=1,
+        help=(
+            "Positive parallel MILP batch workers for HLD/partition-optimal; "
+            "capped at effective partitions; native threads remain 1."
+        ),
+    )
+    parser.add_argument(
+        "--qubo-reads",
+        type=int,
+        default=256,
+        help="Positive number of independent annealing reads for QUBO.",
+    )
+    parser.add_argument(
+        "--qubo-sweeps",
+        type=int,
+        default=2000,
+        help=(
+            "QUBO annealing steps: one proposed bit flip per read per sweep; "
+            "nonnegative, 0 evaluates initial states only."
+        ),
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit the JSON report on stdout instead of human-readable text.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help=(
+            "Save JSON to this path, relative to launch directory; "
+            "input/provenance paths are protected."
+        ),
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help=(
+            "Replace an existing report; requires --output and cannot replace "
+            "dataset/provenance."
+        ),
+    )
     args = parser.parse_args(argv)
     try:
         if args.overwrite and args.output is None:
             raise ValueError("--overwrite requires --output")
         config = BaselineConfig(
-            args.partitions,
-            args.hld_iterations,
-            args.hld_alpha,
-            args.hld_lambda_max,
-            args.time_limit,
-            args.solver_seed,
-            args.batch_jobs,
+            partitions=args.partitions,
+            hld_iterations=args.hld_iterations,
+            hld_alpha=args.hld_alpha,
+            hld_lambda_max=args.hld_lambda_max,
+            time_limit_s=args.time_limit,
+            solver_seed=args.solver_seed,
+            batch_jobs=args.batch_jobs,
+            qubo_reads=args.qubo_reads,
+            qubo_sweeps=args.qubo_sweeps,
         )
         _check_output(args.output, args.dataset, args.overwrite)
         loading = time.perf_counter()
@@ -149,7 +272,7 @@ def main(argv=None):
             )
         preparation = time.perf_counter()
         report = dict(
-            schema_version=1,
+            schema_version=2,
             dataset=dict(
                 path=str(args.dataset.resolve()),
                 sha256=hashlib.sha256(dataset_bytes).hexdigest(),

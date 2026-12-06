@@ -69,8 +69,7 @@ from quresal.qubo import build_qubo, interpret_allocation, solve_qubo
 
 data = load_selective_mckp_data(Path("data/selective_mckp_4x2.json"))
 model = build_selective_mckp_model(data)
-penalty = 1 + sum(profit for group in data.items for profit, _ in group)
-qubo = build_qubo(model, penalty=penalty)
+qubo = build_qubo(model)  # Fixed API default 20.0; feasibility is checked below.
 bits = interpret_allocation(qubo, solve_qubo(qubo))
 feasible, _, _ = model.problem.get_feasibility_info(bits)
 ```
@@ -81,5 +80,7 @@ constraints, objective values, and skip feasibility. Loader/provenance tests
 and a real saved-sample QUBO round trip cover the workflow. The latter does
 not require a feasible or optimal annealing result. This is not full QUBO
 energy-equivalence certification, a general solver-quality guarantee, or QAOA.
-Separate [classical baselines](baselines.md) provide HLD, partition-optimal,
-and certified full-instance HiGHS comparisons.
+The [shared comparison API](baselines.md) runs this QUBO method alongside HLD,
+partition-optimal and certified full-instance HiGHS. Both CLIs use fixed penalty
+20.0; it may admit infeasible global minima. Bounded independent QUBO energy
+and minimum tests are documented in the [QUBO reference](qubo.md).

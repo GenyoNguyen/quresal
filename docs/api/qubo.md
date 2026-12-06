@@ -1,14 +1,13 @@
 # QUBO conversion and simulated annealing
 
-Source: [src/quresal/qubo.py](../../src/quresal/qubo.py).
-Related references: [allocation model](selective-mckp.md), [CLI](cli.md),
-[API index and tested guarantees](README.md).
+Source: [qubo.py](../../src/quresal/qubo.py). Related:
+[allocation model](selective-mckp.md), [shared comparisons](baselines.md),
+[CLI](cli.md), [API index and tested guarantees](README.md).
 
 ## Public data classes
 
-Both classes use `@dataclass(frozen=True)` with no field defaults. Their
-NumPy arrays and contained converter/model objects remain mutable; frozen
-fields provide no deep immutability or array validation.
+Both classes are frozen dataclasses. Contained arrays and model/converter objects
+remain mutable; direct construction performs no deep validation.
 
 ```python
 QuboModel(
@@ -17,70 +16,74 @@ QuboModel(
     linear: numpy.ndarray,
     quadratic: numpy.ndarray,
     constant: float,
+    variable_names: tuple[str, ...] = (),
+)
+QuboResult(
+    bits: numpy.ndarray,
+    energy: float,
+    timed_out: bool = False,
+    sweeps_completed: int | None = None,
 )
 ```
 
-For `n = number_of_variables`, `linear` has shape `(n,)` and `quadratic`
-has shape `(n, n)` when produced by `build_qubo`. `constant` is the
-converted objective's offset. The converter retains the interpretation
-mapping back to the original model. QUBO variables can include auxiliary
-slack bits, so `n` can exceed the original decision-variable count.
+The appended defaults preserve existing positional construction. For a built
+QUBO with `n` variables, `linear` has shape `(n,)`, `quadratic` has shape `(n,n)`,
+and `variable_names` identifies every converted bit in order. Auxiliary names
+are emitted by the installed mapper; their spelling is not a separate stable
+Quresal convention. `number_of_variables` returns `len(linear)`.
 
-| Member | Signature/type | Behavior |
-| --- | --- | --- |
-| `number_of_variables` | Property returning `int` | `len(self.linear)` |
-| `energy` | `energy(bits: numpy.ndarray) -> float` | Evaluates `constant + linear @ bits + bits @ quadratic @ bits` |
+`energy(bits)` evaluates `constant + linear @ bits + bits @ quadratic @ bits`.
+Use the entire quadratic matrix and a one-dimensional binary vector of length
+`n`. This low-level method does not validate shape or binary values. The energy
+is a penalized minimization objective, not original profit.
 
-For `energy`, supply a one-dimensional binary vector of length `n` in
-converted-variable order. The method performs no binary-value or shape
-validation; compatible nonbinary numeric values are evaluated too, and
-incompatible shapes/types may fail in NumPy. Use the entire quadratic
-matrix exactly as returned. The energy is a penalized minimization
-objective, not the original utility.
-
-```python
-QuboResult(bits: numpy.ndarray, energy: float)
-```
-
-`bits` from `solve_qubo` is a copied one-dimensional `numpy.int8` vector
-of length `n`. `energy` is its incrementally tracked final energy. Results
-constructed by callers are not checked for consistency between these
-fields. No feasibility, optimality, sample history, or timing metadata is
-stored.
+Solver results contain a copied `numpy.int8` binary vector, incrementally tracked
+energy, deadline flag, and actual number of completed sweeps. Directly constructed
+results may leave the count unknown (`None`). They contain no feasibility,
+optimality certificate, sample history, or wall time. Shared comparisons add
+those diagnostics and independently recompute the energy.
 
 ## `build_qubo`
 
 ```python
-build_qubo(
-    model: SelectiveMckpModel,
-    penalty: float = 20.0,
-) -> QuboModel
+build_qubo(model: SelectiveMckpModel, penalty: float = 20.0) -> QuboModel
 ```
 
-Constructs `OptimizationProblemToQubo(penalty=penalty)`, converts
-`model.problem` to an unconstrained minimization problem, and extracts its
-linear vector, quadratic matrix, and constant into a `QuboModel`. The
-original allocation model and the configured converter are retained for
-decoding.
+Converts `model.problem` using `OptimizationProblemToQubo(penalty=penalty)`,
+extracts its linear/quadratic coefficients, constant and names, and retains the
+original model and converter for interpretation. Maximization becomes
+minimization. The API accepts an explicit scalar override; both CLIs and the
+shared `qubo` method use the fixed API default **20.0**. There is no automatic
+bound, penalty tuning, normalization, retry, or CLI penalty override.
 
-`SelectiveMckpModel` is the [weighted exactly-one model](selective-mckp.md).
-RAM allocation models and their former union types have been removed.
+For the general weighted budget, with zero choices included, the formulation is
 
-Constraint elimination, slack-variable construction, variable ordering,
-and maximization-to-minimization conversion are delegated to the installed
-mapper. Do not hard-code slack counts or decode by slicing the QUBO vector;
-use `interpret_allocation`. The saved Selective-MCKP sample yields 16 QUBO variables from 12 decision
-variables, including 4 slack bits with the current converter.
+\[
+E(x,z)=-\sum_{i,j}p_{ij}x_{ij}
+ +P\sum_i(\sum_jx_{ij}-1)^2
+ +P(\sum_{i,j}c_{ij}x_{ij}+s(z)-B)^2.
+\]
 
-The function does not compute or validate a sufficient penalty. The default
-`20.0` remains the explicit scalar API default; it is not a data-dependent bound. The Selective-MCKP CLI explicitly passes
-`1 + sum(original profits)` (60 for the saved sample), following the conservative
-integer-constraint bound in the problem statement. The function default is
-unchanged; callers must select an appropriate penalty. Full QUBO equivalence
-and penalty-bound certification are not covered by the workflow tests.
-Approximate minimization can still return an
-infeasible result even with a sufficient penalty. Conversion errors,
-including mapper incompatibility errors, propagate to the caller.
+The installed mapper represents slack `0..B` with bounded binary weights:
+for `k=floor(log2(B))`, use the powers `2**0` through `2**(k-1)` followed by
+`B-(2**k-1)`. The prefix is empty for `B=1`. For example, `B=4` gives
+`(1,2,1)` and `B=10` gives `(1,2,4,3)`. Duplicate representations are possible.
+The saved sample has 12 allocation variables and 16 converted variables.
+
+The mapper can use equivalent constraint penalties without slack for special
+cases. A unit-cost budget `sum(x)<=1` with at least two nonzero terms uses
+`P*sum(x[a]*x[b] for a<b)`. Its zero-penalty set expresses the same constraint,
+but energies on invalid assignments can differ from the slack polynomial.
+Count actual converted bits and use the converter to decode them.
+
+A fixed penalty does not guarantee feasible global minima. For one group with
+options `[[21,1],[21,1]]` and `B=2`, a legal choice has energy -21, while selecting
+both gives `-42+20=-22`. The problem statement's conservative sufficient bound
+is `P > sum(original profits)`; default 20 does not meet that bound for every
+input. Not meeting a sufficient bound alone does not prove failure on a given
+instance. Even a sufficient penalty cannot guarantee that annealing finds a
+feasible or optimal result. Conversion errors propagate from this low-level API;
+the shared adapter reports execution errors explicitly.
 
 ## `solve_qubo`
 
@@ -90,42 +93,38 @@ solve_qubo(
     reads: int = 256,
     sweeps: int = 2_000,
     seed: int = 7,
+    *,
+    deadline: float | None = None,
 ) -> QuboResult
 ```
 
-Runs vectorized simulated annealing with `numpy.random.default_rng(seed)`:
+Runs vectorized classical simulated annealing with `numpy.random.default_rng(seed)`:
 
-1. Initialize `reads` independent random binary states, shape `(reads, n)`,
-   and evaluate their initial energies.
-2. Compute `scale = max(abs(linear).max(), abs(quadratic).max(), 1.0)`.
-   Build `sweeps` geometrically spaced temperatures from `2 * scale`
-   to `0.01`.
-3. At each temperature, propose one randomly selected bit flip per read.
-   Accept non-increasing energy changes, and accept increases with
-   probability `exp(-change / temperature)`. Update the accepted states
-   and their tracked energies.
-4. Return the final state with the smallest tracked energy across reads
-   (`numpy.argmin`, so the first final read wins a tie).
+1. Initialize `reads` independent random binary states and evaluate energies.
+2. Set `scale=max(max(abs(linear)), max(abs(quadratic)), 1)` and create
+   `sweeps` geometric temperatures from `2*scale` to `0.01`.
+3. At each temperature, propose one bit flip per read. Accept non-increasing
+   changes and probabilistically accept increases using `exp(-change/T)`.
+4. Return the lowest-energy current read; the first read wins a tie.
 
-Here one "sweep" proposes one flip per read; it does not visit every bit.
-Only final states are compared. The solver does not retain the best state
-visited earlier, so the returned state need not be the best encountered
-during annealing. Its reported energy is not recomputed on return and can
-reflect floating-point accumulation.
+One sweep is one proposed flip per read, not a visit to every bit. Only current
+states are compared; the solver does not retain the best previously visited
+state or filter for feasibility. Tracked energy can accumulate floating-point
+roundoff. A fixed seed is repeatable in the same numerical environment;
+unexpired deadline calls preserve the original random sequence and schedule.
+This is not QAOA or a quantum execution backend.
 
-A fixed seed makes random choices repeatable in the same numerical
-environment; the default seed is `7`. The solver is heuristic: it does
-not guarantee a global minimum, feasibility of the original constraints,
-or optimal utility. It is a classical annealer, not QAOA or a quantum
-execution backend.
+`deadline=None` keeps work-count-only behavior. Otherwise pass a finite Python
+int/float absolute `time.perf_counter()` deadline; Boolean/nonfinite values raise
+`ValueError`. Expiry before initialization raises `TimeoutError`. Checks before
+each sweep and before return stop with the best current read, `timed_out=True`,
+and actual completed count. Initialization and other in-flight vector operations
+can overrun; this is a cooperative deadline, not process termination.
 
-Use a nonempty QUBO, a positive integer `reads`, and a nonnegative integer
-`sweeps`. A zero-sweep call returns the best initial random state. There
-are no explicit argument checks: empty coefficient arrays, zero reads,
-invalid dimensions, invalid seeds, or negative sweep counts can fail in
-NumPy. NumPy exceptions propagate; no project-specific exception type is
-defined. There is no timeout, progress callback, feasible-sample filter,
-or repair procedure.
+Use a nonempty QUBO, positive integer reads, and nonnegative integer sweeps.
+Zero sweeps returns the best initialized read. Apart from deadline validation,
+the low-level API retains NumPy's argument/error behavior. The shared configuration
+validates work counts and seeds. There is no progress callback or repair.
 
 ## `interpret_allocation`
 
@@ -133,28 +132,24 @@ or repair procedure.
 interpret_allocation(qubo: QuboModel, result: QuboResult) -> numpy.ndarray
 ```
 
-Calls `qubo.converter.interpret(result.bits)`, rounds with `numpy.rint`,
-and casts to integers. It maps away auxiliary bits and returns the original
-allocation variables in insertion order: group-major/option-major (including skip at zero) for
-[Selective-MCKP](selective-mckp.md). The output is a one-dimensional
-integer array with length `qubo.allocation_model.problem.get_num_vars()`
-for an unmodified model/converter pair.
+Uses `qubo.converter.interpret(result.bits)`, rounds with `numpy.rint`, and casts
+to integers. The result follows original variable insertion order: group-major,
+option-major, including the skip. Auxiliary bits are mapped away. Use the model,
+converter and result from the same conversion, not a sliced QUBO vector.
 
-Use the result from the same QUBO and converter. The function ignores
-`result.energy`; it does not check vector compatibility, enforce capacity,
-validate binary values, repair an allocation, or compute allocation totals.
-Converter and NumPy errors propagate. Check feasibility explicitly:
+The function ignores result energy/deadline fields and does not validate or
+repair feasibility or compute totals. Check original constraints explicitly,
+or use the shared [baseline interface](baselines.md), which validates bits,
+decodes through this API and independently computes integer totals.
 
-```python
-from quresal.qubo import build_qubo, interpret_allocation, solve_qubo
+## Verification boundary
 
-qubo = build_qubo(model)
-result = solve_qubo(qubo)
-allocation = interpret_allocation(qubo, result)
-feasible, _, _ = model.problem.get_feasibility_info(allocation)
-utility = model.problem.objective.evaluate(allocation)
-```
-
-The example assumes `model` was built as shown in [selective-mckp.md](selective-mckp.md).
-See the [API index](README.md#existing-examples-and-tests) for the narrow
-scope of the existing regression evidence.
+[QUBO tests](../../tests/test_qubo.py) exhaustively compare tiny-case energies
+against independent arithmetic, including constants, signs, slack boundaries,
+unit-budget shortcuts, feasible optima and the fixed-penalty counterexample.
+Every enumerated QUBO has at most 10 bits. Controlled-clock tests cover deadlines
+and seeded regressions. The existing sample round-trip test also exercises an
+explicit custom penalty; its override does not change the runners' fixed default.
+These are bounded correctness checks, not universal numerical certification,
+annealing quality guarantees, or paper-scale experiments. See
+[spec 004](../specs/004-integrate-qubo-comparisons.md) for execution evidence.

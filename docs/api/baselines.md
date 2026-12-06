@@ -1,4 +1,4 @@
-# Classical Selective-MCKP baselines
+# Selective-MCKP baselines and QUBO comparisons
 
 Public module: [baselines.py](../../src/quresal/baselines.py). Related:
 [input/model](selective-mckp.md), [CLI](cli.md),
@@ -25,9 +25,9 @@ report = comparison.to_dict()
 ```
 
 `solve_baseline(data: SelectiveMckpData, method: str, *, config: BaselineConfig |
-None = None) -> BaselineResult` accepts `highs`, `partition_optimal`, or `hld`.
-`compare_baselines(data, *, config=None) -> BaselineComparison` runs all three
-in that order on identical data, with separate time limits. No package-root
+None = None) -> BaselineResult` accepts `highs`, `partition_optimal`, `hld`,
+or `qubo`. `compare_baselines(data, *, config=None) -> BaselineComparison`
+runs all four in that order on identical data, with separate time limits. No package-root
 re-exports, runtime downloads, upstream checkout, or isolated solver runtime
 are required. The direct dependency is highspy1.15.1, already present in the
 project lock graph; Python support remains >=3.11,<3.14.
@@ -42,14 +42,19 @@ The frozen `BaselineConfig` fields/defaults are:
 | `hld_lambda_max` | None | Derived bound; optional finite positive numeric override |
 | `time_limit_s` | 60.0 | Finite positive seconds per method |
 | `solver_seed` | 7 | Integer in [0,2**31-2] |
-| `batch_jobs` | 1 | Positive int; effective workers=min(value,K) |
+| `batch_jobs` | 1 | Positive int; effective workers=min(value,K), decomposition only |
+| `qubo_reads` | 256 | Positive int, independent annealing reads |
+| `qubo_sweeps` | 2000 | Nonnegative int; one proposed flip per read per sweep; zero supported |
 
+The two QUBO fields are appended, preserving earlier positional construction.
+`solver_seed` also controls annealing and is distinct from the instance seed.
 Booleans are rejected as numeric arguments. Invalid configuration/method/input
 raises `ValueError` naming the field. Direct data containers are revalidated,
 including their nested tuple structure; the JSON loader contract remains
 unchanged. The baseline-only numerical envelope requires B, coefficients and
 all-profit/all-cost sums <=2**53-1. Backend model/numerical errors inside that
-boundary are still possible and reported; it is not a guarantee for huge inputs.
+boundary are still possible and reported; it is not a guarantee for huge inputs
+or exact arithmetic in the squared floating-point QUBO coefficients.
 
 Native settings are fixed: maximize, presolve on, output off, threads=1,
 mip_rel_gap=0 and mip_abs_gap=0, with an explicit seed. Requested/effective
@@ -86,15 +91,55 @@ Raw HLD uses sequential ordering, zero rebalance rounds, and no guarded maximum
 against partition-optimal. HLD may underperform that comparator. Tiny instances
 establish correctness, not paper-scale performance or quantum advantage.
 
+## QUBO simulated annealing
+
+The private [QUBO adapter](../../src/quresal/_baseline_qubo.py) reuses the
+weighted exactly-one builder, `build_qubo` at fixed default **20.0**,
+`solve_qubo`, and converter interpretation. It does not change data, scale
+coefficients, tune penalties, filter for feasibility, retry, or repair samples.
+Its backend is classical `simulated_annealing`, never QAOA. Lowest-energy final
+read selection is preserved; matching the exact reference never certifies it.
+
+For feasible candidates, `choices`, `profit`, and `total_cost` use the same
+validated original-unit contract as other methods. For a completed infeasible
+candidate, status is `infeasible`, valid allocation fields are null,
+`feasible=False`, and source is `solver`. Actual bits, selections and totals
+remain in `metadata.qubo`; gaps and utilization are null. This status is legal
+only for QUBO. Fixed penalty 20 can admit infeasible global minima; see the
+[formulation and independently checked counterexample](qubo.md).
+
+QUBO uses the whole-method cooperative deadline, including model construction,
+conversion, initialization, annealing and final validation. It checks between
+construction stages and sweeps. Status `timeout` retains an available candidate
+and its actual feasibility; without a candidate, allocation fields and source
+are null. It never creates an all-skip fallback. Errors outrank timeouts.
+Nonfinite coefficients/energies, malformed bit vectors, and mapper failures are
+execution errors rather than valid infeasible samples.
+
+`metadata.qubo` contains `backend`, `penalty`, `reads`, `sweeps`, `seed`,
+`sweeps_completed`, `allocation_variables`, `qubo_variables`, `variable_names`,
+`raw_bits`, decoded `allocation_bits`, `selected_options_by_group`, `energy`,
+`annealer_energy`, `raw_profit`, `raw_total_cost`, `invalid_groups`, and
+`budget_excess`. Selected indices include explicit skips; invalid groups have
+zero or multiple active choices. Candidate-dependent values are null when no
+candidate exists. Energy is recomputed including the constant; tracked annealer
+energy is retained separately. Values use JSON-compatible scalars/lists.
+
+QUBO source attribution identifies `quresal.qubo.solve_qubo`, with Python,
+NumPy and mapper versions. It does not claim upstream HLD provenance or invoke
+native MILP as its backend. Timings are `validation_s`, `model_build_s`,
+`qubo_build_s`, `anneal_s`, `decode_s`, and `postprocess_s`; method wall time also
+includes metadata preparation. Native/HLD metadata is null and batches are empty.
+
 ## Results, validation and timeouts
 
 `BaselineResult` is frozen, with these fields:
 
 | Field | Meaning |
 | --- | --- |
-| `method`, `status` | Method; `optimal`, `feasible`, `timeout`, or `error` |
-| `choices` | Length-N tuple of model indices, or None for error |
-| `profit`, `total_cost` | Independently recomputed integers, or None for error |
+| `method`, `status` | Method; `optimal`, `feasible`, `timeout`, `error`, or QUBO-only `infeasible` |
+| `choices` | Length-N tuple for a feasible candidate; otherwise None |
+| `profit`, `total_cost` | Valid candidate integer totals; otherwise None (raw QUBO totals stay in metadata) |
 | `feasible` | True only for a validated returned allocation |
 | `proven_optimal` | Certified full-instance HiGHS only |
 | `solution_source` | `solver`, `all_skip_fallback`, `mixed_fallback`, or None |
@@ -113,7 +158,8 @@ a finite dual bound matching profit within 1e-6, and no method timeout/error.
 Heuristic subproblem certificates never become global certificates. As with
 MILP software generally, certification is under numerical solver tolerances.
 
-A timeout without an incumbent returns explicit all-skip fallback. Decomposition
+For the native MILP methods, a timeout without an incumbent returns explicit
+all-skip fallback. Decomposition
 may mix validated native batches with skip fallbacks. Neither fallback certifies
 optimality, including when its profit is zero. Invalid/fractional solutions or
 native errors produce status error and null allocations/totals. A native
@@ -128,9 +174,11 @@ certificate obtained after the deadline remains diagnostic, not an exact
 reference for that run.
 
 Metadata keys are `source`, `versions`, `config`, `native`, `timings`, `batches`,
-`hld`, `deadline_exceeded`, and `error`; partition methods additionally expose
+`hld`, `deadline_exceeded`, and `error`; QUBO additionally exposes `qubo` and
+partition methods additionally expose
 `partition_subproblems_optimal`. Non-applicable objects are null and batch lists
-empty. Source includes the release/commit, original source SHA-256 hashes,
+empty. For the three native MILP methods, source includes the release/commit,
+original source SHA-256 hashes,
 adaptation revision and applicable deviation IDs. Timings distinguish validation,
 preparation, global build/native run or HLD phases, summed batch build/run, and
 postprocessing. Overlapping timings are not additive; batch sums can exceed wall
@@ -158,7 +206,7 @@ are retained. Zero denominators or unavailable pairs have null percentages and
 explicit reasons. Fallback sources remain on the results. A single run does
 not produce feasibility/success rates or aggregate benchmark claims.
 
-The [CLI](cli.md) wraps results in a version1 JSON envelope with exact input-byte
+The [CLI](cli.md) wraps results in a version2 JSON envelope with exact input-byte
 hash, dataset metadata and CLI timings, and optionally persists it with overwrite
 protection. Python callers can serialize `to_dict()` with `allow_nan=False`.
 
@@ -176,3 +224,10 @@ pinned sources and deviations: Quresal/Python adaptation, zero caps, strict
 incumbents/certificates, rational floors/K=1, project/native settings and deadlines.
 MIT notices and attribution are bundled in the wheel. See spec003 for actual
 TDD, integration, compatibility and required-check evidence.
+
+
+[Spec 004](../specs/004-integrate-qubo-comparisons.md) records QUBO integration
+and bounded exact energy/minimum validation. Tests also cover controlled raw
+infeasible results, stage/sweep deadlines, status/metadata rejection, report
+version 2, argument help and shared standalone behavior. These tests do not
+require feasible/optimal stochastic samples or certify arbitrary fixed penalties.
