@@ -1,10 +1,11 @@
 # Configurable Selective-MCKP dataset generation
 
-- Status: Implemented
+- Status: Accepted
 - Spec ID: 002
 - Approval: User explicitly requested “PLEASE IMPLEMENT THIS PLAN” in chat on
   2026-12-03, approving spec 002 and the implementation plan.
-- Acceptance: Pending
+- Acceptance: User accepted `002-configurable-dataset-generation.md` and
+  requested the finishing works in chat on 2026-12-06.
 - Clarification: Resolved; remaining technical details explicitly delegated.
 
 ## Goal
@@ -395,9 +396,41 @@ cache boundaries, provenance byte fidelity, output protection/recovery, docs,
 and the actual tracked diff plus new files against AC-1–AC-5. The setup-error
 exit-code finding was fixed and verified. No unresolved findings.
 
+## Acceptance closeout — 2026-12-06
+
+The user accepted this spec and requested the finishing works in chat on
+2026-12-06. No requirement, public contract, generation setting or validation
+budget changed during closeout.
+
+The starting state was saved to `/tmp/quresal-002-acceptance-start.json` with
+tracked/untracked file hashes, commit and working-tree status. The spec 003
+acceptance record and package-docstring correction were pre-existing changes
+and remain untouched. This closeout changes only this spec to record acceptance
+and review evidence; no behavioral Red/Green cycle is needed.
+
+A separate read-only agent reviewed this spec, `scripts/generate_dataset.py`,
+the generation tests, current API/root/data documentation and workflow. No
+actionable finding or unresolved in-scope blocker remained. This is a separate
+closeout review; the original implementation self-review above is historical.
+
+The immediately preceding spec 003 closeout verified the current repository
+with Python 3.13.5: locked dependency sync passed, **251 tests passed in 8.54s**,
+lint passed and all 36 checked files were already formatted. File-hash comparison
+confirmed that subsequent changes consist only of spec acceptance records and
+the package docstring. These passing checks are reused rather than repeating
+unchanged behavior. The exact commands and results are recorded in
+[spec 003's acceptance closeout](003-classical-baseline-algorithms.md#acceptance-closeout--2026-12-06).
+This spec's relative file links resolve and `git diff --check` passes.
+
+Original temporary cold/warm integration artifacts are absent in this session.
+The real generation results recorded above remain historical evidence and
+were not re-executed during this documentation-only closeout. No network setup
+or additional generation/experiment budget was used.
+
 ## Completion and limitations
 
-Status **Implemented**; AC-1–AC-5 are satisfied. Final user acceptance is pending.
+Status **Accepted**; AC-1–AC-5 are satisfied. The user accepted this spec in
+chat on 2026-12-06.
 Cold setup requires network/uv and obtainable pinned runtime packages; a valid
 cache works offline. Concurrent writers and crash-atomic two-file publication
 remain outside scope. Persistent filesystem errors can prevent rollback; in
