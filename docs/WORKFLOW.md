@@ -15,14 +15,13 @@ within drafting and technical planning, before the spec is ready for approval.
 | [Agent instructions](../AGENTS.md) | Persistent working rules and verification commands |
 | [Specs](specs/) | Per-change agreement, plan, decisions, and evidence |
 
-The problem statement targets Selective-MCKP. The code supports generation,
-weighted choices with explicit skips, QUBO conversion, simulated annealing, and
-HiGHS/HLD/partition-optimal baselines, shared fixed-penalty QUBO comparisons,
-and bounded exact energy/minimum checks. RAM compatibility is removed. QAOA
-and broader QUBO equivalence certification remain research goals; keep that gap visible.
-
-`AGENTS.md` is discovered as repository guidance. The other filenames and status
-labels here are project conventions. They do not require a workflow framework.
+The problem statement targets Selective-MCKP. Implemented interfaces include
+generation/loading, weighted choices with explicit skips, sufficient-penalty QUBO,
+normalized Ising conversion, local noisy FakeKingston QAOA and classical
+HiGHS/HLD/partition-optimal comparisons. Annealing and RAM compatibility are
+removed. Numerical/heuristic guarantees remain bounded; spec 005 records actual
+verification and resource acceptance rather than inferring them from installed
+dependencies.
 
 ## 1. Describe an outcome
 

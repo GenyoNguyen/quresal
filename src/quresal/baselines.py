@@ -36,10 +36,10 @@ def solve_baseline(
     if method not in METHODS:
         raise ValueError("unknown method")
     validated = time.perf_counter()
-    if method == "qubo":
-        from ._baseline_qubo import solve_qubo_baseline
+    if method == "qaoa":
+        from ._baseline_qaoa import solve_qaoa_baseline
 
-        return solve_qubo_baseline(data, config, started=started, validated=validated)
+        return solve_qaoa_baseline(data, config, started=started, validated=validated)
     from ._baseline_highs import solve_native
 
     meta = result_metadata(data, config)
@@ -131,6 +131,29 @@ def _summarize(data, config, results):
             gap_absolute=absolute,
             gap_percent=percent,
             gap_reason=reason,
+        )
+    quantum = by_method.get("qaoa")
+    if quantum:
+        raw = quantum.metadata["qaoa"]
+        shots = raw.get("actual_shots", 0)
+        success = None
+        reason = "no_samples" if not shots else "no_certified_reference"
+        if shots and optimum is not None:
+            success = (
+                sum(
+                    s["count"]
+                    for s in raw["samples"]
+                    if s["feasible"] and s["raw_profit"] == optimum
+                )
+                / shots
+            )
+            reason = None
+        metrics["qaoa"].update(
+            feasibility_rate=raw.get("feasibility_rate"),
+            sample_optimal_success_rate=success,
+            sample_rate_denominator=shots,
+            sample_source=raw.get("sample_source"),
+            sample_success_reason=reason,
         )
     po, hld = by_method.get("partition_optimal"), by_method.get("hld")
     gain = dict(gain_absolute=None, gain_percent=None, reason="unavailable_pair")

@@ -1,54 +1,41 @@
 # Current API reference
 
-These pages document implemented behavior; [PROBLEM_STATEMENT.md](../../PROBLEM_STATEMENT.md)
-defines the research target. Selective-MCKP is the only supported allocation model.
-RAM fixtures, `quresal.model`, and RAM CLI dispatch have been removed.
+These pages describe implemented interfaces. [PROBLEM_STATEMENT.md](../../PROBLEM_STATEMENT.md)
+defines the Selective-MCKP research target; [spec 005](../specs/005-replace-annealing-with-qaoa.md)
+records QAOA implementation and acceptance evidence.
 
-Read the problem statement, this index, and corresponding source/tests before
-planning a change. Keep future contracts in specs until implemented.
-
-| Concern | Reference | Source |
+| Concern | Reference | Module |
 | --- | --- | --- |
-| Input schema, weighted configurations, explicit skips | [Selective-MCKP](selective-mckp.md) | [selective_mckp.py](../../src/quresal/selective_mckp.py) |
-| QUBO, penalties, annealing, decoding | [QUBO](qubo.md) | [qubo.py](../../src/quresal/qubo.py) |
-| Exact HiGHS, partition-optimal, HLD, QUBO results and comparisons | [Baselines](baselines.md) | [baselines.py](../../src/quresal/baselines.py) |
-| Running saved datasets and producing reports | [CLI](cli.md) | [annealer](../../scripts/solve_allocation.py), [baselines](../../scripts/run_baselines.py) |
-| Generator settings, provenance, cache and offline reuse | [Generation](generation.md) | [generate_dataset.py](../../scripts/generate_dataset.py) |
+| Upstream data, weighted alternatives, explicit skips | [Selective-MCKP](selective-mckp.md) | quresal.selective_mckp |
+| Sufficient-penalty QUBO conversion and decoding | [QUBO](qubo.md) | quresal.qubo |
+| Normalized full-matrix Hamiltonian conversion | [Ising](ising.md) | quresal.ising |
+| Noisy local FakeKingston QAOA | [QAOA](qaoa.md) | quresal.qaoa |
+| HiGHS, partition-optimal, HLD and QAOA comparisons | [Baselines](baselines.md) | quresal.baselines |
+| Saved-input runners and reports | [CLI](cli.md) | scripts |
+| Generation, provenance and offline cache | [Generation](generation.md) | generator |
 
-Import from `quresal.selective_mckp`, `quresal.qubo`, or `quresal.baselines`.
-The package initializer has no re-exports and there are no installed CLI entry points.
+Import from these modules; there are no package-root re-exports or installed
+CLI entry points. Annealing and RAM compatibility are removed.
 
-## Implemented boundary and evidence
+Both runners share sufficient penalties, Ising conversion, generic quantum
+execution and allocation accounting. QAOA uses GPU Aer by default or explicit
+CPU, with pinned offline
+FakeKingston connectivity/native gates/noise. Samples retain original integer
+totals and unfiltered feasibility/success denominators. No repair, fabricated
+quantum fallback, hardware job or QAOA certificate exists. Only certified
+full-instance HiGHS supplies exact references.
 
-The loader validates upstream `[profit,cost]` tables. The model adds an explicit
-zero choice per group, preserving the selective problem. The annealing runner
-reports actual choices/totals and feasibility without repair or quality claims.
+Reports have no schema-version field or compatibility mode. Historical
+[spec 004](../specs/004-integrate-qubo-comparisons.md) records the retired
+fixed-penalty annealing behavior; it is not the current contract.
 
-The comparison runner executes HiGHS, partition-optimal and HLD on the original
-constrained problem, then QUBO simulated annealing on the equivalent allocation
-model. It independently checks integer totals and records method-specific source,
-configuration and stage timings. Both CLIs share fixed-penalty-20 QUBO solving
-and preserve raw infeasible candidates without repair.
-Only a certified full-instance HiGHS result supplies an exact reference. HLD and
-partition-optimal remain heuristics, including when their profits match the
-reference. Timeouts, unavailable certificates, and classical skip fallbacks are
-explicit. QUBO never supplies a certificate or fabricated fallback; invalid
-candidates have null valid objectives/gaps and retain actual raw diagnostics.
+Tiny exhaustive energies/minima, analytical ideal circuits, controlled population/
+deadline tests and real noisy smoke runs provide bounded evidence. They do not
+establish universal floating-point equivalence, heuristic quality guarantees,
+paper-scale replication or quantum advantage. Required checks, the completed
+resource run and user acceptance are recorded in spec 005.
 
-Tests cover schema/provenance, tiny-model enumeration, QUBO round trip, generation,
-bounded QUBO energy/minimum checks, fixed-penalty counterexamples,
-CLI reporting/help/publication, native incumbent validation, exact enumeration,
-decomposition phases/zero caps, deadlines/parallel mapping, and metric arithmetic.
-See [spec 003](../specs/003-classical-baseline-algorithms.md) for observed TDD,
-integration and gate evidence; [spec 002](../specs/002-configurable-dataset-generation.md)
-records generator work. [Spec 004](../specs/004-integrate-qubo-comparisons.md)
-records shared QUBO solving, cooperative deadlines and version2 reports.
-Historical specs retain retired API paths as evidence.
-
-Bounded exact checks do not establish universal QUBO numerical correctness or
-fixed-penalty equivalence. Ising execution and QAOA remain unimplemented.
-Installed Qiskit libraries do not establish those capabilities.
-Tiny correctness checks do not reproduce paper-scale performance experiments.
-
-Update affected API pages with changes to schema, signatures, defaults, validation,
-solver semantics, reporting, and tested guarantees.
+[Spec 006](../specs/006-optimize-qaoa-simulation.md) records GPU setup,
+configurable execution, strict hardware integration and bounded performance
+acceptance. Both CLIs expose the shared execution controls. GPU availability
+errors never silently choose CPU; CPU-only callers select it explicitly.

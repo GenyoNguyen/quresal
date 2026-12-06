@@ -4,9 +4,11 @@
 
 The target is static Selective-MCKP allocation, as defined in
 `PROBLEM_STATEMENT.md`. The Python implementation supports Selective-MCKP
-generation/loading, weighted choices, simulated annealing, and classical
+generation/loading, weighted choices, sufficient-penalty QUBO, Ising conversion,
+noisy local FakeKingston QAOA, and classical
 HiGHS/HLD/partition-optimal baselines. RAM datasets and compatibility are removed.
-Do not confuse installed Qiskit dependencies with implemented QAOA support.
+Hardware execution and broader experimental/numerical guarantees remain unimplemented;
+use spec 005 for observed QAOA verification and resource acceptance.
 
 ## Start every feature or behavior change with context
 
@@ -101,7 +103,7 @@ Before drafting a spec:
   test is unsuitable, explain why and specify another verification method.
 - Use meaningful regression and acceptance tests. Verify modeling changes on tiny
   independently checkable cases. Distinguish exact reference results from heuristic
-  observations; never claim general optimality from a fixed-seed annealing run.
+  observations; never claim general optimality from a fixed-seed QAOA run.
 - Preserve the problem statement's current research assumptions. In particular,
   `[profit, cost]` order, weighted mutually exclusive options, explicit zero choices,
   and equivalence to the selective model matter for future Selective-MCKP work.

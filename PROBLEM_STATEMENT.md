@@ -189,13 +189,17 @@ The work proceeds through the following stages:
 7. Evaluate repeated quantum runs and increase problem size within the
    available simulation or hardware limits.
 
-The current code supports generated/saved upstream inputs, weighted mutually
-exclusive configurations with explicit skips, simulated annealing, HLD,
-partition-optimal, and a full-instance HiGHS reference. RAM compatibility is
-removed. Shared fixed-penalty QUBO comparisons, cooperative deadlines, and
-bounded tiny-instance energy/minimum checks are implemented. Broader QUBO
-equivalence validation, Ising execution, and QAOA remain research stages; this
-document specifies the target experiment.
+The current code supports generated/saved inputs, weighted mutually exclusive
+configurations with explicit skips, sufficient-penalty QUBO conversion,
+normalized Ising Hamiltonians and local Aer QAOA (GPU default, explicit CPU)
+with FakeKingston connectivity, native gates and packaged noise. HiGHS, HLD and partition-optimal
+comparisons retain original coefficients/budgets. Annealing and RAM compatibility
+are removed. Bounded exact checks, sample accounting and cooperative deadlines
+are implemented. Spec 005 records observed verification and saved-sample resource
+acceptance; broader numerical certification, repeated experiments and hardware
+execution remain research work. Spec 006 records configurable compilation,
+threading, branching/fusion and GPU batching, GPU setup/integration evidence
+and bounded performance acceptance without reducing work or noise fidelity.
 
 ### 4.2 Evaluation and baselines
 
@@ -253,8 +257,8 @@ comparisons do not establish quantum advantage at the paper's original scale.
 | Instance seed | 7 |
 | Budget `B` | Computed by the generator from the generated costs |
 | Allocation bits | 12, plus budget-slack bits |
-| Quantum algorithm | QAOA (planned) |
-| Quantum simulation | Qiskit Aer |
+| Quantum algorithm | QAOA |
+| Quantum simulation | GPU Qiskit Aer by default (explicit CPU alternative), FakeKingston native gates/connectivity/noise |
 | Classical comparisons | Released HLD and exact HiGHS |
 
 Start by validating this instance. Then expand to `N` from 3 to 5, `M` from

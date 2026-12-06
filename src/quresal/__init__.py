@@ -1,1 +1,1 @@
-"""Selective-MCKP allocation with classical baselines and QUBO annealing."""
+"""Selective-MCKP allocation with classical baselines and noisy local QAOA."""

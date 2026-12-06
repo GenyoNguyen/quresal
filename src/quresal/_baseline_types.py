@@ -11,9 +11,10 @@ import math
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from .qaoa import QaoaConfig
 from .selective_mckp import SelectiveMckpData, _parse_selective_mckp_data
 
-METHODS = ("highs", "partition_optimal", "hld", "qubo")
+METHODS = ("highs", "partition_optimal", "hld", "qaoa")
 MAX_INTEGER = 2**53 - 1
 
 
@@ -35,20 +36,20 @@ class BaselineConfig:
     time_limit_s: float = 60.0
     solver_seed: int = 7
     batch_jobs: int = 1
-    qubo_reads: int = 256
-    qubo_sweeps: int = 2000
+    qaoa: QaoaConfig = field(default_factory=QaoaConfig)
 
     def __post_init__(self):
+        if not isinstance(self.qaoa, QaoaConfig):
+            raise ValueError("qaoa must be QaoaConfig")
+        self.qaoa.__post_init__()
         for name in (
             "partitions",
             "hld_iterations",
             "batch_jobs",
             "solver_seed",
-            "qubo_reads",
-            "qubo_sweeps",
         ):
             value = getattr(self, name)
-            minimum = 0 if name in ("solver_seed", "qubo_sweeps") else 1
+            minimum = 0 if name == "solver_seed" else 1
             if type(value) is not int or value < minimum:
                 raise ValueError(f"{name} must be an integer >= {minimum}")
         if self.solver_seed > 2**31 - 2:
@@ -158,10 +159,10 @@ def validate_baseline_result(data, result):
         raise ValueError("invalid wall_time_s")
     if type(result.feasible) is not bool or type(result.proven_optimal) is not bool:
         raise ValueError("invalid result flags")
-    if result.method == "qubo":
-        _validate_qubo_result(data, result)
+    if result.method == "qaoa":
+        _validate_qaoa_result(data, result)
     elif result.status == "infeasible":
-        raise ValueError("infeasible status is only supported for qubo")
+        raise ValueError("infeasible status is only supported for qaoa")
     elif result.status == "error":
         if (
             any(
@@ -265,7 +266,7 @@ class BaselineComparison:
         return jsonable(asdict(self))
 
 
-def _qubo_allocation_totals(data, bits):
+def _allocation_totals(data, bits):
     if (
         not isinstance(bits, list)
         or len(bits) != data.N * (data.M + 1)
@@ -286,141 +287,144 @@ def _qubo_allocation_totals(data, bits):
     return selected, profit, cost, invalid, max(0, cost - data.B)
 
 
-def _validate_qubo_result(data, result):
-    raw = result.metadata.get("qubo")
-    if (
-        not isinstance(raw, dict)
-        or raw.get("backend") != "simulated_annealing"
-        or raw.get("penalty") != 20.0
-    ):
-        raise ValueError("invalid QUBO metadata")
+def _validate_qaoa_result(data, result):
+    from ._baseline_qaoa import CANDIDATE_KEYS, account_population
+    from .qubo import build_qubo
+    from .selective_mckp import build_selective_mckp_model
+
+    raw = result.metadata.get("qaoa")
+    if not isinstance(raw, dict) or raw.get("backend") != "aer_statevector":
+        raise ValueError("invalid QAOA metadata")
     if result.proven_optimal or result.status == "optimal":
-        raise ValueError("QUBO does not certify optimality")
-    for name, minimum in (("reads", 1), ("sweeps", 0), ("seed", 0)):
-        if type(raw.get(name)) is not int or raw[name] < minimum:
-            raise ValueError(f"invalid QUBO {name}")
-    if raw["seed"] > 2**31 - 2:
-        raise ValueError("invalid QUBO seed")
+        raise ValueError("QAOA does not certify optimality")
     if type(result.metadata.get("deadline_exceeded")) is not bool:
-        raise ValueError("invalid QUBO deadline_exceeded")
-    completed = raw.get("sweeps_completed")
-    if completed is not None and (
-        type(completed) is not int or not 0 <= completed <= raw["sweeps"]
-    ):
-        raise ValueError("invalid QUBO sweeps_completed")
-    valid_fields = (result.choices, result.profit, result.total_cost)
+        raise ValueError("invalid QAOA deadline diagnostic")
+    if raw.get("penalty") != 1 + sum(p for group in data.items for p, _ in group):
+        raise ValueError("invalid QAOA penalty")
+    if type(raw.get("seed")) is not int or not 0 <= raw["seed"] <= 2**31 - 2:
+        raise ValueError("invalid QAOA seed")
+    valid = (result.choices, result.profit, result.total_cost)
     if result.status == "error":
         if (
-            any(v is not None for v in (*valid_fields, result.solution_source))
+            any(v is not None for v in (*valid, result.solution_source))
             or result.feasible
             or not result.metadata.get("error")
         ):
-            raise ValueError("invalid QUBO error result")
+            raise ValueError("invalid QAOA error")
         return
-    if (
-        result.status == "timeout"
-        and result.metadata.get("deadline_exceeded") is not True
-    ):
-        raise ValueError("QUBO timeout requires deadline diagnostic")
-    if result.status != "timeout" and result.metadata.get("deadline_exceeded"):
-        raise ValueError("expired QUBO requires timeout status")
-    if raw.get("raw_bits") is None:
-        candidate_fields = (
-            "allocation_bits",
-            "selected_options_by_group",
-            "energy",
-            "annealer_energy",
-            "raw_profit",
-            "raw_total_cost",
-            "invalid_groups",
-            "budget_excess",
-        )
+    if (result.status == "timeout") != result.metadata["deadline_exceeded"]:
+        raise ValueError("inconsistent QAOA timeout")
+    counts = raw.get("counts")
+    if not counts:
         if (
-            result.status != "timeout"
-            or result.solution_source is not None
+            counts != {}
+            or result.status != "timeout"
+            or any(v is not None for v in (*valid, result.solution_source))
             or result.feasible
-            or any(v is not None for v in valid_fields)
-            or any(raw.get(k) is not None for k in candidate_fields)
+            or type(raw.get("actual_shots")) is not int
+            or raw.get("actual_shots") != 0
+            or type(raw.get("feasible_shots")) is not int
+            or raw.get("feasible_shots") != 0
+            or raw.get("feasibility_rate") is not None
+            or raw.get("samples") != []
+            or any(
+                raw.get(key) is not None
+                for key in ("mean_energy", "sampled_parameters", "raw_minimum")
+            )
+            or raw.get("sample_source") is not None
+            or any(raw.get(k) is not None for k in CANDIDATE_KEYS)
         ):
-            raise ValueError("invalid QUBO timeout without candidate")
+            raise ValueError("invalid empty QAOA timeout")
         return
-    if result.solution_source != "solver":
-        raise ValueError("QUBO candidates require solver source")
-    bits, names, n = (
-        raw["raw_bits"],
-        raw.get("variable_names"),
-        raw.get("qubo_variables"),
-    )
-    if (
-        type(n) is not int
-        or n <= 0
-        or not isinstance(bits, list)
-        or len(bits) != n
-        or any(type(v) is not int or v not in (0, 1) for v in bits)
-    ):
-        raise ValueError("invalid QUBO raw_bits")
-    if (
-        not isinstance(names, list)
-        or len(names) != n
-        or any(not isinstance(v, str) for v in names)
-        or len(set(names)) != n
-    ):
-        raise ValueError("invalid QUBO variable_names")
+    from .ising import build_ising
+    from .qaoa import _counts
+
+    requested = result.metadata.get("config", {}).get("requested", {})
+    try:
+        quantum_config = QaoaConfig(**requested["qaoa"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("invalid requested QAOA config") from exc
+    if raw["seed"] != requested.get("solver_seed"):
+        raise ValueError("inconsistent QAOA seed")
+    qubo = build_qubo(build_selective_mckp_model(data))
+    hamiltonian = build_ising(qubo)
+    if raw.get("offset") != hamiltonian.offset or raw.get("scale") != hamiltonian.scale:
+        raise ValueError("inconsistent QAOA offset/scale")
     if raw.get("allocation_variables") != data.N * (data.M + 1):
-        raise ValueError("invalid QUBO allocation_variables")
-    selected, profit, cost, invalid, excess = _qubo_allocation_totals(
-        data, raw.get("allocation_bits")
-    )
-    reported = raw.get("selected_options_by_group")
+        raise ValueError("inconsistent QAOA allocation_variables")
+    if not isinstance(raw.get("raw_bits"), list) or any(
+        type(v) is not int or v not in (0, 1) for v in raw["raw_bits"]
+    ):
+        raise ValueError("invalid QAOA raw_bits")
+    _allocation_totals(data, raw.get("allocation_bits"))
+    selected_indices = raw.get("selected_options_by_group")
+    if not isinstance(selected_indices, list) or any(
+        not isinstance(row, list) or any(type(j) is not int for j in row)
+        for row in selected_indices
+    ):
+        raise ValueError("invalid QAOA selected indices")
+
+    _counts(counts, qubo.number_of_variables, raw.get("actual_shots"))
     if (
-        not isinstance(reported, list)
-        or any(
-            not isinstance(row, list)
-            or any(type(j) is not int or not 0 <= j <= data.M for j in row)
-            for row in reported
-        )
-        or not isinstance(raw.get("invalid_groups"), list)
-        or any(type(i) is not int for i in raw["invalid_groups"])
+        raw.get("variable_names") != list(qubo.variable_names)
+        or raw.get("qubo_variables") != qubo.number_of_variables
     ):
-        raise ValueError("invalid QUBO selection indices")
-    named_bits = dict(zip(names, bits, strict=True))
-    expected = [
-        named_bits.get(f"choice_{i}_{j}")
-        for i in range(data.N)
-        for j in range(data.M + 1)
-    ]
-    if raw["allocation_bits"] != expected:
-        raise ValueError("QUBO decoded bits disagree with named bits")
-    for key, value in (
-        ("selected_options_by_group", selected),
-        ("raw_profit", profit),
-        ("raw_total_cost", cost),
-        ("invalid_groups", invalid),
-        ("budget_excess", excess),
+        raise ValueError("inconsistent QAOA variables")
+    if raw.get("sample_source") not in ("final", "optimization_partial") or (
+        raw["sample_source"] == "optimization_partial" and result.status != "timeout"
     ):
-        if raw.get(key) != value or (
+        raise ValueError("invalid QAOA population source")
+    expected_shots = (
+        quantum_config.final_shots
+        if raw["sample_source"] == "final"
+        else quantum_config.shots
+    )
+    if raw.get("actual_shots") != expected_shots:
+        raise ValueError("inconsistent QAOA requested shots")
+    params = raw.get("sampled_parameters")
+    if (
+        not isinstance(params, list)
+        or len(params) != 2 * quantum_config.depth
+        or not all(_finite_number(x) for x in params)
+    ):
+        raise ValueError("invalid QAOA sampled parameters")
+    samples, selected, minimum = account_population(data, qubo, counts)
+    mean = sum(s["energy"] * s["count"] for s in samples) / sum(counts.values())
+    if not _finite_number(raw.get("mean_energy")) or not math.isclose(
+        raw["mean_energy"], mean, rel_tol=1e-12, abs_tol=1e-10
+    ):
+        raise ValueError("inconsistent QAOA mean_energy")
+    if raw.get("samples") != samples or raw.get("raw_minimum") != minimum:
+        raise ValueError("inconsistent QAOA population")
+    for key in CANDIDATE_KEYS:
+        if raw.get(key) != selected[key] or (
             key in ("raw_profit", "raw_total_cost", "budget_excess")
             and type(raw.get(key)) is not int
         ):
-            raise ValueError(f"inconsistent QUBO {key}")
-    for key in ("energy", "annealer_energy"):
-        if not _finite_number(raw.get(key)):
-            raise ValueError(f"invalid QUBO {key}")
-    feasible = not invalid and not excess
-    if result.feasible != feasible:
-        raise ValueError("inconsistent QUBO feasibility")
-    if feasible:
-        choices = tuple(row[0] for row in selected)
+            raise ValueError(f"inconsistent QAOA {key}")
+    total = sum(counts.values())
+    good = sum(s["count"] for s in samples if s["feasible"])
+    if (
+        type(raw.get("feasible_shots")) is not int
+        or raw.get("feasible_shots") != good
+        or raw.get("feasibility_rate") != good / total
+        or result.feasible != selected["feasible"]
+        or result.solution_source != "solver"
+    ):
+        raise ValueError("inconsistent QAOA feasibility")
+    if result.feasible:
+        expected = tuple(row[0] for row in selected["selected_options_by_group"])
         if (
-            result.status not in ("feasible", "timeout")
-            or result.choices != choices
-            or type(result.profit) is not int
+            type(result.profit) is not int
             or type(result.total_cost) is not int
-            or (result.profit, result.total_cost) != (profit, cost)
+            or result.choices != expected
+            or (result.profit, result.total_cost)
+            != (selected["raw_profit"], selected["raw_total_cost"])
+            or result.status not in ("feasible", "timeout")
         ):
-            raise ValueError("inconsistent feasible QUBO allocation")
+            raise ValueError("inconsistent QAOA allocation")
         selection_totals(data.items, result.choices, data.B)
     elif result.status not in ("infeasible", "timeout") or any(
-        v is not None for v in valid_fields
+        v is not None for v in valid
     ):
-        raise ValueError("infeasible QUBO requires null valid allocation fields")
+        raise ValueError("infeasible QAOA requires null allocation")

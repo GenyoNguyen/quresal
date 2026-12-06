@@ -65,22 +65,18 @@ from quresal.selective_mckp import (
     build_selective_mckp_model,
     load_selective_mckp_data,
 )
-from quresal.qubo import build_qubo, interpret_allocation, solve_qubo
+from quresal.baselines import solve_baseline
 
 data = load_selective_mckp_data(Path("data/selective_mckp_4x2.json"))
-model = build_selective_mckp_model(data)
-qubo = build_qubo(model)  # Fixed API default 20.0; feasibility is checked below.
-bits = interpret_allocation(qubo, solve_qubo(qubo))
-feasible, _, _ = model.problem.get_feasibility_info(bits)
+result = solve_baseline(data, "qaoa")
+# Check result.feasible before using result.profit/choices.
 ```
 
-[Tests](../../tests/test_selective_mckp.py) independently enumerate every
-binary vector of a two-group model to check weighted capacity, exactly-one
-constraints, objective values, and skip feasibility. Loader/provenance tests
-and a real saved-sample QUBO round trip cover the workflow. The latter does
-not require a feasible or optimal annealing result. This is not full QUBO
-energy-equivalence certification, a general solver-quality guarantee, or QAOA.
-The [shared comparison API](baselines.md) runs this QUBO method alongside HLD,
-partition-optimal and certified full-instance HiGHS. Both CLIs use fixed penalty
-20.0; it may admit infeasible global minima. Bounded independent QUBO energy
-and minimum tests are documented in the [QUBO reference](qubo.md).
+[Tests](../../tests/test_selective_mckp.py) independently enumerate tiny
+weighted models, validate schema/provenance and exercise converter decoding on
+explicit sample bits. The saved sample has exact constrained optimum 34 and
+automatic penalty 60; this is not a required QAOA outcome.
+[Shared comparisons](baselines.md) preserve original coefficients/budgets and
+compare QAOA with HLD, partition-optimal and certified full-instance HiGHS.
+See [QUBO](qubo.md), [Ising](ising.md) and [QAOA](qaoa.md) for bounded numerical,
+sampling and simulation guarantees.

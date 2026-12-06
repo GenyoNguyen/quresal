@@ -1,4 +1,4 @@
-"""Run classical Selective-MCKP baselines and optionally save a JSON report."""
+"""Compare Selective-MCKP classical baselines and noisy local FakeKingston QAOA."""
 
 from __future__ import annotations
 
@@ -14,6 +14,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from quresal._baseline_types import validate_data  # noqa: E402
+from quresal._cli_qaoa import (  # noqa: E402
+    add_qaoa_arguments,
+    print_qaoa,
+    qaoa_config,
+    qaoa_defaults_description,
+)
 from quresal.baselines import (  # noqa: E402
     BaselineConfig,
     _summarize,
@@ -90,29 +96,9 @@ def _text(report):
             f"{result['wall_time_s']:.6f} ({kind}; {result['solution_source']})"
         )
         print(f"  Choices (0=skip): {result['choices']}")
-        if result["method"] == "qubo":
-            raw = result["metadata"]["qubo"]
-            print(f"  Backend: {raw['backend']}; feasible: {result['feasible']}")
-            print(
-                f"  Penalty: {raw['penalty']}; reads: {raw['reads']}; "
-                f"sweeps: {raw['sweeps']}; seed: {raw['seed']}; "
-                f"completed sweeps: {raw['sweeps_completed']}"
-            )
-            print(
-                f"  Allocation/QUBO variables: {raw['allocation_variables']}/"
-                f"{raw['qubo_variables']}; energy: {raw['energy']}"
-            )
-            if raw["raw_bits"] is not None:
-                print(f"  Raw selected options: {raw['selected_options_by_group']}")
-                print(f"  Raw selected profit: {raw['raw_profit']}")
-                print(
-                    f"  Raw selected cost: {raw['raw_total_cost']}/"
-                    f"{report['dataset']['B']}"
-                )
-                if not result["feasible"]:
-                    print("  INFEASIBLE: raw totals do not describe a valid allocation")
-            else:
-                print("  No annealing candidate available")
+        if result["method"] == "qaoa":
+            print_qaoa(result, report["dataset"]["B"])
+            print(f"  Sample metrics: {metric}")
     print("Settings: " + json.dumps(report["config"], sort_keys=True))
     print(
         "HLD versus partition: "
@@ -126,7 +112,9 @@ def main(argv=None):
         description=__doc__,
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         epilog=(
-            "QUBO uses classical simulated annealing with fixed penalty 20.0; "
+            qaoa_defaults_description()
+            + "QAOA uses local FakeKingston gate/readout noise and automatic "
+            "sufficient penalties; "
             "no repair or optimality guarantee."
         ),
     )
@@ -135,9 +123,12 @@ def main(argv=None):
     )
     parser.add_argument(
         "--method",
-        choices=("compare", "highs", "partition_optimal", "hld", "qubo"),
+        choices=("compare", "highs", "partition_optimal", "hld", "qaoa"),
         default="compare",
-        help="Run all four methods or one method; qubo uses simulated annealing.",
+        help=(
+            "Run all four methods or one method; "
+            "qaoa uses noisy local quantum simulation."
+        ),
     )
     parser.add_argument(
         "--partitions",
@@ -173,9 +164,10 @@ def main(argv=None):
     parser.add_argument(
         "--time-limit",
         type=float,
-        default=60,
+        default=None,
         help=(
-            "Positive seconds per method, including all solve stages; "
+            "Positive seconds per method; overrides native default 60 "
+            "and QAOA default 300; "
             "cooperative deadline, may overrun in-flight work."
         ),
     )
@@ -184,7 +176,7 @@ def main(argv=None):
         type=int,
         default=7,
         help=(
-            "Solver/annealing randomness seed in [0,2147483646]; distinct from "
+            "Solver/quantum randomness seed in [0,2147483646]; distinct from "
             "dataset generation seed."
         ),
     )
@@ -197,21 +189,7 @@ def main(argv=None):
             "capped at effective partitions; native threads remain 1."
         ),
     )
-    parser.add_argument(
-        "--qubo-reads",
-        type=int,
-        default=256,
-        help="Positive number of independent annealing reads for QUBO.",
-    )
-    parser.add_argument(
-        "--qubo-sweeps",
-        type=int,
-        default=2000,
-        help=(
-            "QUBO annealing steps: one proposed bit flip per read per sweep; "
-            "nonnegative, 0 evaluates initial states only."
-        ),
-    )
+    add_qaoa_arguments(parser)
     parser.add_argument(
         "--json",
         action="store_true",
@@ -242,11 +220,10 @@ def main(argv=None):
             hld_iterations=args.hld_iterations,
             hld_alpha=args.hld_alpha,
             hld_lambda_max=args.hld_lambda_max,
-            time_limit_s=args.time_limit,
+            time_limit_s=args.time_limit if args.time_limit is not None else 60.0,
             solver_seed=args.solver_seed,
             batch_jobs=args.batch_jobs,
-            qubo_reads=args.qubo_reads,
-            qubo_sweeps=args.qubo_sweeps,
+            qaoa=qaoa_config(args),
         )
         _check_output(args.output, args.dataset, args.overwrite)
         loading = time.perf_counter()
@@ -272,7 +249,6 @@ def main(argv=None):
             )
         preparation = time.perf_counter()
         report = dict(
-            schema_version=2,
             dataset=dict(
                 path=str(args.dataset.resolve()),
                 sha256=hashlib.sha256(dataset_bytes).hexdigest(),

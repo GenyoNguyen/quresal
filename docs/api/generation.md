@@ -38,7 +38,7 @@ Explicit relative paths resolve against the launch directory. Missing output
 directories are created when publishing the generated pair. All six parameters
 are passed explicitly to the upstream generator; budget `B` is generated there.
 There is no direct budget override or automatic QAOA-size limit. The instance
-seed is independent of the solver's annealing seed.
+seed is independent of the quantum/classical solver seed.
 
 ## Files and provenance
 

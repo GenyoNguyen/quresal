@@ -13,7 +13,19 @@ SAMPLE = ROOT / "data" / "selective_mckp_4x2.json"
 
 def run_command(path):
     return subprocess.run(
-        [sys.executable, str(SCRIPT), str(path)],
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--qaoa-simulator-device",
+            "CPU",
+            str(path),
+            "--qaoa-iterations",
+            "1",
+            "--qaoa-shots",
+            "8",
+            "--qaoa-final-shots",
+            "8",
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -21,30 +33,24 @@ def run_command(path):
     )
 
 
-def test_selective_sample_command():
-    result = run_command(SAMPLE)
-    assert result.returncode == 0, result.stderr
+def test_selective_sample_command(runner, monkeypatch, capsys, qaoa_result):
+    data = runner.load_selective_mckp_data(SAMPLE)
+    result = qaoa_result(data, [0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0])
+    monkeypatch.setattr(runner, "solve_baseline", lambda *a, **k: result)
+    assert runner.main([str(SAMPLE)]) == 0
+    output = capsys.readouterr().out
     for field in (
-        f"Dataset: {SAMPLE}",
-        "Method: simulated annealing",
+        "Method: QAOA",
         "Groups: 4",
-        "Original options per group: 2",
         "Budget: 10",
         "Allocation variables: 12",
-        "QUBO variables:",
-        "Penalty: 20",
-        "QUBO energy:",
-        "Feasible allocation:",
-        "Raw selected cost:",
-        "Raw selected profit:",
-        "Group 0:",
-        "Group 1:",
-        "Group 2:",
-        "Group 3:",
+        "QUBO variables: 16",
+        "Penalty: 60",
+        "Feasible allocation: True",
+        "Raw selected profit: 34",
     ):
-        assert field in result.stdout
-    assert "GB" not in result.stdout
-    assert "Classical optimum" not in result.stdout
+        assert field in output
+    assert "GB" not in output and "Classical optimum" not in output
 
 
 @pytest.fixture
@@ -145,7 +151,7 @@ def test_selective_reports_actual_selections(
     tiny_path,
     monkeypatch,
     capsys,
-    qubo_result,
+    qaoa_result,
     bits,
     feasible,
     cost,
@@ -154,16 +160,16 @@ def test_selective_reports_actual_selections(
 ):
     calls = []
     data = runner.load_selective_mckp_data(tiny_path)
-    candidate = qubo_result(data, bits)
+    candidate = qaoa_result(data, bits)
 
     def controlled_solve(data, method, *, config):
         calls.append(
             (
                 method,
-                config.qubo_reads,
-                config.qubo_sweeps,
+                config.qaoa.shots,
+                config.qaoa.iterations,
                 config.solver_seed,
-                config.time_limit_s,
+                config.qaoa.time_limit_s,
             )
         )
         return candidate
@@ -171,8 +177,8 @@ def test_selective_reports_actual_selections(
     monkeypatch.setattr(runner, "solve_baseline", controlled_solve)
     assert runner.main([str(tiny_path)]) == 0
     output = capsys.readouterr().out
-    assert calls == [("qubo", 256, 2000, 7, 60)]
-    assert "Penalty: 20" in output
+    assert calls == [("qaoa", 128, 25, 7, 300)]
+    assert "Penalty: 21" in output
     assert f"Feasible allocation: {feasible}" in output
     assert f"Raw selected cost: {cost}/4" in output
     assert f"Raw selected profit: {profit}" in output
@@ -233,11 +239,11 @@ def test_selective_extra_metadata(tiny_path):
     tiny_path.write_text(json.dumps(raw))
     result = run_command(tiny_path)
     assert result.returncode == 0, result.stderr
-    assert "Method: simulated annealing" in result.stdout
+    assert "Method: QAOA" in result.stdout
 
 
-def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result):
-    candidate = qubo_result(
+def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qaoa_result):
+    candidate = qaoa_result(
         runner.load_selective_mckp_data(tiny_path), [0, 0, 1, 0, 1, 0]
     )
     calls = []
@@ -246,10 +252,10 @@ def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result
         calls.append(
             (
                 method,
-                config.qubo_reads,
-                config.qubo_sweeps,
+                config.qaoa.shots,
+                config.qaoa.iterations,
                 config.solver_seed,
-                config.time_limit_s,
+                config.qaoa.time_limit_s,
             )
         )
         return candidate
@@ -259,10 +265,10 @@ def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result
         runner.main(
             [
                 str(tiny_path),
-                "--reads",
+                "--qaoa-shots",
                 "3",
-                "--sweeps",
-                "0",
+                "--qaoa-iterations",
+                "1",
                 "--solver-seed",
                 "9",
                 "--time-limit",
@@ -271,7 +277,7 @@ def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result
         )
         == 0
     )
-    assert calls == [("qubo", 3, 0, 9, 2)]
+    assert calls == [("qaoa", 3, 1, 9, 2)]
     capsys.readouterr()
 
 
@@ -280,12 +286,12 @@ def test_standalone_controls(runner, tiny_path, monkeypatch, capsys, qubo_result
     [("timeout", True, 0), ("timeout", False, 0), ("error", False, 1)],
 )
 def test_standalone_termination(
-    runner, tiny_path, monkeypatch, capsys, qubo_result, status, has_candidate, code
+    runner, tiny_path, monkeypatch, capsys, qaoa_result, status, has_candidate, code
 ):
     import copy
     from dataclasses import replace
 
-    result = qubo_result(runner.load_selective_mckp_data(tiny_path), [0, 0, 1, 0, 1, 0])
+    result = qaoa_result(runner.load_selective_mckp_data(tiny_path), [0, 0, 1, 0, 1, 0])
     meta = copy.deepcopy(result.metadata)
     meta["deadline_exceeded"] = status == "timeout"
     meta["error"] = "controlled failure" if status == "error" else None
@@ -295,13 +301,12 @@ def test_standalone_termination(
             "allocation_bits",
             "selected_options_by_group",
             "energy",
-            "annealer_energy",
             "raw_profit",
             "raw_total_cost",
             "invalid_groups",
             "budget_excess",
         ):
-            meta["qubo"][key] = None
+            meta["qaoa"][key] = None
     result = replace(
         result,
         status=status,
@@ -317,7 +322,7 @@ def test_standalone_termination(
     output = capsys.readouterr()
     assert f"Status: {status}" in output.out
     if not has_candidate:
-        assert "No annealing candidate available" in output.out
+        assert "No QAOA candidate available" in output.out
         assert "Group 0:" not in output.out
         assert "Raw selected profit:" not in output.out
     else:
@@ -329,8 +334,8 @@ def test_standalone_termination(
 @pytest.mark.parametrize(
     "args",
     [
-        ("--reads", "0"),
-        ("--sweeps", "-1"),
+        ("--qaoa-shots", "0"),
+        ("--qaoa-iterations", "-1"),
         ("--time-limit", "nan"),
         ("--solver-seed", "-1"),
     ],
@@ -355,15 +360,23 @@ def test_standalone_missing_file(tmp_path):
 
 
 def test_standalone_matches_comparison(tiny_path):
+    # Aer branching can vary between processes despite equal circuits/seeds.
+    # Compare the CLIs with the explicit repeatable unbranched CPU profile.
     standalone = subprocess.run(
         [
             sys.executable,
             str(SCRIPT),
+            "--qaoa-simulator-device",
+            "CPU",
             str(tiny_path),
-            "--reads",
+            "--no-qaoa-shot-branching",
+            "--no-qaoa-shot-branching-sampling",
+            "--qaoa-shots",
             "3",
-            "--sweeps",
-            "0",
+            "--qaoa-iterations",
+            "1",
+            "--qaoa-final-shots",
+            "8",
             "--solver-seed",
             "9",
         ],
@@ -376,13 +389,19 @@ def test_standalone_matches_comparison(tiny_path):
         [
             sys.executable,
             str(ROOT / "scripts/run_baselines.py"),
+            "--qaoa-simulator-device",
+            "CPU",
             str(tiny_path),
+            "--no-qaoa-shot-branching",
+            "--no-qaoa-shot-branching-sampling",
             "--method",
-            "qubo",
-            "--qubo-reads",
+            "qaoa",
+            "--qaoa-shots",
             "3",
-            "--qubo-sweeps",
-            "0",
+            "--qaoa-iterations",
+            "1",
+            "--qaoa-final-shots",
+            "8",
             "--solver-seed",
             "9",
             "--json",
@@ -394,9 +413,50 @@ def test_standalone_matches_comparison(tiny_path):
     )
     assert standalone.returncode == comparison.returncode == 0
     item = json.loads(comparison.stdout)["results"][0]
-    raw = item["metadata"]["qubo"]
+    raw = item["metadata"]["qaoa"]
     assert f"Feasible allocation: {item['feasible']}" in standalone.stdout
     assert f"Raw selected profit: {raw['raw_profit']}" in standalone.stdout
     assert f"Raw selected cost: {raw['raw_total_cost']}/4" in standalone.stdout
     for i, selected in enumerate(raw["selected_options_by_group"]):
         assert f"Group {i}: selected {selected};" in standalone.stdout
+
+
+def test_simulation_controls(runner, monkeypatch, capsys, qaoa_result):
+    candidate = qaoa_result(runner.load_selective_mckp_data(SAMPLE), [1, 0, 0] * 4)
+    seen = []
+
+    def solve(data, method, *, config):
+        seen.append(config.qaoa)
+        return candidate
+
+    monkeypatch.setattr(runner, "solve_baseline", solve)
+    args = (
+        [str(SAMPLE)]
+        + []
+        + [
+            "--qaoa-simulator-device",
+            "CPU",
+            "--qaoa-optimization-level",
+            "2",
+            "--qaoa-threads",
+            "4",
+            "--qaoa-parallel-shots",
+            "2",
+            "--no-qaoa-shot-branching",
+            "--no-qaoa-shot-branching-sampling",
+            "--qaoa-fusion-max-qubit",
+            "4",
+        ]
+    )
+    assert runner.main(args) == 0
+    c = seen[0]
+    assert (c.simulator_device, c.optimization_level, c.threads, c.parallel_shots) == (
+        "CPU",
+        2,
+        4,
+        2,
+    )
+    assert c.shot_branching_enable is False and c.fusion_max_qubit == 4
+    capsys.readouterr()
+    assert runner.main([str(SAMPLE)] + []) == 0
+    assert seen[-1].simulator_device == "GPU"

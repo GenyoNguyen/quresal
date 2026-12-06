@@ -11,26 +11,35 @@ def baseline_data():
 
 
 @pytest.fixture
-def qubo_result(monkeypatch):
-    """Create controlled shared results for renderer/metric tests, without annealing."""
+def qaoa_result(monkeypatch):
+    """Make a complete one-shot controlled quantum result without simulation."""
     import numpy as np
 
-    import quresal._baseline_qubo as adapter
+    import quresal._baseline_qaoa as adapter
     from quresal.baselines import BaselineConfig, solve_baseline
-    from quresal.qubo import QuboResult
+    from quresal.qaoa import QaoaConfig, QaoaResult
 
     def make(data, decision):
-        def solve(qubo, **kwargs):
-            bits = np.zeros(qubo.number_of_variables, dtype=np.int8)
-            for i in range(data.N):
-                for j in range(data.M + 1):
-                    bits[qubo.variable_names.index(f"choice_{i}_{j}")] = decision[
-                        i * (data.M + 1) + j
-                    ]
-            return QuboResult(bits, qubo.energy(bits), sweeps_completed=0)
+        def solve(hamiltonian, **kwargs):
+            bits = list(decision) + [0] * (
+                hamiltonian.operator.num_qubits - len(decision)
+            )
+            label = "".join(str(b) for b in bits[::-1])
+            return QaoaResult(
+                {label: 1},
+                (0.1, 0.2),
+                hamiltonian.energy(np.array(bits)),
+                False,
+                "final",
+                {},
+            )
 
         with monkeypatch.context() as patch:
-            patch.setattr(adapter, "solve_qubo", solve)
-            return solve_baseline(data, "qubo", config=BaselineConfig(qubo_sweeps=0))
+            patch.setattr(adapter, "solve_qaoa", solve)
+            return solve_baseline(
+                data,
+                "qaoa",
+                config=BaselineConfig(qaoa=QaoaConfig(shots=1, final_shots=1)),
+            )
 
     return make

@@ -1,4 +1,4 @@
-# Selective-MCKP baselines and QUBO comparisons
+# Selective-MCKP classical and QAOA comparisons
 
 Public module: [baselines.py](../../src/quresal/baselines.py). Related:
 [input/model](selective-mckp.md), [CLI](cli.md),
@@ -10,6 +10,7 @@ Public module: [baselines.py](../../src/quresal/baselines.py). Related:
 ```python
 from pathlib import Path
 from quresal.selective_mckp import load_selective_mckp_data
+from quresal.qaoa import QaoaConfig
 from quresal.baselines import (
     BaselineConfig,
     compare_baselines,
@@ -18,7 +19,9 @@ from quresal.baselines import (
 )
 
 data = load_selective_mckp_data(Path("data/selective_mckp_4x2.json"))
-comparison = compare_baselines(data, config=BaselineConfig(time_limit_s=5))
+comparison = compare_baselines(
+    data, config=BaselineConfig(time_limit_s=5, qaoa=QaoaConfig(time_limit_s=5))
+)
 exact = solve_baseline(data, "highs")
 validate_baseline_result(data, exact)
 report = comparison.to_dict()
@@ -26,7 +29,7 @@ report = comparison.to_dict()
 
 `solve_baseline(data: SelectiveMckpData, method: str, *, config: BaselineConfig |
 None = None) -> BaselineResult` accepts `highs`, `partition_optimal`, `hld`,
-or `qubo`. `compare_baselines(data, *, config=None) -> BaselineComparison`
+or `qaoa`. `compare_baselines(data, *, config=None) -> BaselineComparison`
 runs all four in that order on identical data, with separate time limits. No package-root
 re-exports, runtime downloads, upstream checkout, or isolated solver runtime
 are required. The direct dependency is highspy1.15.1, already present in the
@@ -40,14 +43,15 @@ The frozen `BaselineConfig` fields/defaults are:
 | `hld_iterations` | 20 | Positive int |
 | `hld_alpha` | .9 | Finite numeric in [0,1] |
 | `hld_lambda_max` | None | Derived bound; optional finite positive numeric override |
-| `time_limit_s` | 60.0 | Finite positive seconds per method |
+| `time_limit_s` | 60.0 | Finite positive seconds per native method |
 | `solver_seed` | 7 | Integer in [0,2**31-2] |
 | `batch_jobs` | 1 | Positive int; effective workers=min(value,K), decomposition only |
-| `qubo_reads` | 256 | Positive int, independent annealing reads |
-| `qubo_sweeps` | 2000 | Nonnegative int; one proposed flip per read per sweep; zero supported |
+| `qaoa` | `QaoaConfig()` | Nested quantum configuration, including its own 300-second default |
 
-The two QUBO fields are appended, preserving earlier positional construction.
-`solver_seed` also controls annealing and is distinct from the instance seed.
+`solver_seed` controls separately derived quantum streams and native randomness,
+distinct from the instance seed. Native `time_limit_s` remains 60 seconds;
+QAOA uses `config.qaoa.time_limit_s`. See [quantum settings](qaoa.md).
+
 Booleans are rejected as numeric arguments. Invalid configuration/method/input
 raises `ValueError` naming the field. Direct data containers are revalidated,
 including their nested tuple structure; the JSON loader contract remains
@@ -91,45 +95,46 @@ Raw HLD uses sequential ordering, zero rebalance rounds, and no guarded maximum
 against partition-optimal. HLD may underperform that comparator. Tiny instances
 establish correctness, not paper-scale performance or quantum advantage.
 
-## QUBO simulated annealing
+## QAOA allocations and sample populations
 
-The private [QUBO adapter](../../src/quresal/_baseline_qubo.py) reuses the
-weighted exactly-one builder, `build_qubo` at fixed default **20.0**,
-`solve_qubo`, and converter interpretation. It does not change data, scale
-coefficients, tune penalties, filter for feasibility, retry, or repair samples.
-Its backend is classical `simulated_annealing`, never QAOA. Lowest-energy final
-read selection is preserved; matching the exact reference never certifies it.
+The [shared adapter](../../src/quresal/_baseline_qaoa.py) builds the weighted
+exactly-one model, sufficient-penalty QUBO and normalized Ising Hamiltonian,
+then calls the generic [QAOA API](qaoa.md). Both CLIs use this same adapter.
+The backend is double-precision noisy-statevector Aer, GPU by default or explicit
+CPU, with FakeKingston native gates,
+connectivity and packaged noise; it is not a hardware execution.
 
-For feasible candidates, `choices`, `profit`, and `total_cost` use the same
-validated original-unit contract as other methods. For a completed infeasible
-candidate, status is `infeasible`, valid allocation fields are null,
-`feasible=False`, and source is `solver`. Actual bits, selections and totals
-remain in `metadata.qubo`; gaps and utilization are null. This status is legal
-only for QUBO. Fixed penalty 20 can admit infeasible global minima; see the
-[formulation and independently checked counterexample](qubo.md).
+Every reported count string is decoded through the converter and independently
+accounted in original integer units. Choose highest feasible profit, then lowest
+cost, QUBO energy and variable-order bit vector. If none is feasible, retain the
+lowest-energy raw sample, then lexicographically smallest bit vector. No repair
+or invented skip fallback occurs. Valid objective/choices/cost and gaps are null
+for invalid/unavailable allocations; raw diagnostics remain in `metadata.qaoa`.
 
-QUBO uses the whole-method cooperative deadline, including model construction,
-conversion, initialization, annealing and final validation. It checks between
-construction stages and sweeps. Status `timeout` retains an available candidate
-and its actual feasibility; without a candidate, allocation fields and source
-are null. It never creates an all-skip fallback. Errors outrank timeouts.
-Nonfinite coefficients/energies, malformed bit vectors, and mapper failures are
-execution errors rather than valid infeasible samples.
+Status is feasible/infeasible for complete runs, timeout for expired runs with
+actual candidate feasibility, or error. QAOA never supplies an optimality
+certificate. Its whole-method deadline includes encoding/backend preparation,
+quantum execution, decoding and final validation. Source `final` identifies
+the final batch; `optimization_partial` is the single completed objective batch
+with lowest measured mean when final sampling did not finish. Earliest completion
+breaks batch ties; batches are not pooled. Errors outrank timeout.
 
-`metadata.qubo` contains `backend`, `penalty`, `reads`, `sweeps`, `seed`,
-`sweeps_completed`, `allocation_variables`, `qubo_variables`, `variable_names`,
-`raw_bits`, decoded `allocation_bits`, `selected_options_by_group`, `energy`,
-`annealer_energy`, `raw_profit`, `raw_total_cost`, `invalid_groups`, and
-`budget_excess`. Selected indices include explicit skips; invalid groups have
-zero or multiple active choices. Candidate-dependent values are null when no
-candidate exists. Energy is recomputed including the constant; tracked annealer
-energy is retained separately. Values use JSON-compatible scalars/lists.
+`metadata.qaoa` contains counts, per-distinct-string samples, selected raw bits/
+allocation/totals/violations/energy, separate raw minimum, population source,
+actual/feasible shot counts and rate, penalty/offset/scale/names, sampled
+parameters and nested `execution` diagnostics. These include configuration,
+initial/final parameters, history (not every intermediate distribution), work
+counts, versions, snapshot hashes, noise/layout/resources and timings.
+The adapter recomputes sample mean and enforces requested population shot counts.
+The result validator independently reconstructs and checks population accounting.
 
-QUBO source attribution identifies `quresal.qubo.solve_qubo`, with Python,
-NumPy and mapper versions. It does not claim upstream HLD provenance or invoke
-native MILP as its backend. Timings are `validation_s`, `model_build_s`,
-`qubo_build_s`, `anneal_s`, `decode_s`, and `postprocess_s`; method wall time also
-includes metadata preparation. Native/HLD metadata is null and batches are empty.
+Comparison metrics add `feasibility_rate`, `sample_optimal_success_rate`,
+`sample_rate_denominator`, `sample_source` and `sample_success_reason`.
+Rates use all shots in the reported population, including invalid shots.
+Sample success requires a certified full-instance HiGHS reference and counts
+feasible shots with matching profit, including a zero optimum. No samples gives
+null rates; an absent certificate gives null success with a reason. Standalone
+execution does not invoke HiGHS automatically.
 
 ## Results, validation and timeouts
 
@@ -137,9 +142,9 @@ includes metadata preparation. Native/HLD metadata is null and batches are empty
 
 | Field | Meaning |
 | --- | --- |
-| `method`, `status` | Method; `optimal`, `feasible`, `timeout`, `error`, or QUBO-only `infeasible` |
+| `method`, `status` | Method; `optimal`, `feasible`, `timeout`, `error`, or QAOA-only `infeasible` |
 | `choices` | Length-N tuple for a feasible candidate; otherwise None |
-| `profit`, `total_cost` | Valid candidate integer totals; otherwise None (raw QUBO totals stay in metadata) |
+| `profit`, `total_cost` | Valid candidate integer totals; otherwise None (raw QAOA totals stay in metadata) |
 | `feasible` | True only for a validated returned allocation |
 | `proven_optimal` | Certified full-instance HiGHS only |
 | `solution_source` | `solver`, `all_skip_fallback`, `mixed_fallback`, or None |
@@ -174,7 +179,7 @@ certificate obtained after the deadline remains diagnostic, not an exact
 reference for that run.
 
 Metadata keys are `source`, `versions`, `config`, `native`, `timings`, `batches`,
-`hld`, `deadline_exceeded`, and `error`; QUBO additionally exposes `qubo` and
+`hld`, `deadline_exceeded`, and `error`; QAOA additionally exposes `qaoa` and
 partition methods additionally expose
 `partition_subproblems_optimal`. Non-applicable objects are null and batch lists
 empty. For the three native MILP methods, source includes the release/commit,
@@ -206,8 +211,8 @@ are retained. Zero denominators or unavailable pairs have null percentages and
 explicit reasons. Fallback sources remain on the results. A single run does
 not produce feasibility/success rates or aggregate benchmark claims.
 
-The [CLI](cli.md) wraps results in a version2 JSON envelope with exact input-byte
-hash, dataset metadata and CLI timings, and optionally persists it with overwrite
+The [CLI](cli.md) wraps results in an unversioned JSON envelope with exact
+input-byte hash, dataset metadata and CLI timings, and optionally persists it with overwrite
 protection. Python callers can serialize `to_dict()` with `allow_nan=False`.
 
 ## Tests and source adaptations
@@ -226,8 +231,7 @@ MIT notices and attribution are bundled in the wheel. See spec003 for actual
 TDD, integration, compatibility and required-check evidence.
 
 
-[Spec 004](../specs/004-integrate-qubo-comparisons.md) records QUBO integration
-and bounded exact energy/minimum validation. Tests also cover controlled raw
-infeasible results, stage/sweep deadlines, status/metadata rejection, report
-version 2, argument help and shared standalone behavior. These tests do not
-require feasible/optimal stochastic samples or certify arbitrary fixed penalties.
+[Spec 005](../specs/005-replace-annealing-with-qaoa.md) records replacement,
+TDD evidence and resource acceptance. Controlled distributions, strict
+metadata/count validation and deadlines supplement real tiny noisy smoke tests.
+A matching heuristic sample is not a certificate or general quality guarantee.

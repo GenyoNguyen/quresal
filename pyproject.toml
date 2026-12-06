@@ -16,8 +16,10 @@ dependencies = [
     "qiskit-addon-opt-mapper==0.1.0",
 
     # Quantum simulation and algorithms
-    "qiskit-aer>=0.18.2,<0.19",
+    "qiskit-aer-gpu==0.18.2; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "qiskit-aer==0.18.2; sys_platform != 'linux' or platform_machine != 'x86_64'",
     "qiskit-algorithms>=0.4,<0.5",
+    "qiskit-ibm-runtime==0.52.1",
 
     # Mathematical modeling and optimization
     "numpy>=2.0,<3.0",

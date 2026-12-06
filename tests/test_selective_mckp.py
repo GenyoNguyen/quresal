@@ -196,20 +196,19 @@ def test_sample_has_twelve_decision_bits():
 
 
 def test_sample_qubo_round_trip():
-    from quresal.qubo import build_qubo, interpret_allocation, solve_qubo
+    from quresal.qubo import build_qubo, interpret_allocation
     from quresal.selective_mckp import build_selective_mckp_model
 
     data = load_selective_mckp_data(SAMPLE)
     model = build_selective_mckp_model(data)
     penalty = 1 + sum(profit for group in data.items for profit, _ in group)
     qubo = build_qubo(model, penalty=penalty)
-    result = solve_qubo(qubo, reads=256, sweeps=2000, seed=7)
-    bits = interpret_allocation(qubo, result)
+    raw_bits = np.array([0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0] + [0] * 4)
+    bits = interpret_allocation(qubo, raw_bits)
     assert qubo.number_of_variables >= 12
-    assert result.bits.shape == (qubo.number_of_variables,)
-    assert np.isin(result.bits, [0, 1]).all()
-    assert np.isfinite(result.energy)
-    assert qubo.energy(result.bits) == pytest.approx(result.energy)
+    assert raw_bits.shape == (qubo.number_of_variables,)
+    assert np.isin(raw_bits, [0, 1]).all()
+    assert qubo.energy(raw_bits) == -34
     assert bits.shape == (12,)
     assert np.isin(bits, [0, 1]).all()
     # Independently fixed coefficient vectors from the saved upstream table.

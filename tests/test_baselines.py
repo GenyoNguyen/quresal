@@ -97,7 +97,7 @@ def test_result_contract_and_serialization(baseline_data):
         solve_baseline(baseline_data, "other")
 
 
-def comparison_results(data, qubo_result, reference_status="optimal", hld_profit=10):
+def comparison_results(data, qaoa_result, reference_status="optimal", hld_profit=10):
     exact = replace(
         valid_result(),
         status=reference_status,
@@ -130,14 +130,14 @@ def comparison_results(data, qubo_result, reference_status="optimal", hld_profit
         "highs": exact,
         "partition_optimal": po,
         "hld": hld,
-        "qubo": qubo_result(data, [0, 0, 1, 0, 1, 0]),
+        "qaoa": qaoa_result(data, [0, 0, 1, 0, 1, 0]),
     }
 
 
-def test_comparison_metrics(baseline_data, monkeypatch, qubo_result):
+def test_comparison_metrics(baseline_data, monkeypatch, qaoa_result):
     import quresal.baselines as b
 
-    results = comparison_results(baseline_data, qubo_result)
+    results = comparison_results(baseline_data, qaoa_result)
     monkeypatch.setattr(b, "solve_baseline", lambda data, method, **kw: results[method])
     comparison = b.compare_baselines(baseline_data)
     assert isinstance(comparison, b.BaselineComparison)
@@ -145,7 +145,7 @@ def test_comparison_metrics(baseline_data, monkeypatch, qubo_result):
         "highs",
         "partition_optimal",
         "hld",
-        "qubo",
+        "qaoa",
     ]
     assert comparison.metrics["partition_optimal"]["gap_percent"] == 50
     assert comparison.metrics["partition_optimal"]["resource_utilization"] == 0.75
@@ -154,10 +154,10 @@ def test_comparison_metrics(baseline_data, monkeypatch, qubo_result):
     json.dumps(comparison.to_dict(), allow_nan=False)
 
 
-def test_uncertified_reference(baseline_data, monkeypatch, qubo_result):
+def test_uncertified_reference(baseline_data, monkeypatch, qaoa_result):
     import quresal.baselines as b
 
-    results = comparison_results(baseline_data, qubo_result, "timeout")
+    results = comparison_results(baseline_data, qaoa_result, "timeout")
     monkeypatch.setattr(b, "solve_baseline", lambda data, method, **kw: results[method])
     comparison = b.compare_baselines(baseline_data)
     assert all(
@@ -181,19 +181,19 @@ def test_uncertified_reference(baseline_data, monkeypatch, qubo_result):
     )
 
 
-def test_zero_denominators(baseline_data, monkeypatch, qubo_result):
+def test_zero_denominators(baseline_data, monkeypatch, qaoa_result):
     from quresal.baselines import compare_baselines
 
     data = replace(baseline_data, items=(((0, 0), (0, 1)), ((0, 1), (0, 2))))
     import quresal.baselines as b
 
-    candidate = qubo_result(data, [1, 0, 0, 1, 0, 0])
+    candidate = qaoa_result(data, [1, 0, 0, 1, 0, 0])
     original = b.solve_baseline
     monkeypatch.setattr(
         b,
         "solve_baseline",
         lambda data, method, **kw: (
-            candidate if method == "qubo" else original(data, method, **kw)
+            candidate if method == "qaoa" else original(data, method, **kw)
         ),
     )
     comparison = compare_baselines(data)
@@ -206,10 +206,10 @@ def test_zero_denominators(baseline_data, monkeypatch, qubo_result):
     assert comparison.hld_vs_partition["gain_absolute"] == 0
 
 
-def test_negative_hld_gain(baseline_data, monkeypatch, qubo_result):
+def test_negative_hld_gain(baseline_data, monkeypatch, qaoa_result):
     import quresal.baselines as b
 
-    results = comparison_results(baseline_data, qubo_result, hld_profit=3)
+    results = comparison_results(baseline_data, qaoa_result, hld_profit=3)
     monkeypatch.setattr(b, "solve_baseline", lambda data, method, **kw: results[method])
     comparison = b.compare_baselines(baseline_data)
     assert comparison.hld_vs_partition["gain_absolute"] == -2
