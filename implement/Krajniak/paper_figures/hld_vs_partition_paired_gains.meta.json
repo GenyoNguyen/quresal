@@ -1,0 +1,22 @@
+{
+  "archive": {
+    "id": "21107049",
+    "sha256": "4863538aabd841629f580bd7737a4db830e105012b59e10d57e9461e00476647"
+  },
+  "command": ".upstream/scripts/make_figures.py --only hld_vs_partition_paired_gains --paired-csv .upstream/published-pairs.csv --archive-id 21107049 --archive-sha256 4863538aabd841629f580bd7737a4db830e105012b59e10d57e9461e00476647 --out-dir paper_figures",
+  "figure": "hld_vs_partition_paired_gains",
+  "generated_at": "2026-12-07T18:16:04+00:00",
+  "n_paired": 2046,
+  "script": "scripts/make_figures.py",
+  "source_csv": ".upstream/published-pairs.csv",
+  "stats": {
+    "baseline_wins": 874,
+    "hld_wins": 1172,
+    "max_gain_pct": 3886105.015432,
+    "mean_gain_pct": 3556.950993590909,
+    "median_gain_pct": 17.1923255,
+    "min_gain_pct": -98.50214,
+    "n_paired": 2046,
+    "ties": 0
+  }
+}

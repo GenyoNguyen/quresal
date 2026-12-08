@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {"method": "heuvel", "options": {"depth": 1}},
+    {"method": "bucher_pra", "options": {"depth": 1, "qpe_ancillae": [4]}},
+    {"id": "qce-mckp", "method": "bucher_qce", "options": {"encoding": "mckp", "depth": 1, "seed": 2026, "penalty_policy": "original_profit_bound"}},
+    {"id": "qce-mkp", "method": "bucher_qce", "options": {"encoding": "mkp_single_bin", "depth": 1, "seed": 2026, "penalty_policy": "original_profit_bound"}},
+    {"method": "mohseni", "options": {"depth": 1}},
+    {"method": "christiansen", "options": {"depth": 1}},
+    {"method": "pawlewicz"},
+    {"method": "krajniak", "options": {"k": 2, "seed": 0}}
+  ]
+}

@@ -60,6 +60,8 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 88
 target-version = "py311"
+# The imported research implementations retain their own source layout and style.
+extend-exclude = ["implement"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

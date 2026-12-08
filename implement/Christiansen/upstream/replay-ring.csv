@@ -1,0 +1,4 @@
+items,instance,method,depth,grid_per_angle,qtg_bias,copula_k,copula_theta,copula_ring,basis_states,optimum_combo,very_greedy_value,very_greedy_ratio,expected_value,expected_ratio,p_beat_very_greedy,gamma_printed,beta_printed,archived_expected_ratio,archived_p_beat_very_greedy
+8,n_8_c_1023_g_2_f_0.3_eps_0_s_50,copula,1,50,,10.0,-1.0,complete,256,928,859,0.925647,597.975785,0.644370,0.379389,1.00574,4.91008,0.542723,0.187611
+10,n_10_c_1023_g_3_f_0.3_eps_0_s_50,copula,1,50,,10.0,-1.0,complete,1024,1040,1038,0.998077,826.073987,0.794302,0.000000,0.503239,4.8967,0.752981,0.000000
+12,n_12_c_1023_g_3_f_0.3_eps_0_s_50,copula,1,50,,10.0,-1.0,complete,4096,1112,1104,0.992806,535.069550,0.481178,0.014148,6.03204,3.78316,0.424292,0.001121

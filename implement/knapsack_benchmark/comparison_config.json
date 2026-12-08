@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {"id": "heuvel-p0", "method": "heuvel", "options": {"depth": 0}},
+    {"id": "heuvel-p1", "method": "heuvel", "options": {"depth": 1}},
+    {"id": "pra-p0", "method": "bucher_pra", "options": {"depth": 0, "qpe_ancillae": [4]}},
+    {"id": "pra-p1", "method": "bucher_pra", "options": {"depth": 1, "qpe_ancillae": [4]}},
+    {"id": "qce-mckp-p0", "method": "bucher_qce", "options": {"encoding": "mckp", "depth": 0, "seed": 2026, "penalty_policy": "original_profit_bound"}},
+    {"id": "qce-mckp-p1", "method": "bucher_qce", "options": {"encoding": "mckp", "depth": 1, "seed": 2026, "penalty_policy": "original_profit_bound"}},
+    {"id": "qce-mkp-p1", "method": "bucher_qce", "options": {"encoding": "mkp_single_bin", "depth": 1, "seed": 2026, "penalty_policy": "original_profit_bound"}},
+    {"id": "mohseni-p0", "method": "mohseni", "options": {"depth": 0}},
+    {"id": "mohseni-p1", "method": "mohseni", "options": {"depth": 1}},
+    {"id": "christiansen-p0", "method": "christiansen", "options": {"depth": 0}},
+    {"id": "christiansen-p1", "method": "christiansen", "options": {"depth": 1}},
+    {"method": "pawlewicz"},
+    {"method": "krajniak", "options": {"k": 2, "seed": 0}}
+  ]
+}

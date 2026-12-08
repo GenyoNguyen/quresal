@@ -1,0 +1,5 @@
+id,N,M,seed,correlation,f,budget,K,method,profit,cost,status,feasible,violation,highs_optimum,gap_pct,wall_s,limit_s,lambda_est,guard_decision,sum_hld_caps,hld_caps,input_json_sha256,manifest_gzip_sha256
+demo,4,2,0,uncorrelated,0.5,9,2,highs,23,8,optimal,1,,23,0.0,0.010461,10,,,,,d2f14204cbee0258f9587501103be32704a783ade20fd7eeeff901a54344ea26,
+demo,4,2,0,uncorrelated,0.5,9,2,partition_optimal,15,8,feasible,1,,23,34.7826087,0.001279,10,,,,,d2f14204cbee0258f9587501103be32704a783ade20fd7eeeff901a54344ea26,
+demo,4,2,0,uncorrelated,0.5,9,2,hld,23,8,feasible,1,,23,0.0,0.001216,10,0.7500000010464283,,9,8 1,d2f14204cbee0258f9587501103be32704a783ade20fd7eeeff901a54344ea26,
+demo,4,2,0,uncorrelated,0.5,9,2,guarded_hld,23,8,feasible,1,,23,0.0,0.002353,10,0.7500000010464283,hld_wins,,,d2f14204cbee0258f9587501103be32704a783ade20fd7eeeff901a54344ea26,

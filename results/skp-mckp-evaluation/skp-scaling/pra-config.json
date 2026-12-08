@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "id": "pra-p0",
+      "method": "bucher_pra",
+      "options": {
+        "depth": 0,
+        "maxiter": 100,
+        "qpe_ancillae": []
+      }
+    },
+    {
+      "id": "pra-p1",
+      "method": "bucher_pra",
+      "options": {
+        "depth": 1,
+        "maxiter": 100,
+        "qpe_ancillae": []
+      }
+    }
+  ]
+}

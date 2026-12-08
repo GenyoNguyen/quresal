@@ -1,0 +1,259 @@
+{
+  "model": "selective_multiple_choice_knapsack",
+  "dataset": "Native HLD generator, author benchmark test inventory",
+  "snapshot_at_utc": "2026-12-08T00:25:24+00:00",
+  "source": {
+    "local_replay_db": "implement/Krajniak/.full-run/results.sqlite3",
+    "local_runner": "implement/Krajniak/run_full_benchmark.py",
+    "original_data": "https://doi.org/10.5281/zenodo.21107049",
+    "original_generator": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+    "article": "https://doi.org/10.1111/itor.70276"
+  },
+  "protocol": {
+    "data_sha256": "4863538aabd841629f580bd7737a4db830e105012b59e10d57e9461e00476647",
+    "hld": {
+      "alpha": 0.998,
+      "k": 58,
+      "lambda_max": 80.745,
+      "n_iter": 35,
+      "source_run": "results/smac_run/full_20260508T192425Z"
+    },
+    "native_threads": 1,
+    "partition_optimal_k": 8,
+    "solver_seed": 7,
+    "time_limit_s": 60,
+    "upstream_commit": "c1764180c027f7e24ae8b134c01b96b15bc291df"
+  },
+  "method_notes": {
+    "highs": "Global MILP, one native thread, default relative MIP gap tolerance. Certified pairs require status optimal, |recorded MIP gap| <= 1e-12, and dual bound equal to feasible profit within absolute tolerance 1e-6.",
+    "hld": "SMAC configuration recorded in protocol; 58 batches.",
+    "partition_optimal": "Equal allocation across eight batches as in the paper's main experiment.",
+    "runtime": "Median native solver wall-clock time and separately recorded outer wall time in seconds, including timeouts.",
+    "gap": "100*(certified HiGHS optimum - solver profit)/certified HiGHS optimum for matched feasible incumbents, including feasible timed-out incumbents.",
+    "relative_gain": "100*(HLD profit - Partition-Optimal profit)/Partition-Optimal profit on matched feasible rows with positive baseline. Win, tie and loss counts include all feasible pairs.",
+    "incomplete_cohort": "The 100,000-group replay is still running. Its observed counts describe the snapshot and are excluded from complete-cohort cross-size conclusions."
+  },
+  "completed_core_instances": 4200,
+  "by_group_count": {
+    "1000": {
+      "complete": true,
+      "planned_unique_instances": 2100,
+      "observed_unique_instances": 2100,
+      "certified_highs_reference_instances": 539,
+      "solvers": {
+        "highs": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "optimal": 1798,
+            "timeout": 302
+          },
+          "timeout_count": 302,
+          "median_solver_wall_seconds": 3.426702273543924,
+          "median_outer_wall_seconds": 3.515024,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 539,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "matches_certified_optimum": 539,
+          "timeout_count_in_certified_pairs": 0,
+          "planned_runs": 2100
+        },
+        "hld": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "feasible": 2079,
+            "timeout": 21
+          },
+          "timeout_count": 21,
+          "median_solver_wall_seconds": 0.888907668995671,
+          "median_outer_wall_seconds": 0.9048400000000001,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 539,
+            "mean": 0.8420955013685094,
+            "median": 0.08602732212724155,
+            "min": 0.0008397416115061395,
+            "max": 35.15042090771627
+          },
+          "matches_certified_optimum": 0,
+          "timeout_count_in_certified_pairs": 2,
+          "planned_runs": 2100
+        },
+        "partition_optimal": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "feasible": 1924,
+            "timeout": 176
+          },
+          "timeout_count": 176,
+          "median_solver_wall_seconds": 2.7882845021085814,
+          "median_outer_wall_seconds": 2.7981435,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 539,
+            "mean": 3.9478533456845506,
+            "median": 0.03818622223025614,
+            "min": 0.0,
+            "max": 87.599976707782
+          },
+          "matches_certified_optimum": 1,
+          "timeout_count_in_certified_pairs": 30,
+          "planned_runs": 2100
+        }
+      },
+      "pairs_hld_vs_partition_optimal": {
+        "feasible_pairs": 2100,
+        "positive_po_denominator_pairs": 2100,
+        "relative_gain_over_partition_optimal_pct": {
+          "count": 2100,
+          "mean": 33.30761720601756,
+          "median": -0.006486752605854813,
+          "min": -36.697880261358456,
+          "max": 705.515564390065
+        },
+        "hld_better": 744,
+        "ties": 2,
+        "hld_worse": 1354
+      }
+    },
+    "10000": {
+      "complete": true,
+      "planned_unique_instances": 2100,
+      "observed_unique_instances": 2100,
+      "certified_highs_reference_instances": 40,
+      "solvers": {
+        "highs": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "optimal": 1225,
+            "timeout": 875
+          },
+          "timeout_count": 875,
+          "median_solver_wall_seconds": 38.428448263555765,
+          "median_outer_wall_seconds": 39.233666,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "matches_certified_optimum": 40,
+          "timeout_count_in_certified_pairs": 0,
+          "planned_runs": 2100
+        },
+        "hld": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "feasible": 1656,
+            "timeout": 444
+          },
+          "timeout_count": 444,
+          "median_solver_wall_seconds": 15.773148508509621,
+          "median_outer_wall_seconds": 15.8723025,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 40,
+            "mean": 39.6564111854459,
+            "median": 31.740547085178804,
+            "min": 0.0009274943140961313,
+            "max": 98.52166434633753
+          },
+          "matches_certified_optimum": 0,
+          "timeout_count_in_certified_pairs": 23,
+          "planned_runs": 2100
+        },
+        "partition_optimal": {
+          "completed_runs": 2100,
+          "feasible_incumbents": 2100,
+          "status_counts": {
+            "feasible": 1170,
+            "timeout": 930
+          },
+          "timeout_count": 930,
+          "median_solver_wall_seconds": 51.41921685147099,
+          "median_outer_wall_seconds": 51.522020499999996,
+          "paired_gap_to_certified_highs_pct": {
+            "count": 40,
+            "mean": 48.76621995149401,
+            "median": 75.02547559116307,
+            "min": 0.002259427959131467,
+            "max": 87.52612664850724
+          },
+          "matches_certified_optimum": 0,
+          "timeout_count_in_certified_pairs": 23,
+          "planned_runs": 2100
+        }
+      },
+      "pairs_hld_vs_partition_optimal": {
+        "feasible_pairs": 2100,
+        "positive_po_denominator_pairs": 2100,
+        "relative_gain_over_partition_optimal_pct": {
+          "count": 2100,
+          "mean": 54.65174535049761,
+          "median": 0.0027780838470335563,
+          "min": -98.58544805709754,
+          "max": 722.9486684114984
+        },
+        "hld_better": 1337,
+        "ties": 0,
+        "hld_worse": 763
+      }
+    },
+    "100000": {
+      "complete": false,
+      "planned_unique_instances": 2100,
+      "observed_unique_instances": 118,
+      "certified_highs_reference_instances": 0,
+      "solvers": {
+        "hld": {
+          "completed_runs": 118,
+          "feasible_incumbents": 118,
+          "status_counts": {
+            "timeout": 118
+          },
+          "timeout_count": 118,
+          "median_solver_wall_seconds": 66.43543244199827,
+          "median_outer_wall_seconds": 67.64707000000001,
+          "paired_gap_to_certified_highs_pct": null,
+          "matches_certified_optimum": 0,
+          "timeout_count_in_certified_pairs": 0,
+          "planned_runs": 2100
+        },
+        "partition_optimal": {
+          "completed_runs": 116,
+          "feasible_incumbents": 116,
+          "status_counts": {
+            "timeout": 116
+          },
+          "timeout_count": 116,
+          "median_solver_wall_seconds": 77.55995567108039,
+          "median_outer_wall_seconds": 78.7198175,
+          "paired_gap_to_certified_highs_pct": null,
+          "matches_certified_optimum": 0,
+          "timeout_count_in_certified_pairs": 0,
+          "planned_runs": 2100
+        }
+      },
+      "pairs_hld_vs_partition_optimal": {
+        "feasible_pairs": 116,
+        "positive_po_denominator_pairs": 114,
+        "relative_gain_over_partition_optimal_pct": {
+          "count": 114,
+          "mean": -42.139902933981034,
+          "median": -72.99879879870483,
+          "min": -88.97590588691772,
+          "max": 588.5502200351948
+        },
+        "hld_better": 13,
+        "ties": 0,
+        "hld_worse": 103
+      }
+    }
+  }
+}
