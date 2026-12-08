@@ -1,0 +1,205 @@
+{
+  "source": {
+    "data_doi": "https://doi.org/10.5281/zenodo.21107049",
+    "paper_doi": "https://doi.org/10.1111/itor.70276",
+    "archive_version": "v1.2",
+    "archive_sha256": "4863538aabd841629f580bd7737a4db830e105012b59e10d57e9461e00476647",
+    "archive_members": {
+      "hld": "knapsack-hld-dataset-v1.2/results/final_experiments_pinned_unpacked/results.csv",
+      "partition_optimal": "knapsack-hld-dataset-v1.2/results/final_experiments_pinned_unpacked/partition_optimal_refreshed.csv",
+      "highs": "knapsack-hld-dataset-v1.2/results/final_experiments_pinned_unpacked/highs_baseline_maxN10000.csv",
+      "pairs": "knapsack-hld-dataset-v1.2/results/final_experiments_pinned_unpacked/paired_profit_gaps.csv"
+    }
+  },
+  "protocol": {
+    "source_scope": "Published test-set runs in the pinned main benchmark",
+    "time_limit_s": 60,
+    "highs_note": "The archive supplies solver status and objective but no numerical MIP gap or dual bound. Every HiGHS comparison uses the positive incumbent, independent of status.",
+    "pairing": "Match each HLD run and baseline by instance_id. Include only pairs with positive profits on both sides. Compute 100 * (HLD profit - baseline profit) / baseline profit for each pair, then take the median. Cross-check all pairs against the published comparison file."
+  },
+  "by_size": [
+    {
+      "N": 1000,
+      "instances": 2100,
+      "hld": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 2100
+        },
+        "timeout_count": 0,
+        "timeout_pct": 0.0,
+        "without_positive_profit": 0,
+        "median_wall_time_s": 0.35538443750556326
+      },
+      "partition_optimal": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 1947,
+          "timeout": 153
+        },
+        "timeout_count": 153,
+        "timeout_pct": 7.285714285714286,
+        "without_positive_profit": 0,
+        "median_wall_time_s": 1.2282769164994534
+      },
+      "hld_vs_partition_optimal": {
+        "pairs": 2100,
+        "median_gain_pct": -0.007102439745002904,
+        "published_rounded_median_gain_pct": -0.0071024999999999994,
+        "hld_wins": 730,
+        "baseline_wins": 1368,
+        "ties": 2
+      },
+      "highs": {
+        "runs": 2100,
+        "status_counts": {
+          "optimal": 1806,
+          "timeout": 294
+        },
+        "timeout_count": 294,
+        "timeout_pct": 14.0,
+        "without_positive_profit": 2,
+        "median_wall_time_s": 1.1649952504994872
+      },
+      "hld_vs_highs": {
+        "pairs": 2098,
+        "median_gain_pct": -0.08816210240155667,
+        "published_rounded_median_gain_pct": -0.0881625,
+        "hld_wins": 47,
+        "baseline_wins": 1999,
+        "ties": 52
+      }
+    },
+    {
+      "N": 10000,
+      "instances": 2100,
+      "hld": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 1701,
+          "timeout": 399
+        },
+        "timeout_count": 399,
+        "timeout_pct": 19.0,
+        "without_positive_profit": 0,
+        "median_wall_time_s": 6.3757530210059485
+      },
+      "partition_optimal": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 1610,
+          "timeout": 490
+        },
+        "timeout_count": 490,
+        "timeout_pct": 23.333333333333332,
+        "without_positive_profit": 0,
+        "median_wall_time_s": 19.117476333000013
+      },
+      "hld_vs_partition_optimal": {
+        "pairs": 2100,
+        "median_gain_pct": 0.0005708812037093829,
+        "published_rounded_median_gain_pct": 0.000571,
+        "hld_wins": 1157,
+        "baseline_wins": 942,
+        "ties": 1
+      },
+      "highs": {
+        "runs": 2100,
+        "status_counts": {
+          "optimal": 1731,
+          "timeout": 369
+        },
+        "timeout_count": 369,
+        "timeout_pct": 17.571428571428573,
+        "without_positive_profit": 196,
+        "median_wall_time_s": 16.41457791700168
+      },
+      "hld_vs_highs": {
+        "pairs": 1904,
+        "median_gain_pct": -0.002993633216907248,
+        "published_rounded_median_gain_pct": -0.0029935,
+        "hld_wins": 595,
+        "baseline_wins": 1307,
+        "ties": 2
+      }
+    },
+    {
+      "N": 100000,
+      "instances": 2100,
+      "hld": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 396,
+          "timeout": 1704
+        },
+        "timeout_count": 1704,
+        "timeout_pct": 81.14285714285714,
+        "without_positive_profit": 0,
+        "median_wall_time_s": 61.99583220850036
+      },
+      "partition_optimal": {
+        "runs": 2100,
+        "status_counts": {
+          "feasible": 254,
+          "timeout": 1846
+        },
+        "timeout_count": 1846,
+        "timeout_pct": 87.9047619047619,
+        "without_positive_profit": 54,
+        "median_wall_time_s": 66.66337843800284
+      },
+      "hld_vs_partition_optimal": {
+        "pairs": 2046,
+        "median_gain_pct": 17.192325261361173,
+        "published_rounded_median_gain_pct": 17.1923255,
+        "hld_wins": 1172,
+        "baseline_wins": 874,
+        "ties": 0
+      },
+      "highs": null,
+      "hld_vs_highs": null
+    }
+  ],
+  "at_100000_by_correlation": [
+    {
+      "correlation": "inversely_strongly",
+      "instances": 525,
+      "pairs": 525,
+      "median_gain_pct": -76.23592096414205,
+      "published_rounded_median_gain_pct": -76.235921,
+      "hld_wins": 90,
+      "baseline_wins": 435,
+      "ties": 0
+    },
+    {
+      "correlation": "strongly",
+      "instances": 525,
+      "pairs": 505,
+      "median_gain_pct": -17.735321654016396,
+      "published_rounded_median_gain_pct": -17.735322,
+      "hld_wins": 197,
+      "baseline_wins": 308,
+      "ties": 0
+    },
+    {
+      "correlation": "uncorrelated",
+      "instances": 525,
+      "pairs": 515,
+      "median_gain_pct": 203.39601363689457,
+      "published_rounded_median_gain_pct": 203.396014,
+      "hld_wins": 501,
+      "baseline_wins": 14,
+      "ties": 0
+    },
+    {
+      "correlation": "weakly",
+      "instances": 525,
+      "pairs": 501,
+      "median_gain_pct": 60.10655822403236,
+      "published_rounded_median_gain_pct": 60.106558,
+      "hld_wins": 384,
+      "baseline_wins": 117,
+      "ties": 0
+    }
+  ]
+}

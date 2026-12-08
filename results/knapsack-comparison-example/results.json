@@ -1,0 +1,4225 @@
+{
+  "schema_version": 3,
+  "problem_type": "knapsack_01",
+  "simulation": "classical_statevector",
+  "instances": [
+    {
+      "id": "example",
+      "weights": [
+        4,
+        4,
+        3
+      ],
+      "values": [
+        15,
+        13,
+        5
+      ],
+      "capacity": 10,
+      "optimal_value": 28
+    },
+    {
+      "id": "synthetic-6",
+      "weights": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "values": [
+        6,
+        6,
+        8,
+        9,
+        11,
+        13
+      ],
+      "capacity": 12,
+      "optimal_value": 25
+    },
+    {
+      "id": "synthetic-10",
+      "weights": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        3,
+        5,
+        9
+      ],
+      "values": [
+        4,
+        7,
+        7,
+        11,
+        12,
+        13,
+        16,
+        6,
+        9,
+        18
+      ],
+      "capacity": 23,
+      "optimal_value": 48
+    }
+  ],
+  "runs": [
+    {
+      "id": "heuvel-p0",
+      "method": "heuvel",
+      "options": {
+        "depth": 0
+      }
+    },
+    {
+      "id": "heuvel-p1",
+      "method": "heuvel",
+      "options": {
+        "depth": 1
+      }
+    },
+    {
+      "id": "pra-p0",
+      "method": "bucher_pra",
+      "options": {
+        "depth": 0,
+        "qpe_ancillae": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "pra-p1",
+      "method": "bucher_pra",
+      "options": {
+        "depth": 1,
+        "qpe_ancillae": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "qce-mckp-p0",
+      "method": "bucher_qce",
+      "options": {
+        "encoding": "mckp",
+        "depth": 0,
+        "seed": 2026,
+        "penalty_policy": "original_profit_bound"
+      }
+    },
+    {
+      "id": "qce-mckp-p1",
+      "method": "bucher_qce",
+      "options": {
+        "encoding": "mckp",
+        "depth": 1,
+        "seed": 2026,
+        "penalty_policy": "original_profit_bound"
+      }
+    },
+    {
+      "id": "qce-mkp-p1",
+      "method": "bucher_qce",
+      "options": {
+        "encoding": "mkp_single_bin",
+        "depth": 1,
+        "seed": 2026,
+        "penalty_policy": "original_profit_bound"
+      }
+    },
+    {
+      "id": "mohseni-p0",
+      "method": "mohseni",
+      "options": {
+        "depth": 0
+      }
+    },
+    {
+      "id": "mohseni-p1",
+      "method": "mohseni",
+      "options": {
+        "depth": 1
+      }
+    },
+    {
+      "id": "christiansen-p0",
+      "method": "christiansen",
+      "options": {
+        "depth": 0
+      }
+    },
+    {
+      "id": "christiansen-p1",
+      "method": "christiansen",
+      "options": {
+        "depth": 1
+      }
+    },
+    {
+      "id": "pawlewicz",
+      "method": "pawlewicz",
+      "options": {}
+    },
+    {
+      "id": "krajniak",
+      "method": "krajniak",
+      "options": {
+        "k": 2,
+        "seed": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.8749999999999999,
+      "p_opt_per_attempt": 0.12499999999999999,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8749999999999999,
+      "p_opt_given_retained": 0.12499999999999999,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 10
+      },
+      "details": {
+        "target": 10,
+        "penalty": 15.015,
+        "binary_variables": 7,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.09817696386016905
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.8749999999999999,
+      "p_opt_per_attempt": 0.12499999999999999,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8749999999999999,
+      "p_opt_given_retained": 0.12499999999999999,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 10
+      },
+      "details": {
+        "target": 10,
+        "penalty": 5.005,
+        "binary_variables": 7,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.09817696386016905
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.875,
+      "p_opt_per_attempt": 0.125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.875,
+      "p_opt_given_retained": 0.125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 3
+      },
+      "details": {
+        "target": 10,
+        "penalty": 15.015,
+        "binary_variables": 5,
+        "slack_variables": 2
+      },
+      "worker_wall_seconds": 0.09817696386016905
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.875,
+      "p_opt_per_attempt": 0.125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.875,
+      "p_opt_given_retained": 0.125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 3
+      },
+      "details": {
+        "target": 10,
+        "penalty": 5.005,
+        "binary_variables": 5,
+        "slack_variables": 2
+      },
+      "worker_wall_seconds": 0.09817696386016905
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.875,
+      "p_opt_per_attempt": 0.125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.875,
+      "p_opt_given_retained": 0.125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 0,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 7,
+            "penalty": 0.3128125,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.875,
+            "p_opt_given_retained": 0.125,
+            "target_probability": 0.25
+          },
+          {
+            "target": 8,
+            "penalty": 0.5561111111111111,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.875,
+            "p_opt_given_retained": 0.125,
+            "target_probability": 0.25
+          },
+          {
+            "target": 9,
+            "penalty": 1.25125,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.875,
+            "p_opt_given_retained": 0.125,
+            "target_probability": 0.25
+          },
+          {
+            "target": 10,
+            "penalty": 5.005,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.875,
+            "p_opt_given_retained": 0.125,
+            "target_probability": 0.25
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.09817696386016905
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.7651948927963237,
+      "p_opt_per_attempt": 0.10804101243385118,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7651948927963237,
+      "p_opt_given_retained": 0.10804101243385118,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 10
+      },
+      "details": {
+        "target": 10,
+        "penalty": 15.015,
+        "binary_variables": 7,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.11055225087329745
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.7711434283464734,
+      "p_opt_per_attempt": 0.11034400086051599,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7711434283464734,
+      "p_opt_given_retained": 0.11034400086051599,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 10
+      },
+      "details": {
+        "target": 10,
+        "penalty": 5.005,
+        "binary_variables": 7,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.11055225087329745
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.832083886766811,
+      "p_opt_per_attempt": 0.1607304722438036,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.832083886766811,
+      "p_opt_given_retained": 0.1607304722438036,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 3
+      },
+      "details": {
+        "target": 10,
+        "penalty": 15.015,
+        "binary_variables": 5,
+        "slack_variables": 2
+      },
+      "worker_wall_seconds": 0.11055225087329745
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.8575204468406983,
+      "p_opt_per_attempt": 0.16341216886211696,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8575204468406983,
+      "p_opt_given_retained": 0.16341216886211696,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 3
+      },
+      "details": {
+        "target": 10,
+        "penalty": 5.005,
+        "binary_variables": 5,
+        "slack_variables": 2
+      },
+      "worker_wall_seconds": 0.11055225087329745
+    },
+    {
+      "instance_id": "example",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.971131530407821,
+      "p_opt_per_attempt": 0.12337147806579873,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.971131530407821,
+      "p_opt_given_retained": 0.12337147806579873,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 1,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 7,
+            "penalty": 0.3128125,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.9828058172513643,
+            "p_opt_given_retained": 0.07932673757560445,
+            "target_probability": 0.25
+          },
+          {
+            "target": 8,
+            "penalty": 0.5561111111111111,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.9763272239287718,
+            "p_opt_given_retained": 0.11706359382141522,
+            "target_probability": 0.25
+          },
+          {
+            "target": 9,
+            "penalty": 1.25125,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.9667801337162591,
+            "p_opt_given_retained": 0.14732850117900084,
+            "target_probability": 0.25
+          },
+          {
+            "target": 10,
+            "penalty": 5.005,
+            "binary_variables": 3,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.9586129467348886,
+            "p_opt_given_retained": 0.14976707968717443,
+            "target_probability": 0.25
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.11055225087329745
+    },
+    {
+      "instance_id": "example",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.8749999999999999,
+      "p_opt_per_attempt": 0.12499999999999997,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8749999999999999,
+      "p_opt_given_retained": 0.12499999999999997,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.10714285714285714,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.6271789858583361
+    },
+    {
+      "instance_id": "example",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.8749999999999999,
+      "p_opt_per_attempt": 0.12499999999999997,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8749999999999999,
+      "p_opt_given_retained": 0.12499999999999997,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.10714285714285714,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.6271789858583361
+    },
+    {
+      "instance_id": "example",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.9706573406950219,
+      "p_opt_per_attempt": 0.7680840382852234,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.9706573406950219,
+      "p_opt_given_retained": 0.7680840382852234,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 9,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [
+          2.3658055493585013
+        ],
+        "gammas": [
+          3.3930659122760685
+        ],
+        "phase_scale": 0.10714285714285714,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 9
+          }
+        ],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.6228675488382578
+    },
+    {
+      "instance_id": "example",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.9353396450570075,
+      "p_opt_per_attempt": 0.735387969472096,
+      "p_retained": 0.9590932004983398,
+      "p_feasible_given_retained": 0.9752333189006136,
+      "p_opt_given_retained": 0.7667533969482759,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 9,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [
+          2.3658055493585013
+        ],
+        "gammas": [
+          3.3930659122760685
+        ],
+        "phase_scale": 0.10714285714285714,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 9
+          }
+        ],
+        "p_retained_by_layer": [
+          0.9590932004983398
+        ]
+      },
+      "worker_wall_seconds": 0.6228675488382578
+    },
+    {
+      "instance_id": "example",
+      "run_id": "qce-mckp-p0",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 0,
+      "seed": 2026,
+      "optimal_value": 28,
+      "p_feasible": 0.875,
+      "p_opt_per_attempt": 0.125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.875,
+      "p_opt_given_retained": 0.125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 0,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 34.0,
+        "eta": 34.0,
+        "gammas": [],
+        "betas": []
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 6,
+        "sector_states": 8,
+        "optimal_states": 1,
+        "optimizations": []
+      },
+      "worker_wall_seconds": 0.44948563212528825
+    },
+    {
+      "instance_id": "example",
+      "run_id": "qce-mckp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 28,
+      "p_feasible": 0.9613887334622665,
+      "p_opt_per_attempt": 0.08804471619408936,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.9613887334622665,
+      "p_opt_given_retained": 0.08804471619408936,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 13,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 34.0,
+        "eta": 34.0,
+        "gammas": [
+          0.03441907808745712
+        ],
+        "betas": [
+          1.1405061052899985
+        ]
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 6,
+        "sector_states": 8,
+        "optimal_states": 1,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 13,
+            "gradient_evaluations": 13,
+            "iterations": 11,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.468638715101406
+    },
+    {
+      "instance_id": "example",
+      "run_id": "qce-mkp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mkp_single_bin",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 28,
+      "p_feasible": 0.9613887334622663,
+      "p_opt_per_attempt": 0.0880447161940894,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.9613887334622663,
+      "p_opt_given_retained": 0.0880447161940894,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 13,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mkp_single_bin",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 34.0,
+        "eta": 34.0,
+        "gammas": [
+          0.0344190780874571
+        ],
+        "betas": [
+          1.1405061052899983
+        ]
+      },
+      "details": {
+        "encoding": "one_bin_assignment_lp",
+        "binary_variables": 3,
+        "sector_states": 8,
+        "optimal_states": 1,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 13,
+            "gradient_evaluations": 13,
+            "iterations": 11,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.43079964513890445
+    },
+    {
+      "instance_id": "example",
+      "run_id": "mohseni-p0",
+      "method": "mohseni",
+      "variant": "product_warm_start",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.09090938293820705,
+      "p_opt_per_attempt": 0.09090906170617934,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.09090938293820705,
+      "p_opt_given_retained": 0.09090906170617934,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "product_warm_start",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 0,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": null,
+        "angles_beta_gamma": []
+      },
+      "details": {
+        "grid_evaluations": 0,
+        "feasible_reward": 2.545459994843497,
+        "conditional_ratio": 0.9999989285145382,
+        "exact_optimum": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110"
+        },
+        "warm_start_marginals": [
+          0.9999999942222515,
+          0.999999684545719,
+          0.9090909090909091
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.13152604806236923
+    },
+    {
+      "instance_id": "example",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_neg1",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.6312388981961743,
+      "p_opt_per_attempt": 0.6312370969191651,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.6312388981961743,
+      "p_opt_given_retained": 0.6312370969191651,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_neg1",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": -1,
+        "angles_beta_gamma": [
+          [
+            2.3753505429581363,
+            2.8350958093371306
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 17.674670023774794,
+        "conditional_ratio": 0.9999989179035669,
+        "exact_optimum": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110"
+        },
+        "warm_start_marginals": [
+          0.9999999942222515,
+          0.999999684545719,
+          0.9090909090909091
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.20386560796760023
+    },
+    {
+      "instance_id": "example",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_0",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": 0.6312388977922103,
+      "p_opt_per_attempt": 0.6312370783728741,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.6312388977922103,
+      "p_opt_given_retained": 0.6312370783728741,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_0",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": 0,
+        "angles_beta_gamma": [
+          [
+            2.3753505429581363,
+            2.8350958093371306
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 17.674668737337953,
+        "conditional_ratio": 0.999998845759392,
+        "exact_optimum": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 28,
+          "weight": 8,
+          "bits": "110"
+        },
+        "warm_start_marginals": [
+          0.9999999942222515,
+          0.999999684545719,
+          0.9090909090909091
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.20386560796760023
+    },
+    {
+      "instance_id": "example",
+      "run_id": "christiansen-p0",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": 7,
+      "optimal_value": 28,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.5625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.5625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 0,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": []
+      },
+      "details": {
+        "support_size": 7,
+        "greedy_value": 28,
+        "traversal_order_zero_based": [
+          0,
+          1,
+          2
+        ],
+        "expected_value": 21.546875,
+        "approximation_ratio": 0.76953125,
+        "p_beat_greedy": 0.0,
+        "grid_evaluations": 0,
+        "optimizer_evaluations": 0
+      },
+      "worker_wall_seconds": 0.5694594229571521
+    },
+    {
+      "instance_id": "example",
+      "run_id": "christiansen-p1",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": 7,
+      "optimal_value": 28,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.7337946731215497,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.7337946731215497,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 712,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 1,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": [
+          [
+            2.4039095353705613,
+            5.199923808346802
+          ]
+        ]
+      },
+      "details": {
+        "support_size": 7,
+        "greedy_value": 28,
+        "traversal_order_zero_based": [
+          0,
+          1,
+          2
+        ],
+        "expected_value": 24.824934134114876,
+        "approximation_ratio": 0.8866047905041027,
+        "p_beat_greedy": 0.0,
+        "grid_evaluations": 576,
+        "optimizer_evaluations": 136
+      },
+      "worker_wall_seconds": 0.5816652050707489
+    },
+    {
+      "instance_id": "example",
+      "run_id": "pawlewicz",
+      "method": "pawlewicz",
+      "variant": "mckp_exact",
+      "solver_type": "classical",
+      "encoding": "mckp",
+      "depth": null,
+      "seed": null,
+      "optimal_value": 28,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 28,
+      "total_weight": 8,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.0001705519389361143,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "mckp"
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 8,
+        "native_value": 28,
+        "w_max": 4,
+        "retained_changes": 3,
+        "peak_states": 6,
+        "original_selection": [
+          1,
+          1,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.06832863693125546
+    },
+    {
+      "instance_id": "example",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "highs",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 28,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 28,
+      "total_weight": 8,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.01712391502223909,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "mip_rel_gap": 0
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 8,
+        "native_value": 28,
+        "original_selection": [
+          1,
+          1,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.3676564709749073
+    },
+    {
+      "instance_id": "example",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "hld",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 28,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 28,
+      "total_weight": 8,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.0013406099751591682,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "k": 2,
+        "alpha": 0.9,
+        "n_iter": 20
+      },
+      "details": {
+        "native_status": "feasible",
+        "native_weight": 8,
+        "native_value": 28,
+        "batch_capacities": [
+          9,
+          1
+        ],
+        "original_selection": [
+          1,
+          1,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.3676564709749073
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 12
+      },
+      "details": {
+        "target": 12,
+        "penalty": 13.013,
+        "binary_variables": 10,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.13832163298502564
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 12
+      },
+      "details": {
+        "target": 12,
+        "penalty": 11.011,
+        "binary_variables": 10,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.13832163298502564
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.43749999999999994,
+      "p_opt_per_attempt": 0.031249999999999997,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.43749999999999994,
+      "p_opt_given_retained": 0.031249999999999997,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 6
+      },
+      "details": {
+        "target": 12,
+        "penalty": 13.013,
+        "binary_variables": 9,
+        "slack_variables": 3
+      },
+      "worker_wall_seconds": 0.13832163298502564
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.43749999999999994,
+      "p_opt_per_attempt": 0.031249999999999997,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.43749999999999994,
+      "p_opt_given_retained": 0.031249999999999997,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 6
+      },
+      "details": {
+        "target": 12,
+        "penalty": 11.011,
+        "binary_variables": 9,
+        "slack_variables": 3
+      },
+      "worker_wall_seconds": 0.13832163298502564
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 0,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 6,
+            "penalty": 0.26557142857142857,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 7,
+            "penalty": 0.34409375,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 8,
+            "penalty": 0.44942857142857146,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 9,
+            "penalty": 0.6881875,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 10,
+            "penalty": 1.2234444444444443,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 11,
+            "penalty": 2.75275,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 12,
+            "penalty": 11.011,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4375,
+            "p_opt_given_retained": 0.03125,
+            "target_probability": 0.14285714285714285
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.13832163298502564
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.24290184930044473,
+      "p_opt_per_attempt": 0.011048904436405148,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.24290184930044473,
+      "p_opt_given_retained": 0.011048904436405148,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 12
+      },
+      "details": {
+        "target": 12,
+        "penalty": 13.013,
+        "binary_variables": 10,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.13791186991147697
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.2436485863324229,
+      "p_opt_per_attempt": 0.011067918931426075,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.2436485863324229,
+      "p_opt_given_retained": 0.011067918931426075,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 12
+      },
+      "details": {
+        "target": 12,
+        "penalty": 11.011,
+        "binary_variables": 10,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.13791186991147697
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.42751381146744294,
+      "p_opt_per_attempt": 0.018629404201503583,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.42751381146744294,
+      "p_opt_given_retained": 0.018629404201503583,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 6
+      },
+      "details": {
+        "target": 12,
+        "penalty": 13.013,
+        "binary_variables": 9,
+        "slack_variables": 3
+      },
+      "worker_wall_seconds": 0.13791186991147697
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4285712262052064,
+      "p_opt_per_attempt": 0.018658130699776034,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4285712262052064,
+      "p_opt_given_retained": 0.018658130699776034,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 6
+      },
+      "details": {
+        "target": 12,
+        "penalty": 11.011,
+        "binary_variables": 9,
+        "slack_variables": 3
+      },
+      "worker_wall_seconds": 0.13791186991147697
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.5103796241255331,
+      "p_opt_per_attempt": 0.012249864580042121,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.5103796241255331,
+      "p_opt_given_retained": 0.012249864580042121,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 1,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 6,
+            "penalty": 0.26557142857142857,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4823892370571131,
+            "p_opt_given_retained": 0.011058814434871698,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 7,
+            "penalty": 0.34409375,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.49879913962379413,
+            "p_opt_given_retained": 0.010128902942641618,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 8,
+            "penalty": 0.44942857142857146,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.521593347273576,
+            "p_opt_given_retained": 0.008667848753807134,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 9,
+            "penalty": 0.6881875,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.5274535895547736,
+            "p_opt_given_retained": 0.008240711777099912,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 10,
+            "penalty": 1.2234444444444443,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.5265530970399289,
+            "p_opt_given_retained": 0.009578414976281958,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 11,
+            "penalty": 2.75275,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.5174471124892699,
+            "p_opt_given_retained": 0.015111104452230933,
+            "target_probability": 0.14285714285714285
+          },
+          {
+            "target": 12,
+            "penalty": 11.011,
+            "binary_variables": 6,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.498421845840276,
+            "p_opt_given_retained": 0.022963254723361595,
+            "target_probability": 0.14285714285714285
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.13791186991147697
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.24,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.7796273238491267
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.24,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.7796273238491267
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.7534213615881702,
+      "p_opt_per_attempt": 0.10024758449492013,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7534213615881702,
+      "p_opt_given_retained": 0.10024758449492013,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 8,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [
+          0.2530977051006522
+        ],
+        "gammas": [
+          0.3729044566711257
+        ],
+        "phase_scale": 0.24,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 8
+          }
+        ],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.7430066149681807
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.6574981786839403,
+      "p_opt_per_attempt": 0.06954255354577767,
+      "p_retained": 0.8757497909803679,
+      "p_feasible_given_retained": 0.7507831408648088,
+      "p_opt_given_retained": 0.07940915802894738,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 8,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [
+          0.2530977051006522
+        ],
+        "gammas": [
+          0.3729044566711257
+        ],
+        "phase_scale": 0.24,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 8
+          }
+        ],
+        "p_retained_by_layer": [
+          0.8757497909803679
+        ]
+      },
+      "worker_wall_seconds": 0.7430066149681807
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "qce-mckp-p0",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 0,
+      "seed": 2026,
+      "optimal_value": 25,
+      "p_feasible": 0.4375,
+      "p_opt_per_attempt": 0.03125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4375,
+      "p_opt_given_retained": 0.03125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 0,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 54.0,
+        "eta": 54.0,
+        "gammas": [],
+        "betas": []
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 12,
+        "sector_states": 64,
+        "optimal_states": 2,
+        "optimizations": []
+      },
+      "worker_wall_seconds": 0.4432261339388788
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "qce-mckp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 25,
+      "p_feasible": 0.7060045629947682,
+      "p_opt_per_attempt": 0.0776408177106627,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7060045629947682,
+      "p_opt_given_retained": 0.0776408177106627,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 18,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 54.0,
+        "eta": 54.0,
+        "gammas": [
+          -0.037744174534288515
+        ],
+        "betas": [
+          0.23007491653453113
+        ]
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 12,
+        "sector_states": 64,
+        "optimal_states": 2,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 18,
+            "gradient_evaluations": 18,
+            "iterations": 10,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.43071075598709285
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "qce-mkp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mkp_single_bin",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 25,
+      "p_feasible": 0.7060045629947681,
+      "p_opt_per_attempt": 0.07764081771066267,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7060045629947681,
+      "p_opt_given_retained": 0.07764081771066267,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 18,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mkp_single_bin",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 54.0,
+        "eta": 54.0,
+        "gammas": [
+          -0.0377441745342885
+        ],
+        "betas": [
+          0.2300749165345312
+        ]
+      },
+      "details": {
+        "encoding": "one_bin_assignment_lp",
+        "binary_variables": 6,
+        "sector_states": 64,
+        "optimal_states": 2,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 18,
+            "gradient_evaluations": 18,
+            "iterations": 10,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.4871659248601645
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "mohseni-p0",
+      "method": "mohseni",
+      "variant": "product_warm_start",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.39932635875969064,
+      "p_opt_per_attempt": 0.06609426773592803,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39932635875969064,
+      "p_opt_given_retained": 0.06609426773592803,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "product_warm_start",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 0,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": null,
+        "angles_beta_gamma": []
+      },
+      "details": {
+        "grid_evaluations": 0,
+        "feasible_reward": 7.516486302011057,
+        "conditional_ratio": 0.7529166194144854,
+        "exact_optimum": {
+          "value": 25,
+          "weight": 12,
+          "bits": "101010",
+          "num_optima": 2
+        },
+        "lazy_greedy": {
+          "value": 20,
+          "weight": 9,
+          "bits": "111000"
+        },
+        "warm_start_marginals": [
+          0.9998662913406773,
+          0.7149837444096473,
+          0.7149837444096473,
+          0.3361973821935735,
+          0.3980444933967008,
+          0.4444444444444444
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.10386778111569583
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_neg1",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.7575660631842182,
+      "p_opt_per_attempt": 0.6488094741112201,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7575660631842182,
+      "p_opt_given_retained": 0.6488094741112201,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_neg1",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": -1,
+        "angles_beta_gamma": [
+          [
+            1.1493631659474854,
+            2.3753505429581363
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 18.183318032505504,
+        "conditional_ratio": 0.9600914780198567,
+        "exact_optimum": {
+          "value": 25,
+          "weight": 12,
+          "bits": "101010",
+          "num_optima": 2
+        },
+        "lazy_greedy": {
+          "value": 20,
+          "weight": 9,
+          "bits": "111000"
+        },
+        "warm_start_marginals": [
+          0.9998662913406773,
+          0.7149837444096473,
+          0.7149837444096473,
+          0.3361973821935735,
+          0.3980444933967008,
+          0.4444444444444444
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.1992410901002586
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_0",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": 0.7512727429787068,
+      "p_opt_per_attempt": 0.5891033802947261,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.7512727429787068,
+      "p_opt_given_retained": 0.5891033802947261,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_0",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": 0,
+        "angles_beta_gamma": [
+          [
+            0.45974526637899416,
+            0.7662421106316569
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 17.643855321054787,
+        "conditional_ratio": 0.9394114446957841,
+        "exact_optimum": {
+          "value": 25,
+          "weight": 12,
+          "bits": "101010",
+          "num_optima": 2
+        },
+        "lazy_greedy": {
+          "value": 20,
+          "weight": 9,
+          "bits": "111000"
+        },
+        "warm_start_marginals": [
+          0.9998662913406773,
+          0.7149837444096473,
+          0.7149837444096473,
+          0.3361973821935735,
+          0.3980444933967008,
+          0.4444444444444444
+        ],
+        "ring_edges_zero_based": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.1992410901002586
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "christiansen-p0",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": 7,
+      "optimal_value": 25,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.0703125,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.0703125,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 0,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": []
+      },
+      "details": {
+        "support_size": 28,
+        "greedy_value": 20,
+        "traversal_order_zero_based": [
+          0,
+          1,
+          2,
+          5,
+          4,
+          3
+        ],
+        "expected_value": 17.90869140625,
+        "approximation_ratio": 0.71634765625,
+        "p_beat_greedy": 0.190673828125,
+        "grid_evaluations": 0,
+        "optimizer_evaluations": 0
+      },
+      "worker_wall_seconds": 0.48887085705064237
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "christiansen-p1",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": 7,
+      "optimal_value": 25,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.2628833055496216,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.2628833055496216,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 600,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 1,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": [
+          [
+            3.141592653589793,
+            3.141592653589793
+          ]
+        ]
+      },
+      "details": {
+        "support_size": 28,
+        "greedy_value": 20,
+        "traversal_order_zero_based": [
+          0,
+          1,
+          2,
+          5,
+          4,
+          3
+        ],
+        "expected_value": 21.52792529016733,
+        "approximation_ratio": 0.8611170116066933,
+        "p_beat_greedy": 0.7092415578663349,
+        "grid_evaluations": 576,
+        "optimizer_evaluations": 24
+      },
+      "worker_wall_seconds": 0.4114995081909001
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "pawlewicz",
+      "method": "pawlewicz",
+      "variant": "mckp_exact",
+      "solver_type": "classical",
+      "encoding": "mckp",
+      "depth": null,
+      "seed": null,
+      "optimal_value": 25,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 25,
+      "total_weight": 12,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.00019925390370190144,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "mckp"
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 12,
+        "native_value": 25,
+        "w_max": 7,
+        "retained_changes": 6,
+        "peak_states": 26,
+        "original_selection": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.054444590117782354
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "highs",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 25,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 25,
+      "total_weight": 12,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.008287743898108602,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "mip_rel_gap": 0
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 12,
+        "native_value": 25,
+        "original_selection": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.27897575101815164
+    },
+    {
+      "instance_id": "synthetic-6",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "hld",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 25,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 20,
+      "total_weight": 9,
+      "is_feasible": true,
+      "is_optimal": false,
+      "gap_pct": 20.0,
+      "solve_seconds": 0.0011309380643069744,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "k": 2,
+        "alpha": 0.9,
+        "n_iter": 20
+      },
+      "details": {
+        "native_status": "feasible",
+        "native_weight": 9,
+        "native_value": 20,
+        "batch_capacities": [
+          11,
+          1
+        ],
+        "original_selection": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.27897575101815164
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453124999999994,
+      "p_opt_per_attempt": 0.0009765624999999999,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453124999999994,
+      "p_opt_given_retained": 0.0009765624999999999,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 23
+      },
+      "details": {
+        "target": 23,
+        "penalty": 18.018,
+        "binary_variables": 15,
+        "slack_variables": 5
+      },
+      "worker_wall_seconds": 0.17264931299723685
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453124999999994,
+      "p_opt_per_attempt": 0.0009765624999999999,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453124999999994,
+      "p_opt_given_retained": 0.0009765624999999999,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 23
+      },
+      "details": {
+        "target": 23,
+        "penalty": 13.013,
+        "binary_variables": 15,
+        "slack_variables": 5
+      },
+      "worker_wall_seconds": 0.17264931299723685
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 8
+      },
+      "details": {
+        "target": 23,
+        "penalty": 18.018,
+        "binary_variables": 14,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.17264931299723685
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 0,
+        "slack_max": 8
+      },
+      "details": {
+        "target": 23,
+        "penalty": 13.013,
+        "binary_variables": 14,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.17264931299723685
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p0",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 0,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 15,
+            "penalty": 0.22244444444444444,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 16,
+            "penalty": 0.27110416666666665,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 17,
+            "penalty": 0.3226363636363636,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 18,
+            "penalty": 0.40665625,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 19,
+            "penalty": 0.5311428571428571,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 20,
+            "penalty": 0.8133125,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 21,
+            "penalty": 1.4458888888888888,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 22,
+            "penalty": 3.25325,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 23,
+            "penalty": 13.013,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.39453125,
+            "p_opt_given_retained": 0.0009765625,
+            "target_probability": 0.1111111111111111
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.17264931299723685
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.12708461326784148,
+      "p_opt_per_attempt": 0.0001621218460526108,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.12708461326784148,
+      "p_opt_given_retained": 0.0001621218460526108,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 23
+      },
+      "details": {
+        "target": 23,
+        "penalty": 18.018,
+        "binary_variables": 15,
+        "slack_variables": 5
+      },
+      "worker_wall_seconds": 0.16264133993536234
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "full_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.12759843571329105,
+      "p_opt_per_attempt": 0.00016251466235705584,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.12759843571329105,
+      "p_opt_given_retained": 0.00016251466235705584,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "full_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 23
+      },
+      "details": {
+        "target": 23,
+        "penalty": 13.013,
+        "binary_variables": 15,
+        "slack_variables": 5
+      },
+      "worker_wall_seconds": 0.16264133993536234
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vmax",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.3642536998205057,
+      "p_opt_per_attempt": 0.0002481171838752042,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.3642536998205057,
+      "p_opt_given_retained": 0.0002481171838752042,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vmax",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 8
+      },
+      "details": {
+        "target": 23,
+        "penalty": 18.018,
+        "binary_variables": 14,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.16264133993536234
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "reduced_vs",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.3654494094903068,
+      "p_opt_per_attempt": 0.00024627872581888975,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.3654494094903068,
+      "p_opt_given_retained": 0.00024627872581888975,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "reduced_vs",
+      "parameters": {
+        "depth": 1,
+        "slack_max": 8
+      },
+      "details": {
+        "target": 23,
+        "penalty": 13.013,
+        "binary_variables": 14,
+        "slack_variables": 4
+      },
+      "worker_wall_seconds": 0.16264133993536234
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "heuvel-p1",
+      "method": "heuvel",
+      "variant": "slackless_uniform",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.4325571340072336,
+      "p_opt_per_attempt": 0.00010413780873841594,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.4325571340072336,
+      "p_opt_given_retained": 0.00010413780873841594,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "slackless_uniform",
+      "parameters": {
+        "depth": 1,
+        "target_policy": "uniform",
+        "slackless_target": null
+      },
+      "details": {
+        "targets": [
+          {
+            "target": 15,
+            "penalty": 0.22244444444444444,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.3805723893953552,
+            "p_opt_given_retained": 0.00020316536270163077,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 16,
+            "penalty": 0.27110416666666665,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.3917206074998055,
+            "p_opt_given_retained": 0.00019842600374429497,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 17,
+            "penalty": 0.3226363636363636,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4136211386965709,
+            "p_opt_given_retained": 0.0001676055783778083,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 18,
+            "penalty": 0.40665625,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.42977724527762984,
+            "p_opt_given_retained": 0.000139561022031243,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 19,
+            "penalty": 0.5311428571428571,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.444793470789911,
+            "p_opt_given_retained": 0.00010130012603918539,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 20,
+            "penalty": 0.8133125,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.45367884235462314,
+            "p_opt_given_retained": 7.057865726785344e-05,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 21,
+            "penalty": 1.4458888888888888,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.46124016674180046,
+            "p_opt_given_retained": 3.1633324139747615e-05,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 22,
+            "penalty": 3.25325,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.4607984526458405,
+            "p_opt_given_retained": 1.3156122995449057e-05,
+            "target_probability": 0.1111111111111111
+          },
+          {
+            "target": 23,
+            "penalty": 13.013,
+            "binary_variables": 10,
+            "slack_variables": 0,
+            "p_feasible_given_retained": 0.45681189266356637,
+            "p_opt_given_retained": 1.1814081348530933e-05,
+            "target_probability": 0.1111111111111111
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.16264133993536234
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.20833333333333334,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.8122429691720754
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "pra-p0",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 0,
+        "optimizer": null,
+        "maxiter_per_stage": null,
+        "training_depths": [],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [],
+        "gammas": [],
+        "phase_scale": 0.20833333333333334,
+        "optimizations": [],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.8122429691720754
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_exact",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.6614898519124152,
+      "p_opt_per_attempt": 0.002401696473375277,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.6614898519124152,
+      "p_opt_given_retained": 0.002401696473375277,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 8,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": null,
+        "qpe_subdivision": null,
+        "shift": null
+      },
+      "details": {
+        "betas": [
+          0.16968387714283656
+        ],
+        "gammas": [
+          0.20426916301572154
+        ],
+        "phase_scale": 0.20833333333333334,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 8
+          }
+        ],
+        "p_retained_by_layer": []
+      },
+      "worker_wall_seconds": 0.6295846931170672
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "pra-p1",
+      "method": "bucher_pra",
+      "variant": "if_qpe_m4",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.5641758889578059,
+      "p_opt_per_attempt": 0.001526102980806862,
+      "p_retained": 0.8736267948321796,
+      "p_feasible_given_retained": 0.6457859263190089,
+      "p_opt_given_retained": 0.0017468591735444888,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 8,
+      "training_group": "shared_exact_fit",
+      "parameters": {
+        "depth": 1,
+        "optimizer": "native_lbfgs",
+        "maxiter_per_stage": 100,
+        "training_depths": [
+          1
+        ],
+        "qpe_ancillae": 4,
+        "qpe_subdivision": 4,
+        "shift": 0.6
+      },
+      "details": {
+        "betas": [
+          0.16968387714283656
+        ],
+        "gammas": [
+          0.20426916301572154
+        ],
+        "phase_scale": 0.20833333333333334,
+        "optimizations": [
+          {
+            "depth": 1,
+            "status": "Success",
+            "iterations": 5,
+            "objective_evaluations": 8
+          }
+        ],
+        "p_retained_by_layer": [
+          0.8736267948321796
+        ]
+      },
+      "worker_wall_seconds": 0.6295846931170672
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "qce-mckp-p0",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 0,
+      "seed": 2026,
+      "optimal_value": 48,
+      "p_feasible": 0.39453125,
+      "p_opt_per_attempt": 0.0009765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.39453125,
+      "p_opt_given_retained": 0.0009765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 0,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 104.0,
+        "eta": 104.0,
+        "gammas": [],
+        "betas": []
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 20,
+        "sector_states": 1024,
+        "optimal_states": 1,
+        "optimizations": []
+      },
+      "worker_wall_seconds": 0.4250717288814485
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "qce-mckp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mckp",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 48,
+      "p_feasible": 0.9476590375935969,
+      "p_opt_per_attempt": 7.958616401929972e-05,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.9476590375935969,
+      "p_opt_given_retained": 7.958616401929972e-05,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 28,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mckp",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 104.0,
+        "eta": 104.0,
+        "gammas": [
+          -0.18181881218321153
+        ],
+        "betas": [
+          -4.095805309411205
+        ]
+      },
+      "details": {
+        "encoding": "take_or_skip_one_hot_lp",
+        "binary_variables": 20,
+        "sector_states": 1024,
+        "optimal_states": 1,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 28,
+            "gradient_evaluations": 28,
+            "iterations": 18,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.4761401819996536
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "qce-mkp-p1",
+      "method": "bucher_qce",
+      "variant": "if_xy",
+      "solver_type": "quantum_simulation",
+      "encoding": "mkp_single_bin",
+      "depth": 1,
+      "seed": 2026,
+      "optimal_value": 48,
+      "p_feasible": 0.9476590375935963,
+      "p_opt_per_attempt": 7.958616401934267e-05,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.9476590375935963,
+      "p_opt_given_retained": 7.958616401934267e-05,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 28,
+      "training_group": "if_xy",
+      "parameters": {
+        "encoding": "mkp_single_bin",
+        "depth": 1,
+        "seed": 2026,
+        "maxiter": 100,
+        "penalty_policy": "original_profit_bound",
+        "rho": 104.0,
+        "eta": 104.0,
+        "gammas": [
+          -0.18181881218321305
+        ],
+        "betas": [
+          -4.095805309411242
+        ]
+      },
+      "details": {
+        "encoding": "one_bin_assignment_lp",
+        "binary_variables": 10,
+        "sector_states": 1024,
+        "optimal_states": 1,
+        "optimizations": [
+          {
+            "depth": 1,
+            "objective_evaluations": 28,
+            "gradient_evaluations": 28,
+            "iterations": 18,
+            "status": 0,
+            "success": true
+          }
+        ]
+      },
+      "worker_wall_seconds": 0.4613658539019525
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "mohseni-p0",
+      "method": "mohseni",
+      "variant": "product_warm_start",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.5931508082097025,
+      "p_opt_per_attempt": 0.015451036421750941,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.5931508082097025,
+      "p_opt_given_retained": 0.015451036421750941,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "product_warm_start",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 0,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": null,
+        "angles_beta_gamma": []
+      },
+      "details": {
+        "grid_evaluations": 0,
+        "feasible_reward": 20.067664239965627,
+        "conditional_ratio": 0.7048398696353299,
+        "exact_optimum": {
+          "value": 48,
+          "weight": 23,
+          "bits": "0101100001",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 34,
+          "weight": 16,
+          "bits": "1101100000"
+        },
+        "warm_start_marginals": [
+          0.44230769230769235,
+          0.9194475927431944,
+          0.09693082171034383,
+          0.7970889197600591,
+          0.44230769230769235,
+          0.2018681968752321,
+          0.44230769230769235,
+          0.44230769230769235,
+          0.13802378952574326,
+          0.44230769230769235
+        ],
+        "ring_edges_zero_based": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "worker_wall_seconds": 0.12619444099254906
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_neg1",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.8829902702927156,
+      "p_opt_per_attempt": 1.619425007652332e-05,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8829902702927156,
+      "p_opt_given_retained": 1.619425007652332e-05,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_neg1",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": -1,
+        "angles_beta_gamma": [
+          [
+            2.7584715982739647,
+            0.45974526637899416
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 27.73876344021426,
+        "conditional_ratio": 0.6544702976318075,
+        "exact_optimum": {
+          "value": 48,
+          "weight": 23,
+          "bits": "0101100001",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 34,
+          "weight": 16,
+          "bits": "1101100000"
+        },
+        "warm_start_marginals": [
+          0.44230769230769235,
+          0.9194475927431944,
+          0.09693082171034383,
+          0.7970889197600591,
+          0.44230769230769235,
+          0.2018681968752321,
+          0.44230769230769235,
+          0.44230769230769235,
+          0.13802378952574326,
+          0.44230769230769235
+        ],
+        "ring_edges_zero_based": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "worker_wall_seconds": 1.0315226099919528
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "mohseni-p1",
+      "method": "mohseni",
+      "variant": "copula_theta_0",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": 0.8464518008026616,
+      "p_opt_per_attempt": 2.4096363884562255e-06,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 0.8464518008026616,
+      "p_opt_given_retained": 2.4096363884562255e-06,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 1681,
+      "training_group": "copula_theta_0",
+      "parameters": {
+        "encoding": "knapsack_01",
+        "depth": 1,
+        "grid": 41,
+        "steepness": 8.0,
+        "theta": 0,
+        "angles_beta_gamma": [
+          [
+            1.9156052765791423,
+            2.6818473872107993
+          ]
+        ]
+      },
+      "details": {
+        "grid_evaluations": 1681,
+        "feasible_reward": 27.52503977939634,
+        "conditional_ratio": 0.6774612898143185,
+        "exact_optimum": {
+          "value": 48,
+          "weight": 23,
+          "bits": "0101100001",
+          "num_optima": 1
+        },
+        "lazy_greedy": {
+          "value": 34,
+          "weight": 16,
+          "bits": "1101100000"
+        },
+        "warm_start_marginals": [
+          0.44230769230769235,
+          0.9194475927431944,
+          0.09693082171034383,
+          0.7970889197600591,
+          0.44230769230769235,
+          0.2018681968752321,
+          0.44230769230769235,
+          0.44230769230769235,
+          0.13802378952574326,
+          0.44230769230769235
+        ],
+        "ring_edges_zero_based": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "worker_wall_seconds": 1.0315226099919528
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "christiansen-p0",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 0,
+      "seed": 7,
+      "optimal_value": 48,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.00494384765625,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.00494384765625,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 0,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 0,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": []
+      },
+      "details": {
+        "support_size": 404,
+        "greedy_value": 47,
+        "traversal_order_zero_based": [
+          1,
+          3,
+          0,
+          4,
+          6,
+          7,
+          9,
+          5,
+          8,
+          2
+        ],
+        "expected_value": 40.53844165802002,
+        "approximation_ratio": 0.8445508678754171,
+        "p_beat_greedy": 0.00494384765625,
+        "grid_evaluations": 0,
+        "optimizer_evaluations": 0
+      },
+      "worker_wall_seconds": 0.5009552980773151
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "christiansen-p1",
+      "method": "christiansen",
+      "variant": "qtg_aam",
+      "solver_type": "quantum_simulation",
+      "encoding": "knapsack_01",
+      "depth": 1,
+      "seed": 7,
+      "optimal_value": 48,
+      "p_feasible": 1.0,
+      "p_opt_per_attempt": 0.0069465726637408225,
+      "p_retained": 1.0,
+      "p_feasible_given_retained": 1.0,
+      "p_opt_given_retained": 0.0069465726637408225,
+      "objective_value": null,
+      "total_weight": null,
+      "is_feasible": null,
+      "is_optimal": null,
+      "gap_pct": null,
+      "solve_seconds": null,
+      "training_evaluations": 605,
+      "training_group": "qtg_aam",
+      "parameters": {
+        "depth": 1,
+        "grid": 24,
+        "eval_budget": 1000,
+        "restarts": 0,
+        "seed": 7,
+        "encoding": "knapsack_01",
+        "bias": 2,
+        "uniform_feasible": false,
+        "max_states": 262144,
+        "angles_gamma_beta": [
+          [
+            0.2617993877991494,
+            0.5235987755982988
+          ]
+        ]
+      },
+      "details": {
+        "support_size": 404,
+        "greedy_value": 47,
+        "traversal_order_zero_based": [
+          1,
+          3,
+          0,
+          4,
+          6,
+          7,
+          9,
+          5,
+          8,
+          2
+        ],
+        "expected_value": 40.745534963011735,
+        "approximation_ratio": 0.8488653117294112,
+        "p_beat_greedy": 0.0069465726637408225,
+        "grid_evaluations": 576,
+        "optimizer_evaluations": 29
+      },
+      "worker_wall_seconds": 0.41722940001636744
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "pawlewicz",
+      "method": "pawlewicz",
+      "variant": "mckp_exact",
+      "solver_type": "classical",
+      "encoding": "mckp",
+      "depth": null,
+      "seed": null,
+      "optimal_value": 48,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 48,
+      "total_weight": 23,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.0003670770674943924,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "mckp"
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 23,
+        "native_value": 48,
+        "w_max": 9,
+        "retained_changes": 10,
+        "peak_states": 51,
+        "original_selection": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "worker_wall_seconds": 0.05076519399881363
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "highs",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 48,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 48,
+      "total_weight": 23,
+      "is_feasible": true,
+      "is_optimal": true,
+      "gap_pct": 0.0,
+      "solve_seconds": 0.006247523007914424,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "mip_rel_gap": 0
+      },
+      "details": {
+        "native_status": "optimal",
+        "native_weight": 23,
+        "native_value": 48,
+        "original_selection": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "worker_wall_seconds": 0.2614003480412066
+    },
+    {
+      "instance_id": "synthetic-10",
+      "run_id": "krajniak",
+      "method": "krajniak",
+      "variant": "hld",
+      "solver_type": "classical",
+      "encoding": "smckp",
+      "depth": null,
+      "seed": 0,
+      "optimal_value": 48,
+      "p_feasible": null,
+      "p_opt_per_attempt": null,
+      "p_retained": null,
+      "p_feasible_given_retained": null,
+      "p_opt_given_retained": null,
+      "objective_value": 41,
+      "total_weight": 20,
+      "is_feasible": true,
+      "is_optimal": false,
+      "gap_pct": 14.583333333333334,
+      "solve_seconds": 0.0012371118646115065,
+      "training_evaluations": null,
+      "training_group": null,
+      "parameters": {
+        "encoding": "smckp",
+        "seed": 0,
+        "time_limit_s": 10,
+        "threads": 1,
+        "k": 2,
+        "alpha": 0.9,
+        "n_iter": 20
+      },
+      "details": {
+        "native_status": "feasible",
+        "native_weight": 20,
+        "native_value": 41,
+        "batch_capacities": [
+          21,
+          1
+        ],
+        "original_selection": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "worker_wall_seconds": 0.2614003480412066
+    }
+  ],
+  "sampling_protocol": {
+    "file": "sampling.csv",
+    "evaluation_attempts": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "type": "analytic_projection",
+    "assumption": "Independent attempts after training, including any postselection losses"
+  },
+  "exports": [
+    {
+      "instance_id": "example",
+      "files": {
+        "knapsack_01.json": "inputs/001/knapsack_01.json",
+        "mckp.json": "inputs/001/mckp.json",
+        "smckp.json": "inputs/001/smckp.json",
+        "mckp.lp": "inputs/001/mckp.lp",
+        "mkp_single_bin.lp": "inputs/001/mkp_single_bin.lp"
+      }
+    },
+    {
+      "instance_id": "synthetic-6",
+      "files": {
+        "knapsack_01.json": "inputs/002/knapsack_01.json",
+        "mckp.json": "inputs/002/mckp.json",
+        "smckp.json": "inputs/002/smckp.json",
+        "mckp.lp": "inputs/002/mckp.lp",
+        "mkp_single_bin.lp": "inputs/002/mkp_single_bin.lp"
+      }
+    },
+    {
+      "instance_id": "synthetic-10",
+      "files": {
+        "knapsack_01.json": "inputs/003/knapsack_01.json",
+        "mckp.json": "inputs/003/mckp.json",
+        "smckp.json": "inputs/003/smckp.json",
+        "mckp.lp": "inputs/003/mckp.lp",
+        "mkp_single_bin.lp": "inputs/003/mkp_single_bin.lp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "runs": [
+    {"method": "heuvel", "options": {"depth": 1}},
+    {"method": "bucher_pra", "options": {"depth": 1, "qpe_ancillae": [4]}},
+    {"method": "bucher_qce", "options": {"depth": 1, "seed": 2026, "maxiter": 100}}
+  ]
+}

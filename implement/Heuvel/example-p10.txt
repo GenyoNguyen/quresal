@@ -1,0 +1,11 @@
+Capacity 10 | exact optimum 28 | ideal LR-QAOA p=10
+Formulation         Target Bits     Penalty   QUBO min x     P_F (%)     P_* (%)
+full / v_max            10    7      15.015          110     84.9536     14.7717
+full / v_s              10    7       5.005          110     84.5636     11.9295
+reduced / v_max         10    5      15.015          110     96.9927     1.35036
+reduced / v_s           10    5       5.005          110     97.8375     1.09644
+slackless                7    3    0.312812          111     99.9997 2.05955e-05
+slackless                8    3    0.556111          110     99.9983  0.00185543
+slackless                9    3     1.25125          111     99.9873  0.00683065
+slackless               10    3       5.005          111     99.9769  0.00683808
+Slackless mean P_* over targets: 0.00388619%

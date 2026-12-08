@@ -1,0 +1,4 @@
+items,instance,bias,feasible_states,optimum,very_greedy_value,c_expected_ratio,python_expected_ratio,c_p_beat_vg,python_p_beat_vg,python_p_optimal
+8,n_8_c_1023_g_2_f_0.3_eps_0_s_50,2,80,928,859,0.840848,0.8408475211,0.136611,0.1366424339,0.0003513341
+10,n_10_c_1023_g_3_f_0.3_eps_0_s_50,2,499,1040,1038,0.834432,0.8344323114,0.010532,0.0105313714,0.0105313714
+12,n_12_c_1023_g_3_f_0.3_eps_0_s_50,3,875,1112,1104,0.884010,0.8840101183,0.007512,0.0075128879,0.0075128879

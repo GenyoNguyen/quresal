@@ -1,0 +1,92 @@
+{
+  "instance": {
+    "weights": [
+      6,
+      5,
+      5,
+      2
+    ],
+    "values": [
+      12,
+      9,
+      9,
+      2
+    ],
+    "capacity": 10,
+    "steepness": 8.0
+  },
+  "grid_size_per_angle": 41,
+  "depth_requested": 1,
+  "exact_optimum": {
+    "value": 18,
+    "weight": 10,
+    "bits": "0110",
+    "num_optima": 1
+  },
+  "lazy_greedy": {
+    "value": 12,
+    "weight": 6,
+    "bits": "1000"
+  },
+  "stopping_ratio": "9/5",
+  "warm_start_marginals": [
+    0.8609429008938511,
+    0.5555555555555555,
+    0.5555555555555555,
+    0.002072641825093457
+  ],
+  "ring_edges_zero_based": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "warm_start": {
+    "feasible_probability": 0.30903093892478517,
+    "optimal_probability": 0.04282990232915596,
+    "feasible_reward": 3.430826815171854,
+    "conditional_ratio": 0.6167715452534674
+  },
+  "mixers": [
+    {
+      "theta": -1,
+      "layers": [
+        {
+          "depth": 1,
+          "beta": 0.45974526637899416,
+          "gamma": 0.6129936885053255,
+          "feasible_probability": 0.6507615173162492,
+          "optimal_probability": 0.5968904125366439,
+          "feasible_reward": 11.153469873093176,
+          "conditional_ratio": 0.9521724912795041
+        }
+      ]
+    },
+    {
+      "theta": 0,
+      "layers": [
+        {
+          "depth": 1,
+          "beta": 2.0688536987054738,
+          "gamma": 0.6129936885053255,
+          "feasible_probability": 0.6937785387656379,
+          "optimal_probability": 0.5999471038698936,
+          "feasible_reward": 11.620143772245571,
+          "conditional_ratio": 0.9305037657277643
+        }
+      ]
+    }
+  ]
+}

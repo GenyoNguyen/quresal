@@ -1,0 +1,31 @@
+{
+  "publication_doi": "10.1080/23249935.2023.2284353",
+  "model": "Section 3.3, equations (8) and (9)",
+  "source_revision": "3098805039477f5241f24e71cfaea694236fcbfe",
+  "sample_url": "https://github.com/LucasJavaudin/individualized-incentives-algorithm/blob/3098805039477f5241f24e71cfaea694236fcbfe/python/sample_data.txt",
+  "sample_sha256": "2b0ebb7b366ab1507cdd55a02a8e4d72502dd1fba18550a92ff6bc315d364f05",
+  "algorithm_url": "https://github.com/LucasJavaudin/individualized-incentives-algorithm/blob/3098805039477f5241f24e71cfaea694236fcbfe/python/algorithm.py",
+  "algorithm_sha256": "a6fc2d0eefa8a14aabfe4f90d6a0159dabeda8aade71d92a29859f7c91f83a13",
+  "readme_url": "https://github.com/LucasJavaudin/individualized-incentives-algorithm/blob/3098805039477f5241f24e71cfaea694236fcbfe/README.md#command-run_from_file",
+  "license_url": "https://github.com/LucasJavaudin/individualized-incentives-algorithm/blob/3098805039477f5241f24e71cfaea694236fcbfe/LICENSE",
+  "original_column_order": [
+    "intrinsic_utility",
+    "energy_indicator"
+  ],
+  "budget_default": "unlimited",
+  "readme_example_budget": 10000,
+  "first_budget_where_all_combinations_are_feasible": 9,
+  "benchmark_tight_budgets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "coefficient_conversion": "w = default utility minus option utility; p = default energy indicator minus option indicator",
+  "quantization": "none",
+  "choice_index_base": 0
+}

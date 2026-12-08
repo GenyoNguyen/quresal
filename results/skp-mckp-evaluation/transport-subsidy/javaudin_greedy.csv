@@ -1,0 +1,23 @@
+method,capacity,choices,cost,value,optimal_value,gap
+readme_greedy,0,"[0, 0, 0]",0,0,0,0
+readme_greedy,1,"[0, 1, 0]",1,5,5,0
+readme_greedy,2,"[1, 1, 0]",2,9,9,0
+readme_greedy,3,"[1, 1, 0]",2,9,12,3
+readme_greedy,4,"[1, 1, 2]",4,16,16,0
+readme_greedy,5,"[1, 1, 3]",5,19,19,0
+readme_greedy,6,"[1, 1, 3]",5,19,21,2
+readme_greedy,7,"[1, 3, 3]",7,24,24,0
+readme_greedy,8,"[2, 3, 3]",8,26,26,0
+readme_greedy,9,"[3, 3, 3]",9,27,27,0
+readme_greedy,10000,"[3, 3, 3]",9,27,27,0
+lp_extremes_greedy,0,"[0, 0, 0]",0,0,0,0
+lp_extremes_greedy,1,"[0, 1, 0]",1,5,5,0
+lp_extremes_greedy,2,"[1, 1, 0]",2,9,9,0
+lp_extremes_greedy,3,"[1, 1, 0]",2,9,12,3
+lp_extremes_greedy,4,"[1, 1, 2]",4,16,16,0
+lp_extremes_greedy,5,"[1, 1, 3]",5,19,19,0
+lp_extremes_greedy,6,"[1, 1, 3]",5,19,21,2
+lp_extremes_greedy,7,"[1, 3, 3]",7,24,24,0
+lp_extremes_greedy,8,"[2, 3, 3]",8,26,26,0
+lp_extremes_greedy,9,"[3, 3, 3]",9,27,27,0
+lp_extremes_greedy,10000,"[3, 3, 3]",9,27,27,0

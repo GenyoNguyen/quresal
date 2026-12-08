@@ -1,0 +1,6 @@
+{
+  "weights": [6, 5, 5, 2],
+  "values": [12, 9, 9, 2],
+  "capacity": 10,
+  "steepness": 8.0
+}

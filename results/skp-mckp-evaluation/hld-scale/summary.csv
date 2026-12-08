@@ -1,0 +1,7 @@
+N,solver,cases,validated_feasible,solver_optimal,timeouts,certified_reference_cases,optimum_matches,median_optimum_gap_pct,median_gain_vs_partition_pct,wins_vs_partition,gain_vs_partition_cases,median_elapsed_seconds
+1000,highs,8,8,6,2,6,6,0.0,0.05789509483805161,7,8,2.3254349845228717
+1000,hld,8,8,0,0,6,0,0.16291952700514115,-0.006255716092867529,2,8,2.46379499102477
+1000,partition_optimal,8,8,0,2,6,0,0.05785968329727192,0.0,0,8,4.198320170631632
+10000,highs,8,3,0,8,0,0,,0.005382022932278873,1,1,19.150152785005048
+10000,hld,8,8,0,6,0,0,,16.646961281235214,3,6,15.224124125088565
+10000,partition_optimal,8,6,0,6,0,0,,0.0,0,6,15.635948830866255

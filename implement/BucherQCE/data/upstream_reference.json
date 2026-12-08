@@ -1,0 +1,670 @@
+{
+  "repository": "https://github.com/aqarios/multi-constrained-qaoa-data",
+  "commit": "23caf19eb71f41812532a0b02c8f013b3a02cc69",
+  "pipeline": "i2i+oneh",
+  "instances": {
+    "scenario_10.lp": {
+      "source_lp": "instances/multi_knapsack/scenario_10.lp",
+      "source_lp_sha256": "c922c35c73ec082fc919e84418e51deb0dd19547c1a72e3a841b5dbf4b311bce",
+      "source_results": "results/multi_knapsack.csv",
+      "source_overview": "instances/multi_knapsack/overview.csv",
+      "exact_optimum": -53.0,
+      "group_sizes": [
+        3,
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "depth": 1,
+          "csv_index": 651,
+          "csv_row_number": 213,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -53.0,
+          "angles": [
+            0.38578080162967554,
+            0.5929404129409156
+          ],
+          "p_opt": 0.4454131827281457,
+          "p_feasible": 0.9209187269726925,
+          "p90": 0.8694958526151546,
+          "relative_energy_error": 0.06441347812964852,
+          "circuit_depth": 30,
+          "tts": 240.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:08:08.409968+00:00"
+        },
+        {
+          "depth": 5,
+          "csv_index": 655,
+          "csv_row_number": 217,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -53.0,
+          "angles": [
+            0.36118930059118964,
+            0.1914730570488704,
+            0.27598111794777297,
+            0.25929483914333706,
+            0.11094088922852971,
+            0.15255882116515979,
+            0.19506304916837666,
+            0.2607137573066489,
+            0.6918367872359638,
+            1.0809397686055224
+          ],
+          "p_opt": 0.487385729922879,
+          "p_feasible": 0.9997441681080147,
+          "p90": 0.9984812741606119,
+          "relative_energy_error": 0.0198271342612293,
+          "circuit_depth": 134,
+          "tts": 938.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:08:08.415959+00:00"
+        },
+        {
+          "depth": 10,
+          "csv_index": 650,
+          "csv_row_number": 212,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -53.0,
+          "angles": [
+            0.4935342223305965,
+            0.40130155663893663,
+            0.3397761248512338,
+            0.12362873722300963,
+            0.003534990254039484,
+            0.10989208817226044,
+            0.1119381690238829,
+            0.3052340966620251,
+            0.25522830556346066,
+            0.11895822813830137,
+            0.1374466812975031,
+            0.3738600829911503,
+            0.6855289464956477,
+            0.9431853481516334,
+            0.9922817228729086,
+            2.012917441378355,
+            2.116412104891969,
+            1.3954128913896597,
+            1.0005834349885048,
+            1.0598792803665893
+          ],
+          "p_opt": 0.9904797284621676,
+          "p_feasible": 0.999972490617271,
+          "p90": 0.9989483852867247,
+          "relative_energy_error": 0.0007674248030652189,
+          "circuit_depth": 264,
+          "tts": 264.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:08:08.409285+00:00"
+        }
+      ]
+    },
+    "scenario_11.lp": {
+      "source_lp": "instances/multi_knapsack/scenario_11.lp",
+      "source_lp_sha256": "1e63c06cf6931c86f82b377099bd80bec918c845d83f2818de6282a199a6fa12",
+      "source_results": "results/multi_knapsack.csv",
+      "source_overview": "instances/multi_knapsack/overview.csv",
+      "exact_optimum": -55.0,
+      "group_sizes": [
+        3,
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "depth": 1,
+          "csv_index": 411,
+          "csv_row_number": 133,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -55.0,
+          "angles": [
+            0.4450546984872855,
+            0.5790022149682572
+          ],
+          "p_opt": 0.1732441704920807,
+          "p_feasible": 0.9790835324168685,
+          "p90": 0.9318207631066473,
+          "relative_energy_error": 0.05631664671929416,
+          "circuit_depth": 38,
+          "tts": 950.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:03:27.744862+00:00"
+        },
+        {
+          "depth": 5,
+          "csv_index": 415,
+          "csv_row_number": 137,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -55.0,
+          "angles": [
+            0.5278329448047425,
+            0.24820293343633162,
+            0.12299110513532494,
+            0.30108613143033097,
+            0.23809809289435585,
+            0.19567383905774555,
+            0.7545079464006973,
+            3.9875503134093906,
+            1.2682996771010426,
+            1.2919180420101999
+          ],
+          "p_opt": 0.6015734228852025,
+          "p_feasible": 0.9994142446656618,
+          "p90": 0.9941053336555628,
+          "relative_energy_error": 0.015239913592217198,
+          "circuit_depth": 174,
+          "tts": 1044.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:03:27.750667+00:00"
+        },
+        {
+          "depth": 10,
+          "csv_index": 410,
+          "csv_row_number": 132,
+          "phase_penalty": 20,
+          "cqm_to_bqm_penalty": -55.0,
+          "angles": [
+            0.31505258720244006,
+            0.13974633160575203,
+            0.12893897718868064,
+            0.10381865142854162,
+            0.13057305159931964,
+            -0.13101459668710233,
+            0.22358135991142514,
+            0.350901105521136,
+            0.28113853031924063,
+            0.14469962050917415,
+            0.18528940699537877,
+            0.19812483765225578,
+            0.4591074329240961,
+            0.014319746212795801,
+            0.8816400509930958,
+            2.486237736747366,
+            1.751072969204682,
+            0.7722677890322467,
+            3.619784942036095,
+            1.0982684611631783
+          ],
+          "p_opt": 0.8239665996025825,
+          "p_feasible": 0.9999161649388599,
+          "p90": 0.9973576166901982,
+          "relative_energy_error": 0.005537603493841009,
+          "circuit_depth": 344,
+          "tts": 1032.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 16:03:27.744245+00:00"
+        }
+      ]
+    },
+    "Comb1_0_increasing.lp": {
+      "source_lp": "instances/prosumer_problem/Comb1_0_increasing.lp",
+      "source_lp_sha256": "2df00faccd96f97aeaea707a4fadbf5d3f4fe569fb181f54cc6dc3e8edb8165c",
+      "source_results": "results/bra_red_0303.csv",
+      "source_overview": "instances/prosumer_problem/overview.csv",
+      "exact_optimum": 245.0,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "depth": 1,
+          "csv_index": null,
+          "csv_row_number": 2067,
+          "phase_penalty": 34.0,
+          "cqm_to_bqm_penalty": 245.0,
+          "angles": [
+            0.3725269096065953,
+            0.8862656248924907
+          ],
+          "p_opt": 0.35347066720232306,
+          "p_feasible": 0.5079789462755291,
+          "p90": null,
+          "relative_energy_error": 0.5205303263215414,
+          "circuit_depth": 38,
+          "tts": 418.0,
+          "optimizer_params": {
+            "optimizer": "ScipyQaoaOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.1,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.2,
+              0.2
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 12
+            }
+          },
+          "timestamp": "2025-03-04 14:20:32.376832+00:00"
+        },
+        {
+          "depth": 5,
+          "csv_index": null,
+          "csv_row_number": 2071,
+          "phase_penalty": 34.0,
+          "cqm_to_bqm_penalty": 245.0,
+          "angles": [
+            0.4157664779748518,
+            0.2917875760403713,
+            0.4720381309851093,
+            0.38511379080763547,
+            0.0979124646183427,
+            0.4645567190331219,
+            0.5130451663931439,
+            1.322519846765288,
+            1.437333764412928,
+            1.5586129660476573
+          ],
+          "p_opt": 0.8740171975358532,
+          "p_feasible": 0.9729524661572718,
+          "p90": null,
+          "relative_energy_error": 0.04468830321778413,
+          "circuit_depth": 174,
+          "tts": 522.0,
+          "optimizer_params": {
+            "optimizer": "ScipyQaoaOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.1,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.2,
+              0.2
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 12
+            }
+          },
+          "timestamp": "2025-03-04 14:20:32.645170+00:00"
+        },
+        {
+          "depth": 10,
+          "csv_index": null,
+          "csv_row_number": 2076,
+          "phase_penalty": 34.0,
+          "cqm_to_bqm_penalty": 245.0,
+          "angles": [
+            0.3947718391778367,
+            0.2696360767869835,
+            0.6089760668628452,
+            0.7460505343292083,
+            0.6376218274299222,
+            0.34808086057032805,
+            0.2237890429858905,
+            0.14258218541871187,
+            0.07630897773243549,
+            0.006000010094745918,
+            -0.15199548430998044,
+            0.2729292938350848,
+            0.10334623781712068,
+            1.1639892049109337,
+            1.6074850065982995,
+            1.5973141675835925,
+            1.8505746397616574,
+            1.7185697719462716,
+            1.3220255482476053,
+            1.2949066472903146
+          ],
+          "p_opt": 0.999999453551321,
+          "p_feasible": 0.9999996092727215,
+          "p90": null,
+          "relative_energy_error": 4.652723860971844e-07,
+          "circuit_depth": 344,
+          "tts": 344.0,
+          "optimizer_params": {
+            "optimizer": "ScipyQaoaOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.1,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.2,
+              0.2
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 12
+            }
+          },
+          "timestamp": "2025-03-04 14:20:33.997083+00:00"
+        },
+        {
+          "depth": 12,
+          "csv_index": null,
+          "csv_row_number": 2066,
+          "phase_penalty": 34.0,
+          "cqm_to_bqm_penalty": 245.0,
+          "angles": [
+            0.5019725642276645,
+            0.20223884712047413,
+            0.4918806764188651,
+            0.7052119711749082,
+            0.6565329663469844,
+            0.5268173076547479,
+            0.22410316125491325,
+            0.17949353130814172,
+            0.16782237508274628,
+            0.007521230896305399,
+            -0.0768580800883158,
+            -0.007770896648530335,
+            -0.09050403194998946,
+            0.17910779514054426,
+            -0.022729436101713196,
+            0.5675629014343093,
+            1.3177534998099734,
+            1.4711973089873436,
+            1.623547360388119,
+            1.9624570370799121,
+            1.6302727059589364,
+            1.3139377804276569,
+            1.4185182678505552,
+            1.6603285556888343
+          ],
+          "p_opt": 0.9999999508942276,
+          "p_feasible": 0.9999999749404588,
+          "p90": null,
+          "relative_energy_error": 3.008489833129196e-08,
+          "circuit_depth": 412,
+          "tts": 412.0,
+          "optimizer_params": {
+            "optimizer": "ScipyQaoaOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.1,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.2,
+              0.2
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 12
+            }
+          },
+          "timestamp": "2025-03-04 14:20:32.334870+00:00"
+        }
+      ]
+    },
+    "scenario_12.lp": {
+      "source_lp": "instances/multi_knapsack/scenario_12.lp",
+      "source_lp_sha256": "3eaf09bbc271a57e360040212730351d8ab7a07ce08e4b5effa94319cd143f81",
+      "source_results": "results/multi_knapsack.csv",
+      "source_overview": "instances/multi_knapsack/overview.csv",
+      "exact_optimum": -54.0,
+      "group_sizes": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "rows": [
+        {
+          "depth": 1,
+          "csv_index": 261,
+          "csv_row_number": 83,
+          "phase_penalty": 32.0,
+          "cqm_to_bqm_penalty": -54.0,
+          "angles": [
+            0.21354445944287864,
+            0.7609783670824557
+          ],
+          "p_opt": 0.26335202479313,
+          "p_feasible": 0.5907745271768304,
+          "p90": 0.26335202479313,
+          "relative_energy_error": 0.2973217009992713,
+          "circuit_depth": 49,
+          "tts": 784.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 15:58:41.812351+00:00"
+        },
+        {
+          "depth": 5,
+          "csv_index": 265,
+          "csv_row_number": 87,
+          "phase_penalty": 32.0,
+          "cqm_to_bqm_penalty": -54.0,
+          "angles": [
+            0.3430610814650584,
+            0.3291499101878256,
+            0.30371234608764863,
+            0.252926401832724,
+            0.14873272609520738,
+            0.24952740516923252,
+            0.5555998627666808,
+            0.7656428066268339,
+            1.0494031590942179,
+            1.2449280385148895
+          ],
+          "p_opt": 0.8792277428986759,
+          "p_feasible": 0.9235514107565841,
+          "p90": 0.8792277428986759,
+          "relative_energy_error": 0.040484354140952895,
+          "circuit_depth": 229,
+          "tts": 687.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 15:58:41.818549+00:00"
+        },
+        {
+          "depth": 10,
+          "csv_index": 260,
+          "csv_row_number": 82,
+          "phase_penalty": 32.0,
+          "cqm_to_bqm_penalty": -54.0,
+          "angles": [
+            0.32145751241197223,
+            0.2233221804208294,
+            0.23824745401462757,
+            0.3171863625460024,
+            0.3103303307879139,
+            0.28155006207723676,
+            0.2627666873743477,
+            0.18649331243138217,
+            0.0789296933109709,
+            0.011563657063715455,
+            0.10725125143974183,
+            0.21270901557267244,
+            0.18539117549929407,
+            0.4209367435747506,
+            0.6594511332323508,
+            0.8262676117305618,
+            0.9295647736126412,
+            1.1474549022152927,
+            1.3948791312404945,
+            3.4990607913084584
+          ],
+          "p_opt": 0.9902008868167107,
+          "p_feasible": 0.9949327169668257,
+          "p90": 0.9902008868167107,
+          "relative_energy_error": 0.003389702159750043,
+          "circuit_depth": 454,
+          "tts": 454.0,
+          "optimizer_params": {
+            "optimizer": "CombinedOptimizer",
+            "opt_params": {
+              "optimizer_name": "BFGS",
+              "tol": 0.01,
+              "optimizer_options": {
+                "maxiter": 100
+              }
+            },
+            "init_deltas": [
+              0.5,
+              0.5
+            ],
+            "interpolate_opt": {
+              "step_size": 1,
+              "start_num_layer": 1,
+              "end_num_layer": 10
+            }
+          },
+          "timestamp": "2025-01-20 15:58:41.811699+00:00"
+        }
+      ]
+    }
+  }
+}

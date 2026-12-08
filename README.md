@@ -70,6 +70,13 @@ driver. On CPU-only systems select `--qaoa-simulator-device CPU` explicitly.
 - `scripts/solve_allocation.py` — Selective-MCKP QAOA runner.
 - `scripts/generate_dataset.py` — configurable upstream generation and provenance.
 
+## Research benchmarks
+
+The research suite evaluates seven methods on 0–1 Knapsack and four on
+Multiple-Choice Knapsack. Start with the [benchmark datasets, results, and
+reproduction commands](results/skp-mckp-evaluation/README.md). The research
+runners use their own Python environment and dependencies.
+
 ## Generate a dataset
 
 From the repository root, use any Python 3.11+ interpreter:

@@ -1,0 +1,11 @@
+{
+  "sizes": [8, 12, 14],
+  "families": ["uncorrelated", "strongly_correlated", "subset_sum"],
+  "first_seed": 2026,
+  "seed_count": 20,
+  "depths": [0, 1, 2],
+  "bias": 2,
+  "grid": 16,
+  "eval_budget": 160,
+  "bootstrap_resamples": 4000
+}

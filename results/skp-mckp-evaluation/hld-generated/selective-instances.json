@@ -1,0 +1,8066 @@
+[
+  {
+    "id": "hld-3x3-u-f25-s2026-smckp",
+    "pair_id": "hld-3x3-u-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          852
+        ],
+        [
+          832,
+          179
+        ],
+        [
+          791,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          640
+        ],
+        [
+          906,
+          366
+        ],
+        [
+          722,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          80
+        ],
+        [
+          859,
+          371
+        ],
+        [
+          653,
+          644
+        ]
+      ]
+    ],
+    "capacity": 500,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 500,
+      "mandatory_min_cost": 1238,
+      "mandatory_max_profit_cost": 1713
+    }
+  },
+  {
+    "id": "hld-3x3-u-f25-s2027-smckp",
+    "pair_id": "hld-3x3-u-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          633
+        ],
+        [
+          684,
+          9
+        ],
+        [
+          706,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          386
+        ],
+        [
+          298,
+          285
+        ],
+        [
+          125,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          478
+        ],
+        [
+          506,
+          498
+        ],
+        [
+          561,
+          919
+        ]
+      ]
+    ],
+    "capacity": 384,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 384,
+      "mandatory_min_cost": 1080,
+      "mandatory_max_profit_cost": 1662
+    }
+  },
+  {
+    "id": "hld-3x3-u-f25-s2028-smckp",
+    "pair_id": "hld-3x3-u-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          566
+        ],
+        [
+          310,
+          387
+        ],
+        [
+          400,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          593
+        ],
+        [
+          830,
+          235
+        ],
+        [
+          645,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          336
+        ],
+        [
+          951,
+          985
+        ],
+        [
+          391,
+          963
+        ]
+      ]
+    ],
+    "capacity": 439,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 439,
+      "mandatory_min_cost": 1120,
+      "mandatory_max_profit_cost": 2439
+    }
+  },
+  {
+    "id": "hld-3x3-u-f75-s2026-smckp",
+    "pair_id": "hld-3x3-u-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          852
+        ],
+        [
+          832,
+          179
+        ],
+        [
+          791,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          640
+        ],
+        [
+          906,
+          366
+        ],
+        [
+          722,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          80
+        ],
+        [
+          859,
+          371
+        ],
+        [
+          653,
+          644
+        ]
+      ]
+    ],
+    "capacity": 1500,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1500,
+      "mandatory_min_cost": 1238,
+      "mandatory_max_profit_cost": 1713
+    }
+  },
+  {
+    "id": "hld-3x3-u-f75-s2027-smckp",
+    "pair_id": "hld-3x3-u-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          633
+        ],
+        [
+          684,
+          9
+        ],
+        [
+          706,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          386
+        ],
+        [
+          298,
+          285
+        ],
+        [
+          125,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          478
+        ],
+        [
+          506,
+          498
+        ],
+        [
+          561,
+          919
+        ]
+      ]
+    ],
+    "capacity": 1151,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1151,
+      "mandatory_min_cost": 1080,
+      "mandatory_max_profit_cost": 1662
+    }
+  },
+  {
+    "id": "hld-3x3-u-f75-s2028-smckp",
+    "pair_id": "hld-3x3-u-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          566
+        ],
+        [
+          310,
+          387
+        ],
+        [
+          400,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          593
+        ],
+        [
+          830,
+          235
+        ],
+        [
+          645,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          336
+        ],
+        [
+          951,
+          985
+        ],
+        [
+          391,
+          963
+        ]
+      ]
+    ],
+    "capacity": 1317,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1317,
+      "mandatory_min_cost": 1120,
+      "mandatory_max_profit_cost": 2439
+    }
+  },
+  {
+    "id": "hld-3x3-w-f25-s2026-smckp",
+    "pair_id": "hld-3x3-w-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          823
+        ],
+        [
+          179,
+          246
+        ],
+        [
+          27,
+          85
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          681
+        ],
+        [
+          366,
+          447
+        ],
+        [
+          468,
+          512
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          15
+        ],
+        [
+          371,
+          443
+        ],
+        [
+          644,
+          675
+        ]
+      ]
+    ],
+    "capacity": 302,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 302,
+      "mandatory_min_cost": 473,
+      "mandatory_max_profit_cost": 2136
+    }
+  },
+  {
+    "id": "hld-3x3-w-f25-s2027-smckp",
+    "pair_id": "hld-3x3-w-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          623
+        ],
+        [
+          9,
+          46
+        ],
+        [
+          149,
+          190
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          416
+        ],
+        [
+          285,
+          244
+        ],
+        [
+          83,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          502
+        ],
+        [
+          498,
+          499
+        ],
+        [
+          919,
+          931
+        ]
+      ]
+    ],
+    "capacity": 287,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 287,
+      "mandatory_min_cost": 570,
+      "mandatory_max_profit_cost": 1938
+    }
+  },
+  {
+    "id": "hld-3x3-w-f25-s2028-smckp",
+    "pair_id": "hld-3x3-w-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          635
+        ],
+        [
+          387,
+          349
+        ],
+        [
+          357,
+          337
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          577
+        ],
+        [
+          235,
+          301
+        ],
+        [
+          738,
+          767
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          332
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          941
+        ]
+      ]
+    ],
+    "capacity": 430,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 430,
+      "mandatory_min_cost": 928,
+      "mandatory_max_profit_cost": 2289
+    }
+  },
+  {
+    "id": "hld-3x3-w-f75-s2026-smckp",
+    "pair_id": "hld-3x3-w-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          823
+        ],
+        [
+          179,
+          246
+        ],
+        [
+          27,
+          85
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          681
+        ],
+        [
+          366,
+          447
+        ],
+        [
+          468,
+          512
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          15
+        ],
+        [
+          371,
+          443
+        ],
+        [
+          644,
+          675
+        ]
+      ]
+    ],
+    "capacity": 907,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 907,
+      "mandatory_min_cost": 473,
+      "mandatory_max_profit_cost": 2136
+    }
+  },
+  {
+    "id": "hld-3x3-w-f75-s2027-smckp",
+    "pair_id": "hld-3x3-w-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          623
+        ],
+        [
+          9,
+          46
+        ],
+        [
+          149,
+          190
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          416
+        ],
+        [
+          285,
+          244
+        ],
+        [
+          83,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          502
+        ],
+        [
+          498,
+          499
+        ],
+        [
+          919,
+          931
+        ]
+      ]
+    ],
+    "capacity": 860,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 860,
+      "mandatory_min_cost": 570,
+      "mandatory_max_profit_cost": 1938
+    }
+  },
+  {
+    "id": "hld-3x3-w-f75-s2028-smckp",
+    "pair_id": "hld-3x3-w-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          635
+        ],
+        [
+          387,
+          349
+        ],
+        [
+          357,
+          337
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          577
+        ],
+        [
+          235,
+          301
+        ],
+        [
+          738,
+          767
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          332
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          941
+        ]
+      ]
+    ],
+    "capacity": 1290,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1290,
+      "mandatory_min_cost": 928,
+      "mandatory_max_profit_cost": 2289
+    }
+  },
+  {
+    "id": "hld-3x3-s-f25-s2026-smckp",
+    "pair_id": "hld-3x3-s-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ]
+    ],
+    "capacity": 302,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 302,
+      "mandatory_min_cost": 473,
+      "mandatory_max_profit_cost": 2136
+    }
+  },
+  {
+    "id": "hld-3x3-s-f25-s2027-smckp",
+    "pair_id": "hld-3x3-s-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ]
+    ],
+    "capacity": 287,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 287,
+      "mandatory_min_cost": 570,
+      "mandatory_max_profit_cost": 1938
+    }
+  },
+  {
+    "id": "hld-3x3-s-f25-s2028-smckp",
+    "pair_id": "hld-3x3-s-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ]
+    ],
+    "capacity": 430,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 430,
+      "mandatory_min_cost": 928,
+      "mandatory_max_profit_cost": 2267
+    }
+  },
+  {
+    "id": "hld-3x3-s-f75-s2026-smckp",
+    "pair_id": "hld-3x3-s-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ]
+    ],
+    "capacity": 907,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 907,
+      "mandatory_min_cost": 473,
+      "mandatory_max_profit_cost": 2136
+    }
+  },
+  {
+    "id": "hld-3x3-s-f75-s2027-smckp",
+    "pair_id": "hld-3x3-s-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ]
+    ],
+    "capacity": 860,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 860,
+      "mandatory_min_cost": 570,
+      "mandatory_max_profit_cost": 1938
+    }
+  },
+  {
+    "id": "hld-3x3-s-f75-s2028-smckp",
+    "pair_id": "hld-3x3-s-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ]
+    ],
+    "capacity": 1290,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1290,
+      "mandatory_min_cost": 928,
+      "mandatory_max_profit_cost": 2267
+    }
+  },
+  {
+    "id": "hld-3x3-i-f25-s2026-smckp",
+    "pair_id": "hld-3x3-i-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ]
+    ],
+    "capacity": 377,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 377,
+      "mandatory_min_cost": 773,
+      "mandatory_max_profit_cost": 2436
+    }
+  },
+  {
+    "id": "hld-3x3-i-f25-s2027-smckp",
+    "pair_id": "hld-3x3-i-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ]
+    ],
+    "capacity": 360,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 360,
+      "mandatory_min_cost": 870,
+      "mandatory_max_profit_cost": 2219
+    }
+  },
+  {
+    "id": "hld-3x3-i-f25-s2028-smckp",
+    "pair_id": "hld-3x3-i-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ]
+    ],
+    "capacity": 493,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 493,
+      "mandatory_min_cost": 1228,
+      "mandatory_max_profit_cost": 2504
+    }
+  },
+  {
+    "id": "hld-3x3-i-f75-s2026-smckp",
+    "pair_id": "hld-3x3-i-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ]
+    ],
+    "capacity": 1132,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1132,
+      "mandatory_min_cost": 773,
+      "mandatory_max_profit_cost": 2436
+    }
+  },
+  {
+    "id": "hld-3x3-i-f75-s2027-smckp",
+    "pair_id": "hld-3x3-i-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ]
+    ],
+    "capacity": 1080,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1080,
+      "mandatory_min_cost": 870,
+      "mandatory_max_profit_cost": 2219
+    }
+  },
+  {
+    "id": "hld-3x3-i-f75-s2028-smckp",
+    "pair_id": "hld-3x3-i-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ]
+    ],
+    "capacity": 1478,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 3,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1478,
+      "mandatory_min_cost": 1228,
+      "mandatory_max_profit_cost": 2504
+    }
+  },
+  {
+    "id": "hld-5x3-u-f25-s2026-smckp",
+    "pair_id": "hld-5x3-u-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          852
+        ],
+        [
+          859,
+          179
+        ],
+        [
+          653,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          640
+        ],
+        [
+          299,
+          366
+        ],
+        [
+          166,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          967,
+          80
+        ],
+        [
+          728,
+          371
+        ],
+        [
+          920,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          283,
+          355
+        ],
+        [
+          636,
+          832
+        ],
+        [
+          605,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          753,
+          705
+        ],
+        [
+          119,
+          906
+        ],
+        [
+          516,
+          722
+        ]
+      ]
+    ],
+    "capacity": 648,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 648,
+      "mandatory_min_cost": 1407,
+      "mandatory_max_profit_cost": 1952
+    }
+  },
+  {
+    "id": "hld-5x3-u-f25-s2027-smckp",
+    "pair_id": "hld-5x3-u-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          633
+        ],
+        [
+          506,
+          9
+        ],
+        [
+          561,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          386
+        ],
+        [
+          90,
+          285
+        ],
+        [
+          735,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          478
+        ],
+        [
+          545,
+          498
+        ],
+        [
+          383,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          449
+        ],
+        [
+          897,
+          684
+        ],
+        [
+          707,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          29,
+          652
+        ],
+        [
+          851,
+          298
+        ],
+        [
+          962,
+          125
+        ]
+      ]
+    ],
+    "capacity": 644,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 644,
+      "mandatory_min_cost": 1341,
+      "mandatory_max_profit_cost": 1852
+    }
+  },
+  {
+    "id": "hld-5x3-u-f25-s2028-smckp",
+    "pair_id": "hld-5x3-u-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          566
+        ],
+        [
+          951,
+          387
+        ],
+        [
+          391,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          593
+        ],
+        [
+          74,
+          235
+        ],
+        [
+          346,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          336
+        ],
+        [
+          690,
+          985
+        ],
+        [
+          272,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          843
+        ],
+        [
+          898,
+          310
+        ],
+        [
+          811,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          595,
+          419
+        ],
+        [
+          719,
+          830
+        ],
+        [
+          642,
+          645
+        ]
+      ]
+    ],
+    "capacity": 599,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 599,
+      "mandatory_min_cost": 1155,
+      "mandatory_max_profit_cost": 2314
+    }
+  },
+  {
+    "id": "hld-5x3-u-f75-s2026-smckp",
+    "pair_id": "hld-5x3-u-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          852
+        ],
+        [
+          859,
+          179
+        ],
+        [
+          653,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          640
+        ],
+        [
+          299,
+          366
+        ],
+        [
+          166,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          967,
+          80
+        ],
+        [
+          728,
+          371
+        ],
+        [
+          920,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          283,
+          355
+        ],
+        [
+          636,
+          832
+        ],
+        [
+          605,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          753,
+          705
+        ],
+        [
+          119,
+          906
+        ],
+        [
+          516,
+          722
+        ]
+      ]
+    ],
+    "capacity": 1945,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1945,
+      "mandatory_min_cost": 1407,
+      "mandatory_max_profit_cost": 1952
+    }
+  },
+  {
+    "id": "hld-5x3-u-f75-s2027-smckp",
+    "pair_id": "hld-5x3-u-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          633
+        ],
+        [
+          506,
+          9
+        ],
+        [
+          561,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          386
+        ],
+        [
+          90,
+          285
+        ],
+        [
+          735,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          478
+        ],
+        [
+          545,
+          498
+        ],
+        [
+          383,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          449
+        ],
+        [
+          897,
+          684
+        ],
+        [
+          707,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          29,
+          652
+        ],
+        [
+          851,
+          298
+        ],
+        [
+          962,
+          125
+        ]
+      ]
+    ],
+    "capacity": 1933,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1933,
+      "mandatory_min_cost": 1341,
+      "mandatory_max_profit_cost": 1852
+    }
+  },
+  {
+    "id": "hld-5x3-u-f75-s2028-smckp",
+    "pair_id": "hld-5x3-u-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          566
+        ],
+        [
+          951,
+          387
+        ],
+        [
+          391,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          593
+        ],
+        [
+          74,
+          235
+        ],
+        [
+          346,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          336
+        ],
+        [
+          690,
+          985
+        ],
+        [
+          272,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          843
+        ],
+        [
+          898,
+          310
+        ],
+        [
+          811,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          595,
+          419
+        ],
+        [
+          719,
+          830
+        ],
+        [
+          642,
+          645
+        ]
+      ]
+    ],
+    "capacity": 1798,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1798,
+      "mandatory_min_cost": 1155,
+      "mandatory_max_profit_cost": 2314
+    }
+  },
+  {
+    "id": "hld-5x3-w-f25-s2026-smckp",
+    "pair_id": "hld-5x3-w-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          787
+        ],
+        [
+          179,
+          251
+        ],
+        [
+          27,
+          58
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          559
+        ],
+        [
+          366,
+          325
+        ],
+        [
+          468,
+          401
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          174
+        ],
+        [
+          371,
+          417
+        ],
+        [
+          644,
+          728
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          311
+        ],
+        [
+          832,
+          859
+        ],
+        [
+          791,
+          812
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          756
+        ],
+        [
+          906,
+          829
+        ],
+        [
+          722,
+          725
+        ]
+      ]
+    ],
+    "capacity": 662,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 662,
+      "mandatory_min_cost": 1533,
+      "mandatory_max_profit_cost": 3874
+    }
+  },
+  {
+    "id": "hld-5x3-w-f25-s2027-smckp",
+    "pair_id": "hld-5x3-w-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          657
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          149,
+          161
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          308
+        ],
+        [
+          285,
+          203
+        ],
+        [
+          83,
+          130
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          379
+        ],
+        [
+          498,
+          507
+        ],
+        [
+          919,
+          895
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          494
+        ],
+        [
+          684,
+          764
+        ],
+        [
+          706,
+          747
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          557
+        ],
+        [
+          298,
+          368
+        ],
+        [
+          125,
+          218
+        ]
+      ]
+    ],
+    "capacity": 530,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 530,
+      "mandatory_min_cost": 1144,
+      "mandatory_max_profit_cost": 3274
+    }
+  },
+  {
+    "id": "hld-5x3-w-f25-s2028-smckp",
+    "pair_id": "hld-5x3-w-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          562
+        ],
+        [
+          387,
+          477
+        ],
+        [
+          357,
+          335
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          538
+        ],
+        [
+          235,
+          149
+        ],
+        [
+          738,
+          707
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          238
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          917
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          758
+        ],
+        [
+          310,
+          390
+        ],
+        [
+          400,
+          462
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          438
+        ],
+        [
+          830,
+          874
+        ],
+        [
+          645,
+          673
+        ]
+      ]
+    ],
+    "capacity": 717,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 717,
+      "mandatory_min_cost": 1657,
+      "mandatory_max_profit_cost": 3962
+    }
+  },
+  {
+    "id": "hld-5x3-w-f75-s2026-smckp",
+    "pair_id": "hld-5x3-w-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          787
+        ],
+        [
+          179,
+          251
+        ],
+        [
+          27,
+          58
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          559
+        ],
+        [
+          366,
+          325
+        ],
+        [
+          468,
+          401
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          174
+        ],
+        [
+          371,
+          417
+        ],
+        [
+          644,
+          728
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          311
+        ],
+        [
+          832,
+          859
+        ],
+        [
+          791,
+          812
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          756
+        ],
+        [
+          906,
+          829
+        ],
+        [
+          722,
+          725
+        ]
+      ]
+    ],
+    "capacity": 1985,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1985,
+      "mandatory_min_cost": 1533,
+      "mandatory_max_profit_cost": 3874
+    }
+  },
+  {
+    "id": "hld-5x3-w-f75-s2027-smckp",
+    "pair_id": "hld-5x3-w-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          657
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          149,
+          161
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          308
+        ],
+        [
+          285,
+          203
+        ],
+        [
+          83,
+          130
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          379
+        ],
+        [
+          498,
+          507
+        ],
+        [
+          919,
+          895
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          494
+        ],
+        [
+          684,
+          764
+        ],
+        [
+          706,
+          747
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          557
+        ],
+        [
+          298,
+          368
+        ],
+        [
+          125,
+          218
+        ]
+      ]
+    ],
+    "capacity": 1588,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1588,
+      "mandatory_min_cost": 1144,
+      "mandatory_max_profit_cost": 3274
+    }
+  },
+  {
+    "id": "hld-5x3-w-f75-s2028-smckp",
+    "pair_id": "hld-5x3-w-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          562
+        ],
+        [
+          387,
+          477
+        ],
+        [
+          357,
+          335
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          538
+        ],
+        [
+          235,
+          149
+        ],
+        [
+          738,
+          707
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          238
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          917
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          758
+        ],
+        [
+          310,
+          390
+        ],
+        [
+          400,
+          462
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          438
+        ],
+        [
+          830,
+          874
+        ],
+        [
+          645,
+          673
+        ]
+      ]
+    ],
+    "capacity": 2152,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2152,
+      "mandatory_min_cost": 1657,
+      "mandatory_max_profit_cost": 3962
+    }
+  },
+  {
+    "id": "hld-5x3-s-f25-s2026-smckp",
+    "pair_id": "hld-5x3-s-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          455
+        ],
+        [
+          832,
+          932
+        ],
+        [
+          791,
+          891
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          805
+        ],
+        [
+          906,
+          1000
+        ],
+        [
+          722,
+          822
+        ]
+      ]
+    ],
+    "capacity": 662,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 662,
+      "mandatory_min_cost": 1533,
+      "mandatory_max_profit_cost": 3874
+    }
+  },
+  {
+    "id": "hld-5x3-s-f25-s2027-smckp",
+    "pair_id": "hld-5x3-s-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          549
+        ],
+        [
+          684,
+          784
+        ],
+        [
+          706,
+          806
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          752
+        ],
+        [
+          298,
+          398
+        ],
+        [
+          125,
+          225
+        ]
+      ]
+    ],
+    "capacity": 530,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 530,
+      "mandatory_min_cost": 1144,
+      "mandatory_max_profit_cost": 3296
+    }
+  },
+  {
+    "id": "hld-5x3-s-f25-s2028-smckp",
+    "pair_id": "hld-5x3-s-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          943
+        ],
+        [
+          310,
+          410
+        ],
+        [
+          400,
+          500
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          519
+        ],
+        [
+          830,
+          930
+        ],
+        [
+          645,
+          745
+        ]
+      ]
+    ],
+    "capacity": 717,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 717,
+      "mandatory_min_cost": 1657,
+      "mandatory_max_profit_cost": 3940
+    }
+  },
+  {
+    "id": "hld-5x3-s-f75-s2026-smckp",
+    "pair_id": "hld-5x3-s-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          455
+        ],
+        [
+          832,
+          932
+        ],
+        [
+          791,
+          891
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          805
+        ],
+        [
+          906,
+          1000
+        ],
+        [
+          722,
+          822
+        ]
+      ]
+    ],
+    "capacity": 1985,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1985,
+      "mandatory_min_cost": 1533,
+      "mandatory_max_profit_cost": 3874
+    }
+  },
+  {
+    "id": "hld-5x3-s-f75-s2027-smckp",
+    "pair_id": "hld-5x3-s-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          549
+        ],
+        [
+          684,
+          784
+        ],
+        [
+          706,
+          806
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          752
+        ],
+        [
+          298,
+          398
+        ],
+        [
+          125,
+          225
+        ]
+      ]
+    ],
+    "capacity": 1588,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1588,
+      "mandatory_min_cost": 1144,
+      "mandatory_max_profit_cost": 3296
+    }
+  },
+  {
+    "id": "hld-5x3-s-f75-s2028-smckp",
+    "pair_id": "hld-5x3-s-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          943
+        ],
+        [
+          310,
+          410
+        ],
+        [
+          400,
+          500
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          519
+        ],
+        [
+          830,
+          930
+        ],
+        [
+          645,
+          745
+        ]
+      ]
+    ],
+    "capacity": 2152,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2152,
+      "mandatory_min_cost": 1657,
+      "mandatory_max_profit_cost": 3940
+    }
+  },
+  {
+    "id": "hld-5x3-i-f25-s2026-smckp",
+    "pair_id": "hld-5x3-i-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          455,
+          355
+        ],
+        [
+          932,
+          832
+        ],
+        [
+          891,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          805,
+          705
+        ],
+        [
+          1000,
+          906
+        ],
+        [
+          822,
+          722
+        ]
+      ]
+    ],
+    "capacity": 786,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 786,
+      "mandatory_min_cost": 2033,
+      "mandatory_max_profit_cost": 4368
+    }
+  },
+  {
+    "id": "hld-5x3-i-f25-s2027-smckp",
+    "pair_id": "hld-5x3-i-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          549,
+          449
+        ],
+        [
+          784,
+          684
+        ],
+        [
+          806,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          752,
+          652
+        ],
+        [
+          398,
+          298
+        ],
+        [
+          225,
+          125
+        ]
+      ]
+    ],
+    "capacity": 653,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 653,
+      "mandatory_min_cost": 1644,
+      "mandatory_max_profit_cost": 3777
+    }
+  },
+  {
+    "id": "hld-5x3-i-f25-s2028-smckp",
+    "pair_id": "hld-5x3-i-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          943,
+          843
+        ],
+        [
+          410,
+          310
+        ],
+        [
+          500,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          519,
+          419
+        ],
+        [
+          930,
+          830
+        ],
+        [
+          745,
+          645
+        ]
+      ]
+    ],
+    "capacity": 830,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 830,
+      "mandatory_min_cost": 2157,
+      "mandatory_max_profit_cost": 4377
+    }
+  },
+  {
+    "id": "hld-5x3-i-f75-s2026-smckp",
+    "pair_id": "hld-5x3-i-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          455,
+          355
+        ],
+        [
+          932,
+          832
+        ],
+        [
+          891,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          805,
+          705
+        ],
+        [
+          1000,
+          906
+        ],
+        [
+          822,
+          722
+        ]
+      ]
+    ],
+    "capacity": 2358,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 2358,
+      "mandatory_min_cost": 2033,
+      "mandatory_max_profit_cost": 4368
+    }
+  },
+  {
+    "id": "hld-5x3-i-f75-s2027-smckp",
+    "pair_id": "hld-5x3-i-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          549,
+          449
+        ],
+        [
+          784,
+          684
+        ],
+        [
+          806,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          752,
+          652
+        ],
+        [
+          398,
+          298
+        ],
+        [
+          225,
+          125
+        ]
+      ]
+    ],
+    "capacity": 1959,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1959,
+      "mandatory_min_cost": 1644,
+      "mandatory_max_profit_cost": 3777
+    }
+  },
+  {
+    "id": "hld-5x3-i-f75-s2028-smckp",
+    "pair_id": "hld-5x3-i-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          943,
+          843
+        ],
+        [
+          410,
+          310
+        ],
+        [
+          500,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          519,
+          419
+        ],
+        [
+          930,
+          830
+        ],
+        [
+          745,
+          645
+        ]
+      ]
+    ],
+    "capacity": 2490,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 5,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2490,
+      "mandatory_min_cost": 2157,
+      "mandatory_max_profit_cost": 4377
+    }
+  },
+  {
+    "id": "hld-7x3-u-f25-s2026-smckp",
+    "pair_id": "hld-7x3-u-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          967,
+          852
+        ],
+        [
+          728,
+          179
+        ],
+        [
+          920,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          283,
+          640
+        ],
+        [
+          636,
+          366
+        ],
+        [
+          605,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          753,
+          80
+        ],
+        [
+          119,
+          371
+        ],
+        [
+          516,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          645,
+          355
+        ],
+        [
+          826,
+          832
+        ],
+        [
+          657,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          705
+        ],
+        [
+          461,
+          906
+        ],
+        [
+          339,
+          722
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          158,
+          178
+        ],
+        [
+          278,
+          859
+        ],
+        [
+          147,
+          653
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          227,
+          99
+        ],
+        [
+          854,
+          299
+        ],
+        [
+          526,
+          166
+        ]
+      ]
+    ],
+    "capacity": 925,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 925,
+      "mandatory_min_cost": 2488,
+      "mandatory_max_profit_cost": 4185
+    }
+  },
+  {
+    "id": "hld-7x3-u-f25-s2027-smckp",
+    "pair_id": "hld-7x3-u-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          633
+        ],
+        [
+          545,
+          9
+        ],
+        [
+          383,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          386
+        ],
+        [
+          897,
+          285
+        ],
+        [
+          707,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          29,
+          478
+        ],
+        [
+          851,
+          498
+        ],
+        [
+          962,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          875,
+          449
+        ],
+        [
+          746,
+          684
+        ],
+        [
+          370,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          652
+        ],
+        [
+          537,
+          298
+        ],
+        [
+          184,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          214,
+          622
+        ],
+        [
+          588,
+          506
+        ],
+        [
+          854,
+          561
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          717,
+          111
+        ],
+        [
+          865,
+          90
+        ],
+        [
+          910,
+          735
+        ]
+      ]
+    ],
+    "capacity": 1058,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 1058,
+      "mandatory_min_cost": 2230,
+      "mandatory_max_profit_cost": 3913
+    }
+  },
+  {
+    "id": "hld-7x3-u-f25-s2028-smckp",
+    "pair_id": "hld-7x3-u-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          566
+        ],
+        [
+          690,
+          387
+        ],
+        [
+          272,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          593
+        ],
+        [
+          898,
+          235
+        ],
+        [
+          811,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          595,
+          336
+        ],
+        [
+          719,
+          985
+        ],
+        [
+          642,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          821,
+          843
+        ],
+        [
+          47,
+          310
+        ],
+        [
+          396,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          301,
+          419
+        ],
+        [
+          976,
+          830
+        ],
+        [
+          176,
+          645
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          396,
+          479
+        ],
+        [
+          230,
+          951
+        ],
+        [
+          690,
+          391
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          951,
+          228
+        ],
+        [
+          871,
+          74
+        ],
+        [
+          219,
+          346
+        ]
+      ]
+    ],
+    "capacity": 900,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 900,
+      "mandatory_min_cost": 1362,
+      "mandatory_max_profit_cost": 3791
+    }
+  },
+  {
+    "id": "hld-7x3-u-f75-s2026-smckp",
+    "pair_id": "hld-7x3-u-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          967,
+          852
+        ],
+        [
+          728,
+          179
+        ],
+        [
+          920,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          283,
+          640
+        ],
+        [
+          636,
+          366
+        ],
+        [
+          605,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          753,
+          80
+        ],
+        [
+          119,
+          371
+        ],
+        [
+          516,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          645,
+          355
+        ],
+        [
+          826,
+          832
+        ],
+        [
+          657,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          705
+        ],
+        [
+          461,
+          906
+        ],
+        [
+          339,
+          722
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          158,
+          178
+        ],
+        [
+          278,
+          859
+        ],
+        [
+          147,
+          653
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          227,
+          99
+        ],
+        [
+          854,
+          299
+        ],
+        [
+          526,
+          166
+        ]
+      ]
+    ],
+    "capacity": 2774,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 2774,
+      "mandatory_min_cost": 2488,
+      "mandatory_max_profit_cost": 4185
+    }
+  },
+  {
+    "id": "hld-7x3-u-f75-s2027-smckp",
+    "pair_id": "hld-7x3-u-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          633
+        ],
+        [
+          545,
+          9
+        ],
+        [
+          383,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          386
+        ],
+        [
+          897,
+          285
+        ],
+        [
+          707,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          29,
+          478
+        ],
+        [
+          851,
+          498
+        ],
+        [
+          962,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          875,
+          449
+        ],
+        [
+          746,
+          684
+        ],
+        [
+          370,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          724,
+          652
+        ],
+        [
+          537,
+          298
+        ],
+        [
+          184,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          214,
+          622
+        ],
+        [
+          588,
+          506
+        ],
+        [
+          854,
+          561
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          717,
+          111
+        ],
+        [
+          865,
+          90
+        ],
+        [
+          910,
+          735
+        ]
+      ]
+    ],
+    "capacity": 3173,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 3173,
+      "mandatory_min_cost": 2230,
+      "mandatory_max_profit_cost": 3913
+    }
+  },
+  {
+    "id": "hld-7x3-u-f75-s2028-smckp",
+    "pair_id": "hld-7x3-u-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          566
+        ],
+        [
+          690,
+          387
+        ],
+        [
+          272,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          593
+        ],
+        [
+          898,
+          235
+        ],
+        [
+          811,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          595,
+          336
+        ],
+        [
+          719,
+          985
+        ],
+        [
+          642,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          821,
+          843
+        ],
+        [
+          47,
+          310
+        ],
+        [
+          396,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          301,
+          419
+        ],
+        [
+          976,
+          830
+        ],
+        [
+          176,
+          645
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          396,
+          479
+        ],
+        [
+          230,
+          951
+        ],
+        [
+          690,
+          391
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          951,
+          228
+        ],
+        [
+          871,
+          74
+        ],
+        [
+          219,
+          346
+        ]
+      ]
+    ],
+    "capacity": 2699,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "uncorrelated",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2699,
+      "mandatory_min_cost": 1362,
+      "mandatory_max_profit_cost": 3791
+    }
+  },
+  {
+    "id": "hld-7x3-w-f25-s2026-smckp",
+    "pair_id": "hld-7x3-w-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          946
+        ],
+        [
+          179,
+          225
+        ],
+        [
+          27,
+          111
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          596
+        ],
+        [
+          366,
+          393
+        ],
+        [
+          468,
+          489
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          131
+        ],
+        [
+          371,
+          294
+        ],
+        [
+          644,
+          647
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          384
+        ],
+        [
+          832,
+          898
+        ],
+        [
+          791,
+          822
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          695
+        ],
+        [
+          906,
+          898
+        ],
+        [
+          722,
+          690
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          109
+        ],
+        [
+          859,
+          814
+        ],
+        [
+          653,
+          582
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          44
+        ],
+        [
+          299,
+          370
+        ],
+        [
+          166,
+          171
+        ]
+      ]
+    ],
+    "capacity": 849,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 849,
+      "mandatory_min_cost": 1810,
+      "mandatory_max_profit_cost": 5032
+    }
+  },
+  {
+    "id": "hld-7x3-w-f25-s2027-smckp",
+    "pair_id": "hld-7x3-w-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          534
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          149,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          431
+        ],
+        [
+          285,
+          365
+        ],
+        [
+          83,
+          124
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          383
+        ],
+        [
+          498,
+          568
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          524
+        ],
+        [
+          684,
+          733
+        ],
+        [
+          706,
+          680
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          697
+        ],
+        [
+          298,
+          305
+        ],
+        [
+          125,
+          61
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          564
+        ],
+        [
+          506,
+          524
+        ],
+        [
+          561,
+          632
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          154
+        ],
+        [
+          90,
+          163
+        ],
+        [
+          735,
+          817
+        ]
+      ]
+    ],
+    "capacity": 748,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 748,
+      "mandatory_min_cost": 1740,
+      "mandatory_max_profit_cost": 4570
+    }
+  },
+  {
+    "id": "hld-7x3-w-f25-s2028-smckp",
+    "pair_id": "hld-7x3-w-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          468
+        ],
+        [
+          387,
+          425
+        ],
+        [
+          357,
+          311
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          508
+        ],
+        [
+          235,
+          315
+        ],
+        [
+          738,
+          800
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          355
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          991
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          907
+        ],
+        [
+          310,
+          219
+        ],
+        [
+          400,
+          379
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          379
+        ],
+        [
+          830,
+          926
+        ],
+        [
+          645,
+          580
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          458
+        ],
+        [
+          951,
+          897
+        ],
+        [
+          391,
+          429
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          319
+        ],
+        [
+          74,
+          148
+        ],
+        [
+          346,
+          289
+        ]
+      ]
+    ],
+    "capacity": 923,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 923,
+      "mandatory_min_cost": 2122,
+      "mandatory_max_profit_cost": 5141
+    }
+  },
+  {
+    "id": "hld-7x3-w-f75-s2026-smckp",
+    "pair_id": "hld-7x3-w-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          946
+        ],
+        [
+          179,
+          225
+        ],
+        [
+          27,
+          111
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          596
+        ],
+        [
+          366,
+          393
+        ],
+        [
+          468,
+          489
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          131
+        ],
+        [
+          371,
+          294
+        ],
+        [
+          644,
+          647
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          384
+        ],
+        [
+          832,
+          898
+        ],
+        [
+          791,
+          822
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          695
+        ],
+        [
+          906,
+          898
+        ],
+        [
+          722,
+          690
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          109
+        ],
+        [
+          859,
+          814
+        ],
+        [
+          653,
+          582
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          44
+        ],
+        [
+          299,
+          370
+        ],
+        [
+          166,
+          171
+        ]
+      ]
+    ],
+    "capacity": 2548,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 2548,
+      "mandatory_min_cost": 1810,
+      "mandatory_max_profit_cost": 5032
+    }
+  },
+  {
+    "id": "hld-7x3-w-f75-s2027-smckp",
+    "pair_id": "hld-7x3-w-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          534
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          149,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          431
+        ],
+        [
+          285,
+          365
+        ],
+        [
+          83,
+          124
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          383
+        ],
+        [
+          498,
+          568
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          524
+        ],
+        [
+          684,
+          733
+        ],
+        [
+          706,
+          680
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          697
+        ],
+        [
+          298,
+          305
+        ],
+        [
+          125,
+          61
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          564
+        ],
+        [
+          506,
+          524
+        ],
+        [
+          561,
+          632
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          154
+        ],
+        [
+          90,
+          163
+        ],
+        [
+          735,
+          817
+        ]
+      ]
+    ],
+    "capacity": 2245,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 2245,
+      "mandatory_min_cost": 1740,
+      "mandatory_max_profit_cost": 4570
+    }
+  },
+  {
+    "id": "hld-7x3-w-f75-s2028-smckp",
+    "pair_id": "hld-7x3-w-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          468
+        ],
+        [
+          387,
+          425
+        ],
+        [
+          357,
+          311
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          508
+        ],
+        [
+          235,
+          315
+        ],
+        [
+          738,
+          800
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          355
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          991
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          907
+        ],
+        [
+          310,
+          219
+        ],
+        [
+          400,
+          379
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          379
+        ],
+        [
+          830,
+          926
+        ],
+        [
+          645,
+          580
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          458
+        ],
+        [
+          951,
+          897
+        ],
+        [
+          391,
+          429
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          319
+        ],
+        [
+          74,
+          148
+        ],
+        [
+          346,
+          289
+        ]
+      ]
+    ],
+    "capacity": 2769,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "weakly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2769,
+      "mandatory_min_cost": 2122,
+      "mandatory_max_profit_cost": 5141
+    }
+  },
+  {
+    "id": "hld-7x3-s-f25-s2026-smckp",
+    "pair_id": "hld-7x3-s-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          455
+        ],
+        [
+          832,
+          932
+        ],
+        [
+          791,
+          891
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          805
+        ],
+        [
+          906,
+          1000
+        ],
+        [
+          722,
+          822
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          278
+        ],
+        [
+          859,
+          959
+        ],
+        [
+          653,
+          753
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          199
+        ],
+        [
+          299,
+          399
+        ],
+        [
+          166,
+          266
+        ]
+      ]
+    ],
+    "capacity": 849,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 849,
+      "mandatory_min_cost": 1810,
+      "mandatory_max_profit_cost": 5032
+    }
+  },
+  {
+    "id": "hld-7x3-s-f25-s2027-smckp",
+    "pair_id": "hld-7x3-s-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          549
+        ],
+        [
+          684,
+          784
+        ],
+        [
+          706,
+          806
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          752
+        ],
+        [
+          298,
+          398
+        ],
+        [
+          125,
+          225
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          722
+        ],
+        [
+          506,
+          606
+        ],
+        [
+          561,
+          661
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          211
+        ],
+        [
+          90,
+          190
+        ],
+        [
+          735,
+          835
+        ]
+      ]
+    ],
+    "capacity": 748,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 748,
+      "mandatory_min_cost": 1740,
+      "mandatory_max_profit_cost": 4653
+    }
+  },
+  {
+    "id": "hld-7x3-s-f25-s2028-smckp",
+    "pair_id": "hld-7x3-s-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          943
+        ],
+        [
+          310,
+          410
+        ],
+        [
+          400,
+          500
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          519
+        ],
+        [
+          830,
+          930
+        ],
+        [
+          645,
+          745
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          579
+        ],
+        [
+          951,
+          1000
+        ],
+        [
+          391,
+          491
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          328
+        ],
+        [
+          74,
+          174
+        ],
+        [
+          346,
+          446
+        ]
+      ]
+    ],
+    "capacity": 923,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 923,
+      "mandatory_min_cost": 2122,
+      "mandatory_max_profit_cost": 5237
+    }
+  },
+  {
+    "id": "hld-7x3-s-f75-s2026-smckp",
+    "pair_id": "hld-7x3-s-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          852,
+          952
+        ],
+        [
+          179,
+          279
+        ],
+        [
+          27,
+          127
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          640,
+          740
+        ],
+        [
+          366,
+          466
+        ],
+        [
+          468,
+          568
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          180
+        ],
+        [
+          371,
+          471
+        ],
+        [
+          644,
+          744
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          355,
+          455
+        ],
+        [
+          832,
+          932
+        ],
+        [
+          791,
+          891
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          705,
+          805
+        ],
+        [
+          906,
+          1000
+        ],
+        [
+          722,
+          822
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          278
+        ],
+        [
+          859,
+          959
+        ],
+        [
+          653,
+          753
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          199
+        ],
+        [
+          299,
+          399
+        ],
+        [
+          166,
+          266
+        ]
+      ]
+    ],
+    "capacity": 2548,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 2548,
+      "mandatory_min_cost": 1810,
+      "mandatory_max_profit_cost": 5032
+    }
+  },
+  {
+    "id": "hld-7x3-s-f75-s2027-smckp",
+    "pair_id": "hld-7x3-s-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          633,
+          733
+        ],
+        [
+          9,
+          109
+        ],
+        [
+          149,
+          249
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          486
+        ],
+        [
+          285,
+          385
+        ],
+        [
+          83,
+          183
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          478,
+          578
+        ],
+        [
+          498,
+          598
+        ],
+        [
+          919,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          449,
+          549
+        ],
+        [
+          684,
+          784
+        ],
+        [
+          706,
+          806
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          652,
+          752
+        ],
+        [
+          298,
+          398
+        ],
+        [
+          125,
+          225
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          622,
+          722
+        ],
+        [
+          506,
+          606
+        ],
+        [
+          561,
+          661
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          111,
+          211
+        ],
+        [
+          90,
+          190
+        ],
+        [
+          735,
+          835
+        ]
+      ]
+    ],
+    "capacity": 2245,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 2245,
+      "mandatory_min_cost": 1740,
+      "mandatory_max_profit_cost": 4653
+    }
+  },
+  {
+    "id": "hld-7x3-s-f75-s2028-smckp",
+    "pair_id": "hld-7x3-s-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          566,
+          666
+        ],
+        [
+          387,
+          487
+        ],
+        [
+          357,
+          457
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          593,
+          693
+        ],
+        [
+          235,
+          335
+        ],
+        [
+          738,
+          838
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          336,
+          436
+        ],
+        [
+          985,
+          1000
+        ],
+        [
+          963,
+          1000
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          843,
+          943
+        ],
+        [
+          310,
+          410
+        ],
+        [
+          400,
+          500
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          419,
+          519
+        ],
+        [
+          830,
+          930
+        ],
+        [
+          645,
+          745
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          479,
+          579
+        ],
+        [
+          951,
+          1000
+        ],
+        [
+          391,
+          491
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          328
+        ],
+        [
+          74,
+          174
+        ],
+        [
+          346,
+          446
+        ]
+      ]
+    ],
+    "capacity": 2769,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 2769,
+      "mandatory_min_cost": 2122,
+      "mandatory_max_profit_cost": 5237
+    }
+  },
+  {
+    "id": "hld-7x3-i-f25-s2026-smckp",
+    "pair_id": "hld-7x3-i-f25-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          455,
+          355
+        ],
+        [
+          932,
+          832
+        ],
+        [
+          891,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          805,
+          705
+        ],
+        [
+          1000,
+          906
+        ],
+        [
+          822,
+          722
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          278,
+          178
+        ],
+        [
+          959,
+          859
+        ],
+        [
+          753,
+          653
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          199,
+          99
+        ],
+        [
+          399,
+          299
+        ],
+        [
+          266,
+          166
+        ]
+      ]
+    ],
+    "capacity": 1024,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 1024,
+      "mandatory_min_cost": 2510,
+      "mandatory_max_profit_cost": 5726
+    }
+  },
+  {
+    "id": "hld-7x3-i-f25-s2027-smckp",
+    "pair_id": "hld-7x3-i-f25-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          549,
+          449
+        ],
+        [
+          784,
+          684
+        ],
+        [
+          806,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          752,
+          652
+        ],
+        [
+          398,
+          298
+        ],
+        [
+          225,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          722,
+          622
+        ],
+        [
+          606,
+          506
+        ],
+        [
+          661,
+          561
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          211,
+          111
+        ],
+        [
+          190,
+          90
+        ],
+        [
+          835,
+          735
+        ]
+      ]
+    ],
+    "capacity": 922,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 922,
+      "mandatory_min_cost": 2440,
+      "mandatory_max_profit_cost": 5334
+    }
+  },
+  {
+    "id": "hld-7x3-i-f25-s2028-smckp",
+    "pair_id": "hld-7x3-i-f25-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          943,
+          843
+        ],
+        [
+          410,
+          310
+        ],
+        [
+          500,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          519,
+          419
+        ],
+        [
+          930,
+          830
+        ],
+        [
+          745,
+          645
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          579,
+          479
+        ],
+        [
+          1000,
+          951
+        ],
+        [
+          491,
+          391
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          328,
+          228
+        ],
+        [
+          174,
+          74
+        ],
+        [
+          446,
+          346
+        ]
+      ]
+    ],
+    "capacity": 1081,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.25,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 1081,
+      "mandatory_min_cost": 2822,
+      "mandatory_max_profit_cost": 5823
+    }
+  },
+  {
+    "id": "hld-7x3-i-f75-s2026-smckp",
+    "pair_id": "hld-7x3-i-f75-s2026",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          952,
+          852
+        ],
+        [
+          279,
+          179
+        ],
+        [
+          127,
+          27
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          640
+        ],
+        [
+          466,
+          366
+        ],
+        [
+          568,
+          468
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          471,
+          371
+        ],
+        [
+          744,
+          644
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          455,
+          355
+        ],
+        [
+          932,
+          832
+        ],
+        [
+          891,
+          791
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          805,
+          705
+        ],
+        [
+          1000,
+          906
+        ],
+        [
+          822,
+          722
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          278,
+          178
+        ],
+        [
+          959,
+          859
+        ],
+        [
+          753,
+          653
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          199,
+          99
+        ],
+        [
+          399,
+          299
+        ],
+        [
+          266,
+          166
+        ]
+      ]
+    ],
+    "capacity": 3072,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2026,
+      "R": 1000,
+      "native_selective_budget": 3072,
+      "mandatory_min_cost": 2510,
+      "mandatory_max_profit_cost": 5726
+    }
+  },
+  {
+    "id": "hld-7x3-i-f75-s2027-smckp",
+    "pair_id": "hld-7x3-i-f75-s2027",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          733,
+          633
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          249,
+          149
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          486,
+          386
+        ],
+        [
+          385,
+          285
+        ],
+        [
+          183,
+          83
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          578,
+          478
+        ],
+        [
+          598,
+          498
+        ],
+        [
+          1000,
+          919
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          549,
+          449
+        ],
+        [
+          784,
+          684
+        ],
+        [
+          806,
+          706
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          752,
+          652
+        ],
+        [
+          398,
+          298
+        ],
+        [
+          225,
+          125
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          722,
+          622
+        ],
+        [
+          606,
+          506
+        ],
+        [
+          661,
+          561
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          211,
+          111
+        ],
+        [
+          190,
+          90
+        ],
+        [
+          835,
+          735
+        ]
+      ]
+    ],
+    "capacity": 2765,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2027,
+      "R": 1000,
+      "native_selective_budget": 2765,
+      "mandatory_min_cost": 2440,
+      "mandatory_max_profit_cost": 5334
+    }
+  },
+  {
+    "id": "hld-7x3-i-f75-s2028-smckp",
+    "pair_id": "hld-7x3-i-f75-s2028",
+    "decision_model": "selective_mckp",
+    "groups": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          666,
+          566
+        ],
+        [
+          487,
+          387
+        ],
+        [
+          457,
+          357
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          693,
+          593
+        ],
+        [
+          335,
+          235
+        ],
+        [
+          838,
+          738
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          436,
+          336
+        ],
+        [
+          1000,
+          985
+        ],
+        [
+          1000,
+          963
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          943,
+          843
+        ],
+        [
+          410,
+          310
+        ],
+        [
+          500,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          519,
+          419
+        ],
+        [
+          930,
+          830
+        ],
+        [
+          745,
+          645
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          579,
+          479
+        ],
+        [
+          1000,
+          951
+        ],
+        [
+          491,
+          391
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          328,
+          228
+        ],
+        [
+          174,
+          74
+        ],
+        [
+          446,
+          346
+        ]
+      ]
+    ],
+    "capacity": 3244,
+    "generator": {
+      "name": "Krajniak Selective-MCKP generator",
+      "source": "https://github.com/jkrajniak/knapsack-hld/blob/v1.1.2/code/instances/generator.py",
+      "commit": "c1764180c027f7e24ae8b134c01b96b15bc291df",
+      "groups": 7,
+      "real_options_per_group": 3,
+      "correlation": "inversely_strongly",
+      "f": 0.75,
+      "seed": 2028,
+      "R": 1000,
+      "native_selective_budget": 3244,
+      "mandatory_min_cost": 2822,
+      "mandatory_max_profit_cost": 5823
+    }
+  }
+]
